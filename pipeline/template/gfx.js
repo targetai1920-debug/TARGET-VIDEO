@@ -1,0 +1,193 @@
+// Motor gráfico determinista: todo es función del tiempo T (segundos). Sin temporizadores reales.
+// window.build(timeline) crea el DOM; window.setFrame(i) pinta el fotograma i. window.SFX = eventos de sonido.
+(() => {
+  const $ = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const EASE = {
+    lin: (p) => p,
+    out: (p) => 1 - Math.pow(1 - p, 3),
+    io: (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2),
+    back: (p) => { const c = 1.6; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); },
+  };
+  const md = (s) => String(s).replace(/'/g, '’').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*\*(.+?)\*\*/g, '<b class="ac">$1</b>');
+  const fmtInt = (n) => Math.round(n).toLocaleString('en-US');
+
+  let TL = null; const tracks = new Map(); const SFX = []; const scenes = []; let caps = [];
+  // tween: props = { opacity:[a,b], x:[a,b], y:[a,b], scale:[a,b], sx:[a,b], sy:[a,b], num:[a,b,fmt] }
+  function tw(el, t0, d, props, ease = 'out') {
+    if (!tracks.has(el)) tracks.set(el, {});
+    const tr = tracks.get(el);
+    for (const k in props) (tr[k] = tr[k] || []).push({ t0, d, a: props[k][0], b: props[k][1], f: props[k][2], ease });
+  }
+  const pop = (el, t, d = 0.34) => tw(el, t, d, { opacity: [0, 1], y: [34, 0], scale: [0.94, 1] }, 'back');
+  const fade = (el, t, d = 0.3) => tw(el, t, d, { opacity: [0, 1] });
+  const sfx = (t, type) => SFX.push({ t: +t.toFixed(3), type });
+
+  function words(el, text, t0, step = 0.055) {
+    // Revela palabra a palabra conservando el marcado **acento**.
+    const parts = String(text).split(/(\*\*.+?\*\*)/).filter(Boolean); let i = 0;
+    for (const part of parts) {
+      const ac = /^\*\*/.test(part); const txt = part.replace(/\*\*/g, '');
+      for (const w of txt.split(/(\s+)/).filter((x) => x.length)) {
+        if (/^\s+$/.test(w)) { el.appendChild(document.createTextNode(' ')); continue; }
+        const s = $('span', 'w'); s.innerHTML = ac ? `<b class="ac">${md(w)}</b>` : md(w); el.appendChild(s);
+        tw(s, t0 + i * step, 0.3, { opacity: [0, 1], y: [38, 0] }, 'out'); i++;
+      }
+    }
+    return t0 + i * step;
+  }
+  function numTween(el, value, t0, d = 0.9) {
+    const m = typeof value === 'number' ? [null, String(value), ''] : String(value).match(/^(\d+(?:\.\d+)?)(%| s)?$/);
+    if (!m) { el.textContent = value; return; }
+    const target = parseFloat(m[1]); const dec = (m[1].split('.')[1] || '').length; const suf = m[2] || '';
+    const f = (v) => (dec ? v.toFixed(dec) : fmtInt(v)) + suf;
+    el.textContent = f(target); tw(el, t0, d, { num: [0, target, f] }, 'out');
+  }
+  const illus = (parent, top, t, text = 'Illustrative sample data') => { const b = $('div', 'illusbar', `<span class="illus">${text}</span>`); b.style.top = top + 'px'; parent.appendChild(b); fade(b, t, 0.4); return b; };
+  const below = (el) => { const r = el.getBoundingClientRect(); return Math.round(r.bottom - el.parentElement.getBoundingClientRect().top) + 22; };
+
+  const G = {
+    hook(sc, S, g, t) { const h = $('div', 'hook' + (g.pos === 'center' ? ' center' : '')); S.appendChild(h); const end = words(h, g.text, t + 0.05); if (g.sub) { const s = $('span', 'sub', md(g.sub)); h.appendChild(s); fade(s, end + 0.15); } sfx(t + 0.05, 'whoosh'); },
+    bigtext(sc, S, g, t) { const h = $('div', 'bigtext'); S.appendChild(h); const end = words(h, g.text, t + 0.1, 0.07); if (g.sub) { const s = $('span', 'sub', md(g.sub)); h.appendChild(s); fade(s, end + 0.25, 0.5); } sfx(t + 0.1, 'whoosh'); },
+    quote(sc, S, g, t) { const q = $('div', 'quote', md(g.text)); S.appendChild(q); tw(q, t + 0.05, 0.4, { opacity: [0, 1], scale: [0.7, 1] }, 'back'); sfx(t + 0.05, 'pop'); },
+    meme(sc, S, g, t) { const m = $('div', 'meme', `<span>${md(g.text)}</span>`); S.appendChild(m); tw(m, t, 0.25, { opacity: [0, 1], scale: [0.9, 1] }, 'back'); },
+    tag(sc, S, g, t) { const e = $('div', 'tag' + (g.big ? ' big' : ''), md(g.text)); S.appendChild(e); tw(e, t + 0.05, 0.35, { opacity: [0, 1], x: [-40, 0] }, 'out'); },
+    tiles(sc, S, g, t, L) {
+      const n = g.items.length; const stack = g.layout === 'stack';
+      const box = $('div', stack ? `stack n${n}` : `tiles n${n}` + (g.items.some((i) => String(i.value).length > 7) ? ' long' : '')); if (!stack) box.style.top = L.dataTop + 'px'; S.appendChild(box);
+      g.items.forEach((it, i) => { const c = $('div', 'tile card', `<div class="lbl">${md(it.label)}</div><div class="val${i === n - 1 && n > 1 ? ' ac' : ''}"></div>`); box.appendChild(c); const at = t + (it.at ?? 0.3 + i * 0.9); pop(c, at); numTween(c.querySelector('.val'), it.value, at + 0.05, 0.8); sfx(at, 'tick'); });
+      illus(S, below(box), t + (g.items[0].at ?? 0.3) + 0.2);
+    },
+    counter(sc, S, g, t) {
+      const top = { top: 300, top2: 490, mid: 880 }[g.pos || 'top'];
+      const c = $('div', 'counter card', `<div class="lbl">${md(g.label)}</div><div class="val"></div>`); c.style.top = top + 'px'; S.appendChild(c);
+      const at = t + (g.at ?? 0.2); pop(c, at); const v = c.querySelector('.val'); const steps = g.to - g.from; const span = Math.max(0.6, sc.dur - (g.at ?? 0.2) - 0.5);
+      v.textContent = g.to; tw(v, at, span, { num: [g.from, g.to, (x) => String(Math.floor(x + 0.001))] }, 'lin');
+      for (let i = 1; i <= steps; i++) sfx(at + (span * i) / steps, 'tick');
+      if (g.pos !== 'top2') illus(S, top + (g.pos === 'top' && sc.gfx.some((x) => x.pos === 'top2') ? 380 : 190), at + 0.2);
+    },
+    hours(sc, S, g, t) {
+      const c = $('div', 'chart card', `<h3>${md(g.title)}</h3><div class="bars"></div><div class="axis"></div><div class="foot"><div class="peak"></div><span class="illus">Illustrative sample data</span></div>`); S.appendChild(c);
+      const bars = c.querySelector('.bars'), axis = c.querySelector('.axis'); const [h0, h1] = g.highlight; const ctr = (h0 + h1) / 2 - 0.5; const gs = (h, m, s) => Math.exp(-((h - m) ** 2) / (2 * s * s));
+      if (sc.gfx.some((x) => x.t === 'tag')) { c.style.zoom = 0.86; c.style.top = Math.round(440 / 0.86) + 'px'; }
+      pop(c, t + 0.1, 0.4);
+      for (let h = 8; h <= 21; h++) {
+        const v = 0.2 + 0.22 * gs(h, 12.5, 1.4) + 0.74 * gs(h, ctr, 1.3) + 0.03 * ((h * 7) % 3);
+        const b = $('div', 'bar' + (h >= h0 && h < h1 ? ' hi' : '') + (g.closedAt && h >= g.closedAt ? ' off' : '')); b.style.height = Math.round(clamp(v, 0.08, 1) * 100) + '%'; bars.appendChild(b);
+        tw(b, t + 0.35 + (h - 8) * 0.05, 0.5, { sy: [0, 1] }, 'out');
+        axis.appendChild($('span', '', h % 2 === 0 ? String(h).padStart(2, '0') : ''));
+      }
+      sfx(t + 0.4, 'rise');
+      if (g.closedAt) { const line = $('div', 'closed', '<i>You close</i>'); bars.appendChild(line); const idx = g.closedAt - 8; line.style.left = `calc(${(idx / 14) * 100}% - 5px)`; fade(line, t + 1.3, 0.3); sfx(t + 1.3, 'pop'); }
+      const pk = c.querySelector('.peak'); pk.innerHTML = `Strongest window <b>${String(h0).padStart(2, '0')}:00–${String(h1).padStart(2, '0')}:00</b>`; fade(pk, t + 1.5, 0.4); sfx(t + 1.5, 'tick');
+    },
+    compare(sc, S, g, t) {
+      const num = (v) => parseFloat(String(v).replace(/[^\d.]/g, '')); const mx = Math.max(num(g.a.value), num(g.b.value));
+      const c = $('div', 'compare card', `<h3>${md(g.title)}</h3><div class="cols"><div class="col"><div class="v"></div><div class="b"></div></div><div class="col hi"><div class="v"></div><div class="b"></div></div></div><div class="names"><span>${md(g.a.label)}</span><span>${md(g.b.label)}</span></div>${g.sub ? `<div class="sub">${md(g.sub)}</div>` : ''}<div class="foot"><span class="illus">Illustrative sample data</span></div>`); S.appendChild(c);
+      if (sc.gfx.some((x) => x.t === 'tag')) { c.style.zoom = 0.9; c.style.top = Math.round(440 / 0.9) + 'px'; }
+      pop(c, t + 0.1, 0.4);
+      [g.a, g.b].forEach((x, i) => { const col = c.querySelectorAll('.col')[i]; const b = col.querySelector('.b'), v = col.querySelector('.v'); b.style.height = Math.round((num(x.value) / mx) * 225) + 'px'; const at = t + 0.5 + i * 0.9; tw(b, at, 0.6, { sy: [0, 1] }, 'out'); fade(v, at, 0.3); numTween(v, x.value, at, 0.6); sfx(at, 'tick'); });
+      if (g.sub) { fade(c.querySelector('.sub'), t + 2.4, 0.4); sfx(t + 2.4, 'tick'); }
+    },
+    funnel(sc, S, g, t) {
+      const rows = [['Walked past', 100], ['Looked', 32], ['Stopped', 9]];
+      const c = $('div', 'funnel card'); S.appendChild(c); fade(c, g.show === 2 && !g.settled ? t : -1, 0.3);
+      rows.forEach(([l, n], i) => {
+        const r = $('div', `row r${i + 1}`, `<div class="top"><div class="lbl">${l}</div><div class="n"></div></div><div class="track"><div class="fill" style="width:${n}%"></div></div>`); c.appendChild(r);
+        const isNew = !g.settled && i === g.show - 1; const shown = i < g.show;
+        const ne = r.querySelector('.n'); ne.textContent = n;
+        if (!shown) r.style.visibility = 'hidden';
+        else if (isNew || (g.show === 2 && !g.settled && i === 0)) { const at = t + (i === 0 ? 0.15 : 0.55); fade(r, at, 0.25); tw(r.querySelector('.fill'), at, 0.7, { sx: [0, 1] }, 'out'); tw(ne, at, 0.7, { num: [0, n, fmtInt] }, 'out'); sfx(at, 'tick'); }
+      });
+      const f = $('div', '', '<span class="illus">Illustrative sample data</span>'); c.appendChild(f);
+    },
+    checklist(sc, S, g, t) {
+      const c = $('div', 'checklist' + (g.compact ? ' compact' : '')); S.appendChild(c); const sym = { check: '✓', cross: '✕', q: '?' }[g.style];
+      if (sc.gfx.some((x) => x.t === 'quote' || x.t === 'hook')) c.style.top = '720px';
+      if (g.top) c.style.top = g.top + 'px';
+      g.items.forEach((it, i) => { const e = $('div', 'it card', `<div class="ic ${g.style}">${sym}</div><div>${md(it)}</div>`); c.appendChild(e); const at = t + (g.at ?? 0.35) + i * (g.step ?? 1); tw(e, at, 0.35, { opacity: [0, 1], x: [-50, 0] }, 'out'); tw(e.querySelector('.ic'), at + 0.1, 0.3, { scale: [0, 1] }, 'back'); sfx(at, g.style === 'cross' ? 'thud' : 'tick'); });
+    },
+    price(sc, S, g, t) {
+      const c = $('div', 'price card', `<div class="plan">MONITOR</div><div class="amt"><sup>€</sup>299</div><div class="per">per quarter · per location</div><hr><div class="inc"><b>✓</b> Installation &amp; initial configuration included</div>`); S.appendChild(c);
+      if (g.compact) c.style.top = '300px';
+      tw(c, t + 0.05, 0.45, { opacity: [0, 1], scale: [0.86, 1] }, 'back'); fade(c.querySelector('.inc'), t + 1.1, 0.4); fade(c.querySelector('hr'), t + 1.0, 0.3); sfx(t + 0.05, 'pop'); sfx(t + 1.1, 'tick');
+    },
+    report(sc, S, g, t) {
+      const c = $('div', 'report', `<div class="hd"><span>Quarterly summary</span><span>Q3</span></div><h3>What happened in front of your storefront</h3><div class="kp"><div><small>Passers-by</small><strong>198,744</strong></div><div><small>Look rate</small><strong>31.8%</strong></div><div><small>Stop rate</small><strong>8.6%</strong></div></div><div class="ln"><i></i><span>Weekday evenings were your strongest window.</span></div><div class="ln"><i></i><span>Look rate was higher in weeks 7–13 than in weeks 1–6.</span></div><div class="ln"><i></i><span>Saturday traffic was up on last quarter.</span></div><div class="ft">Illustrative sample · estimates, not guarantees</div>`); S.appendChild(c);
+      c.style.zoom = 0.92; if (sc.gfx.some((x) => x.t === 'tag')) { c.style.zoom = 0.8; c.style.top = Math.round(440 / 0.8) + 'px'; }
+      tw(c, t + 0.1, 0.55, { opacity: [0, 1], y: [120, 0], scale: [0.94, 1] }, 'out'); sfx(t + 0.1, 'whoosh');
+      c.querySelectorAll('.ln').forEach((l, i) => { const at = t + 1.0 + i * 0.75; tw(l, at, 0.35, { opacity: [0, 1], x: [-24, 0] }, 'out'); sfx(at, 'tick'); });
+    },
+    steps(sc, S, g, t) {
+      const c = $('div', 'steps'); S.appendChild(c);
+      g.items.forEach((it, i) => { const e = $('div', 'st card', `<div class="no">${i + 1}</div><div class="tx">${md(it)}</div>`); c.appendChild(e); const at = t + 0.3 + i * Math.min(0.8, (sc.dur - 1.2) / g.items.length); tw(e, at, 0.35, { opacity: [0, 1], x: [-50, 0] }, 'out'); sfx(at, 'tick'); });
+    },
+    split(sc, S, g, t) {
+      const c = $('div', 'split'); S.appendChild(c);
+      [['a', g.a], ['b2', g.b]].forEach(([k, x]) => { const e = $('div', `sp card ${k}`, `<div class="h">${md(x.head)}</div><div class="b">→ ${md(x.body)}</div>`); c.appendChild(e); const at = t + (x.at ?? 0.3); pop(e, at, 0.4); tw(e.querySelector('.b'), at + 0.9, 0.35, { opacity: [0, 1], x: [-20, 0] }); sfx(at, 'pop'); sfx(at + 0.9, 'tick'); });
+    },
+    demo(sc, S, g, t) {
+      const ages = [['18–24', 18], ['25–34', 27], ['35–44', 21], ['45–54', 16], ['55+', 18]];
+      const c = $('div', 'demo card', `<h3>Estimated mix out front · aggregated</h3>${ages.map(([a, p]) => `<div class="r"><span>${a}</span><div class="t"><div class="f" style="width:${p * 3}%"></div></div><em>${p}%</em></div>`).join('')}<div class="sx"><div class="w">Women 54%</div><div class="m">Men 46%</div></div><div class="foot"><span class="illus">Illustrative sample data · estimates</span></div>`); S.appendChild(c);
+      pop(c, t + 0.1, 0.4); c.querySelectorAll('.r').forEach((r, i) => { const at = t + 0.5 + i * 0.28; tw(r.querySelector('.f'), at, 0.6, { sx: [0, 1] }, 'out'); fade(r.querySelector('em'), at + 0.2, 0.3); sfx(at, 'tick'); });
+      const sx = c.querySelector('.sx'); tw(sx, t + 2.6, 0.5, { opacity: [0, 1], sx: [0.2, 1] }, 'out'); sfx(t + 2.6, 'pop');
+    },
+    dots(sc, S, g, t) {
+      const box = $('div', 'dotsbox'); S.appendChild(box); const conv = t + Math.min(2.2, sc.dur * 0.45);
+      for (let i = 0; i < 56; i++) { const d = $('div', 'dot'); const r1 = ((i * 9301 + 49297) % 233280) / 233280, r2 = ((i * 7919 + 1234) % 10007) / 10007; const y0 = 40 + r1 * 440, x0 = -60 - r2 * 700, x1 = x0 + 520 + r1 * 380; d.style.left = '0px'; d.style.top = '0px'; box.appendChild(d);
+        tw(d, t, conv - t, { x: [x0, x1], y: [y0, y0 + (r2 - 0.5) * 60] }, 'lin'); tw(d, conv, 0.55, { x: [x1, 529], y: [y0 + (r2 - 0.5) * 60, 240], opacity: [1, 0], scale: [1, 0.3] }, 'io'); }
+      const a = $('div', 'agg', `<div class="n"></div><div class="l">passers-by today · one number, not people</div>`); S.appendChild(a); tw(a, conv + 0.35, 0.4, { opacity: [0, 1], scale: [0.8, 1] }, 'back'); numTween(a.querySelector('.n'), 2184, conv + 0.35, 0.7); sfx(conv, 'whoosh'); sfx(conv + 0.4, 'pop');
+      const ch = $('div', 'chips', '<div>Counts</div><div>Rates</div><div>Trends</div>'); S.appendChild(ch); [...ch.children].forEach((c, i) => { pop(c, conv + 1.0 + i * 0.3); sfx(conv + 1.0 + i * 0.3, 'tick'); });
+      illus(S, 930, conv + 1.2);
+    },
+    timer(sc, S, g, t) {
+      const c = $('div', 'timer card', `<div class="n"></div><div class="tr"><div class="lbl">Count everyone who walks past</div><div class="tk"><div class="fl"></div></div></div>`); S.appendChild(c); pop(c, t, 0.25);
+      const d = Math.min(g.seconds, sc.dur - 0.1); tw(c.querySelector('.n'), t, d, { num: [g.seconds, 0, (x) => String(Math.ceil(x - 0.001))] }, 'lin'); tw(c.querySelector('.fl'), t, d, { sx: [1, 0] }, 'lin');
+      for (let i = 0; i < g.seconds; i++) sfx(t + (i * d) / g.seconds, 'beep');
+    },
+    end(sc, S, g, t) {
+      const e = $('div', 'end', `<div class="mark">${TL.brand.logoSvg}</div><div class="name">${TL.brand.name}</div><div class="line"><span>${md(g.line)}</span></div><div class="btn">${TL.brand.cta} →</div><div class="offer">${TL.brand.offer}</div><div class="fine">${TL.story ? 'Illustrative story and figures — not customer results.' : 'Figures shown are illustrative samples, not customer results.'}</div>`); S.appendChild(e);
+      const q = (s) => e.querySelector(s);
+      tw(q('.mark'), t + 0.05, 0.5, { opacity: [0, 1], scale: [0.7, 1] }, 'back'); fade(q('.name'), t + 0.3, 0.4); tw(q('.line'), t + 0.55, 0.45, { opacity: [0, 1], y: [30, 0] }); tw(q('.btn'), t + 1.0, 0.45, { opacity: [0, 1], scale: [0.8, 1] }, 'back'); fade(q('.offer'), t + 1.4, 0.4); fade(q('.fine'), t + 1.6, 0.4);
+      tw(q('.btn'), t + 2.0, 0.5, { scale: [1, 1.05] }, 'io'); tw(q('.btn'), t + 2.5, 0.5, { scale: [1.05, 1] }, 'io');
+      sfx(t + 0.05, 'whoosh'); sfx(t + 1.0, 'pop');
+    },
+  };
+
+  window.build = (timeline) => {
+    TL = timeline; const stage = document.getElementById('stage');
+    TL.scenes.forEach((sc, si) => {
+      const S = $('div', 'scene'); stage.appendChild(S); const t = sc.start; const o = { sc, S, img: null };
+      if (sc.clip) { const img = $('img', 'vid' + (sc.dim ? ' blur' : '')); S.appendChild(img); o.img = img; S.appendChild($('div', sc.dim ? 'dim' : 'shade')); }
+      else { S.appendChild($('div', 'darkbg')); S.appendChild($('div', 'grid')); if (si > 0) sfx(t, 'whoosh'); if (!(sc.gfx || []).some((x) => x.t === 'end')) S.appendChild($('div', 'wm', `${TL.brand.logoSvg}<span>${TL.brand.name}</span>`)); }
+      const has = (k) => (sc.gfx || []).some((x) => x.t === k);
+      const L = { dataTop: has('hook') || has('quote') || has('meme') ? 720 : has('tag') ? 400 : 300 };
+      let C = S; if (!sc.clip && !has('end')) { C = $('div', 'dkwrap'); S.appendChild(C); }
+      for (const g of sc.gfx || []) G[g.t](sc, C, g, t + (g.t === 'counter' || g.t === 'checklist' || g.t === 'tiles' ? 0 : g.at || 0), L);
+      if (TL.story && !has('end')) S.appendChild($('div', 'storytag', 'Illustrative story'));
+      if (sc.caps && sc.caps.length) { const c = $('div', 'cap', '<span></span>'); S.appendChild(c); o.cap = c.firstChild; }
+      scenes.push(o);
+    });
+    window.SFX = SFX; return SFX;
+  };
+
+  const pad = (n) => String(n).padStart(5, '0');
+  window.setFrame = async (i) => {
+    const T = i / TL.fps; const jobs = [];
+    for (const o of scenes) {
+      const { sc, S } = o; const on = T >= sc.start - 1e-6 && T < sc.start + sc.dur - 1e-6; S.style.display = on ? 'block' : 'none'; if (!on) continue;
+      if (o.img) { const c = sc.clip; const p = (T - sc.start) / sc.dur; const idx = clamp(Math.round((c.from + (T - sc.start) * c.speed) * TL.fps) + 1, 1, c.n); const src = `${c.dir}/${pad(idx)}.jpg`;
+        if (o.img.dataset.s !== src) { o.img.dataset.s = src; o.img.src = src; jobs.push(o.img.decode().catch(() => {})); }
+        const z = c.zoomIn ? 1.03 + 0.05 * p : 1.08 - 0.05 * p; o.img.style.transform = `scale(${z.toFixed(4)})`; }
+      if (o.cap) { const ch = sc.caps.find((c) => T >= c.t0 && T < c.t1); if (ch) { o.cap.textContent = ch.text; const q = clamp((T - ch.t0) / 0.12); o.cap.style.opacity = 1; o.cap.style.transform = `scale(${(0.9 + 0.1 * EASE.out(q)).toFixed(3)})`; o.cap.style.display = 'inline-block'; } else o.cap.style.opacity = 0; }
+    }
+    for (const [el, tr] of tracks) {
+      const v = {};
+      for (const k in tr) { const list = tr[k]; let cur = null; for (const x of list) if (T >= x.t0) cur = x; if (!cur) { v[k] = list[0].a; if (k === 'num') v.f = list[0].f; continue; } const p = EASE[cur.ease](clamp((T - cur.t0) / cur.d)); v[k] = cur.a + (cur.b - cur.a) * p; if (k === 'num') v.f = cur.f; }
+      if ('opacity' in v) el.style.opacity = clamp(v.opacity).toFixed(3);
+      if ('num' in v) el.textContent = v.f(v.num);
+      if ('x' in v || 'y' in v || 'scale' in v || 'sx' in v || 'sy' in v) el.style.transform = `translate(${(v.x || 0).toFixed(1)}px,${(v.y || 0).toFixed(1)}px) scale(${(v.scale ?? 1).toFixed(4)}) scaleX(${(v.sx ?? 1).toFixed(4)}) scaleY(${(v.sy ?? 1).toFixed(4)})`;
+    }
+    if (jobs.length) await Promise.all(jobs);
+  };
+})();

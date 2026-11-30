@@ -1,0 +1,66 @@
+# Estrategia de la campaña de lanzamiento — Target Media Analytics
+
+## 1. Qué vendemos (hechos comprobados)
+
+Fuente: código de la web pública del producto (repositorio `target-media`, leído como referencia, sin modificarlo).
+
+| Dato | Valor | Dónde está respaldado |
+|---|---|---|
+| Plan a la venta | **Monitor** (único plan disponible) | Web, sección de precios |
+| Precio | **299 € por trimestre y por local** | Web y formulario de solicitud |
+| Incluido | Instalación estándar y configuración inicial, dashboard, resumen trimestral, soporte | Web |
+| Qué mide (estimaciones) | Personas que pasan, que miran (look rate) y que se paran (stop rate) | Web |
+| Cómo lo presenta | Tendencias por hora, día y semana; comparación histórica; horas fuertes y flojas | Web |
+| Siguiente paso real | **Apply for Monitor**: solicitud → revisamos el local **antes** de cobrar → pago → cita de instalación | Web / README |
+| Mercado e idioma | Países Bajos; web y anuncios anteriores en inglés | Web (KVK, textos en inglés) |
+
+**Funciones del briefing de lanzamiento que la web todavía no anuncia:** duración estimada de la mirada (anuncio 07) y mezcla estimada y agregada de grupos de edad y sexo (anuncio 10). La web dice hoy, literalmente, que los planes estándar no comercializan «demographic profiling». Esos dos anuncios solo deben publicarse cuando la oferta y la web lo reflejen. El resto de la campaña no depende de ello.
+
+## 2. Decisiones creativas y por qué
+
+| Decisión | Elegido | Alternativa descartada | Motivo |
+|---|---|---|---|
+| Idioma | Inglés (locución y rótulos) | Español o neerlandés | Es el idioma de la web y de los anuncios anteriores. Los rótulos y la voz son editables: cambiar de idioma no exige regenerar vídeo. |
+| Formato | Imagen real generada + gráficos animados + voz en off | Presentador a cámara con sincronía labial | El presentador ata el anuncio a un idioma, cuesta más créditos y no permite cifras exactas. Los gráficos se renderizan aquí, con texto nítido y editable. |
+| Modelo de vídeo | MAGI-2 (1080×1920 nativo, 25 fps) | Seedance 2.5 (720p, casi el triple de coste) y Grok Lite (720p) | En la prueba con la misma imagen, MAGI-2 dio movimiento natural a resolución nativa y siguió la indicación. |
+| Cifras en pantalla | Las mismas cifras de muestra de la web (2.184, 31,8 %, 8,6 %) y siempre con el rótulo «Illustrative sample data» | Cifras nuevas «más espectaculares» | Coherencia con la web y ninguna promesa de resultado. |
+| Cierre | Un único CTA: «Apply for Monitor», con precio y «installation included» | Demo gratuita, regalo, descuento | Es el proceso comercial real. No se inventan enlaces, gratuidad ni plazos. |
+| Privacidad | Se afirma solo lo que la web respalda: recuentos, tasas y tendencias; sin reconocimiento facial ni seguimiento de identidad | Prometer «100 % anónimo» o «cumple RGPD» | No hay evidencia para esas promesas. |
+| Historia de Sebastiaan | Rótulo «Illustrative story» todo el vídeo y sin resultados económicos | Presentarlo como caso de éxito | No existe ese cliente; no se fabrica un testimonio. |
+
+## 3. Los 20 anuncios por función
+
+| Función | Anuncios | Para qué audiencia |
+|---|---|---|
+| Enseñar el producto | 01, 02, 03 | Frío y templado |
+| Problema / miedo | 04, 05, 06, 07, 08, 09, 10 | Frío |
+| Eliminar objeciones | 11, 12, 13, 14, 15, 16 | Templado (ya vieron algo) |
+| Liderar con la oferta | 17 (y 14) | Retargeting |
+| Romper el feed | 18, 19 (y 05, 16) | Frío |
+| Historia / mundo de marca | 20 | Frío y templado |
+
+El detalle de cada pieza (ficha estratégica, guion escena a escena, traducción, hipótesis y señal) está en `docs/guiones.md`.
+
+## 4. Lo que aprendimos de la competencia (AdWhispr)
+
+- En Meta, los anuncios más duraderos del sector (Verkada, hasta 181 días activos) repiten: problema concreto en forma de pregunta, la IA resolviéndolo en pantalla, lista de ventajas con ✓ y llamada a una demo. Tono serio, dirigido a grandes organizaciones.
+- Nadie habla al pequeño comercio en tono cercano. Los competidores directos de conteo de personas casi no se anuncian en redes.
+- En TikTok no hay anuncios del sector en Europa en los últimos 90 días.
+
+Por eso la campaña mantiene la estructura que ya funciona (pregunta → demostración → lista → CTA) pero con el dueño de tienda como protagonista y con humor en las piezas de «romper el feed».
+
+## 5. Plan de prueba en Meta
+
+1. **Ronda 1 (frío):** publicar los anuncios de problema, producto, romper el feed e historia (01–10, 18–20; el 07 y el 10 solo si la oferta ya incluye esas funciones) con el mismo presupuesto diario, la misma audiencia y el mismo objetivo.
+2. **Ronda 2 (templado):** mostrar los de objeción y oferta (11–17) a quienes vieron al menos el 50 % de un vídeo de la ronda 1 o visitaron la web.
+3. **Qué mirar, en este orden:** reproducción a 3 s (gancho) → retención media y ThruPlay → clics al formulario → solicitudes enviadas → solicitudes aprobadas. Un vídeo con muchos clics y pocas solicitudes aprobadas atrae al público equivocado.
+4. **Descartar** comparando piezas con gasto e impresiones similares; no hay umbral universal, así que no fijo cifras de corte inventadas.
+5. **Iterar:** del ganador, probar 2–3 ganchos nuevos manteniendo iguales el cuerpo, la oferta y el cierre. El motor de montaje permite hacerlo cambiando solo la primera escena.
+
+La hipótesis y la señal de cada anuncio están registradas en `docs/guiones.md` antes de conocer resultados.
+
+## 6. Límites conocidos
+
+- La web actual no tiene píxel de Meta ni analítica (lo declara su README). Sin eso, Meta no puede optimizar por solicitudes ni medir conversiones; habrá que decidirlo antes de invertir.
+- El aspecto del dispositivo en los planos es ilustrativo: la web solo muestra el módulo de cámara, sin carcasa.
+- El audio se ha medido (duraciones, sonoridad, picos) pero no se ha escuchado: este entorno no permite la escucha. Conviene una escucha humana antes de publicar.

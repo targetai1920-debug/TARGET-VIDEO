@@ -1,0 +1,207 @@
+#!/usr/bin/env node
+// Montaje de los anuncios de Target Media Analytics. Todo se escribe dentro de este repositorio.
+//   node pipeline/build.mjs prep-vo            recorta silencios de las locuciones → work/vo
+//   node pipeline/build.mjs sfx                sintetiza efectos de interfaz → assets/audio/sfx
+//   node pipeline/build.mjs plan               calcula tiempos y duración necesaria de cada plano
+//   node pipeline/build.mjs frames [clip..]    extrae fotogramas de los planos → work/frames
+//   node pipeline/build.mjs render <id..|all>  renderiza vídeo mudo → work/render
+//   node pipeline/build.mjs mix <id..|all>     mezcla audio y exporta → output/<version>
+import { execFileSync, spawn } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { ADS, BRAND } from '../ads/ads.mjs';
+import { CLIPS } from '../ads/clips.mjs';
+import { voKey } from './vo-list.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const P = (...a) => path.join(ROOT, ...a);
+const FPS = 25, W = 1080, H = 1920;
+const VERSION = process.env.TMA_VERSION || 'v1';
+const sh = (cmd, args, opt = {}) => execFileSync(cmd, args, { stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1 << 28, ...opt }).toString();
+const probeDur = (f) => parseFloat(sh('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]));
+const fr = (s) => Math.round(s * FPS) / FPS;
+const real = (id) => (CLIPS[id]?.alias ? real(CLIPS[id].alias) : id);
+const mkdir = (d) => fs.mkdirSync(d, { recursive: true });
+
+// ───────────── locución
+function prepVo() {
+  mkdir(P('work/vo')); const src = P('assets/audio/vo'); const out = {};
+  for (const ad of ADS) for (const s of ad.scenes) if (s.vo) {
+    const k = voKey(s.vo), i = path.join(src, k + '.wav'), o = P('work/vo', k + '.wav');
+    if (!fs.existsSync(i)) { console.log('FALTA locución', ad.id, k, s.vo); continue; }
+    if (!fs.existsSync(o) || fs.statSync(o).mtimeMs < fs.statSync(i).mtimeMs) {
+      const trim = 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03';
+      sh('ffmpeg', ['-y', '-v', 'error', '-i', i, '-af', `${trim},areverse,${trim},areverse,silenceremove=stop_periods=-1:stop_duration=0.42:stop_silence=0.34:stop_threshold=-45dB,aresample=48000,pan=mono|c0=0.5*c0+0.5*c1`, '-c:a', 'pcm_s16le', o]);
+    }
+    out[k] = probeDur(o);
+  }
+  fs.writeFileSync(P('work/vo/durations.json'), JSON.stringify(out, null, 1));
+  console.log('locuciones listas:', Object.keys(out).length);
+  return out;
+}
+
+// ───────────── efectos de interfaz (síntesis local, deterministas)
+function makeSfx() {
+  const d = P('assets/audio/sfx'); mkdir(d);
+  const defs = {
+    tick: ["aevalsrc='0.55*exp(-70*t)*sin(2*PI*1500*t)+0.25*exp(-90*t)*sin(2*PI*3000*t)':d=0.09:s=48000", ''],
+    pop: ["aevalsrc='0.7*exp(-28*t)*sin(2*PI*(520-900*t)*t)':d=0.16:s=48000", ''],
+    thud: ["aevalsrc='0.8*exp(-22*t)*sin(2*PI*(150-200*t)*t)':d=0.2:s=48000", ''],
+    beep: ["aevalsrc='0.4*exp(-18*t)*sin(2*PI*880*t)':d=0.14:s=48000", ''],
+    rise: ["aevalsrc='0.28*sin(2*PI*(260+520*t)*t)':d=0.55:s=48000", 'afade=t=in:d=0.12,afade=t=out:st=0.3:d=0.25'],
+    whoosh: ['anoisesrc=d=0.42:c=pink:r=48000:a=0.5', 'bandpass=f=1400:w=1800,afade=t=in:d=0.2,afade=t=out:st=0.2:d=0.22'],
+  };
+  for (const [n, [src, af]] of Object.entries(defs)) sh('ffmpeg', ['-y', '-v', 'error', '-f', 'lavfi', '-i', src, ...(af ? ['-af', af] : []), '-ac', '1', '-c:a', 'pcm_s16le', path.join(d, n + '.wav')]);
+  console.log('sfx listos');
+}
+
+// ───────────── tiempos
+function captions(text, t0, dur) {
+  const ws = text.split(/\s+/); const chunks = []; let cur = [];
+  const len = (a) => a.join(' ').length;
+  for (const w of ws) {
+    if (cur.length && len(cur) + 1 + w.length > 24) { chunks.push(cur); cur = []; }
+    cur.push(w);
+    if (/[.?!:]$/.test(w) || (/,$/.test(w) && cur.length >= 2)) { chunks.push(cur); cur = []; }
+  }
+  if (cur.length) chunks.push(cur);
+  const wt = chunks.map((c) => len(c) + (/[.?!:,]$/.test(c[c.length - 1]) ? 4 : 0)); const tot = wt.reduce((a, b) => a + b, 0);
+  let t = t0; return chunks.map((c, i) => { const d = (dur * wt[i]) / tot; const o = { t0: +t.toFixed(3), t1: +(t + d).toFixed(3), text: c.join(' ') }; t += d; return o; });
+}
+function minDur(sc) {
+  let m = 0; for (const g of sc.gfx || []) {
+    const v = { tiles: () => Math.max(...g.items.map((i, k) => i.at ?? 0.3 + k * 0.9)) + 1.4, checklist: () => (g.at ?? 0.35) + (g.items.length - 1) * (g.step ?? 1) + 1.0, hours: () => 3.0, compare: () => (g.sub ? 3.6 : 2.6), report: () => 3.6, steps: () => 3.0, split: () => (g.b.at ?? 0.3) + 2.2, demo: () => 4.0, dots: () => 4.6, price: () => 2.4, end: () => 3.4, bigtext: () => 2.2, funnel: () => 1.8 }[g.t];
+    if (v) m = Math.max(m, v());
+  } return m;
+}
+function plan(silent) {
+  const vo = JSON.parse(fs.readFileSync(P('work/vo/durations.json')));
+  const need = {}; const out = {};
+  for (const ad of ADS) {
+    let t = 0; const scenes = []; const use = {};
+    ad.scenes.forEach((s, i) => {
+      const isEnd = (s.gfx || []).some((g) => g.t === 'end'); const lead = isEnd ? 0.45 : i === 0 ? 0.08 : 0.14;
+      const vd = s.vo ? vo[voKey(s.vo)] ?? s.vo.split(/\s+/).length / 2.6 : 0;
+      let dur = s.vo ? lead + vd + (s.tail ?? 0.32) : s.dur; dur = fr(Math.max(dur, minDur(s)));
+      const sc = { start: fr(t), dur, dim: !!s.dim, gfx: s.gfx || [], vo: s.vo ? { key: voKey(s.vo), at: fr(t + lead), dur: vd } : null, caps: [] };
+      const noCap = s.caption === false || (s.caption !== true && sc.gfx.some((g) => ['hook', 'bigtext', 'quote'].includes(g.t)));
+      if (s.vo && !noCap) sc.caps = captions(s.cap || s.vo, sc.vo.at, vd + 0.25);
+      if (s.clip) { const r = real(s.clip); (use[r] = use[r] || []).push(sc); sc.clipId = r; }
+      scenes.push(sc); t += dur;
+    });
+    for (const [r, list] of Object.entries(use)) {
+      const total = list.reduce((a, s) => a + s.dur, 0); need[r] = Math.max(need[r] || 0, total);
+      const dir = P('work/frames', r); const n = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.jpg')).length : 0; const L = n / FPS;
+      const speed = n && total > L ? Math.max(0.5, (L - 0.04) / total) : 1; let off = 0;
+      list.forEach((s, k) => { s.clip = { dir: 'file://' + dir, n, from: +off.toFixed(3), speed: +speed.toFixed(4), zoomIn: (scenes.indexOf(s) % 2) === 0 }; off += s.dur * speed; });
+      if (n && speed < 0.999 && !silent) console.log(`  aviso ${ad.id}: ${r} dura ${L.toFixed(1)}s y se necesitan ${total.toFixed(1)}s → velocidad ${speed.toFixed(2)}`);
+    }
+    out[ad.id] = { id: ad.id, slug: ad.slug, fps: FPS, W, H, dur: fr(t), story: !!ad.story, music: ad.music, scenes, brand: { ...BRAND, logoSvg: fs.readFileSync(P('brand/logo-mark.svg'), 'utf8') } };
+  }
+  mkdir(P('work/timelines')); for (const [id, tl] of Object.entries(out)) fs.writeFileSync(P('work/timelines', id + '.json'), JSON.stringify(tl));
+  const gen = {}; for (const [r, s] of Object.entries(need)) gen[r] = Math.min(15, Math.max(4, Math.ceil(s + 0.15)));
+  fs.writeFileSync(P('work/clip-durations.json'), JSON.stringify(gen, null, 1));
+  if (!silent) { for (const tl of Object.values(out)) console.log(tl.id, tl.slug.padEnd(22), tl.dur.toFixed(1) + 's', tl.dur < 15 || tl.dur > 60 ? '  ⚠ FUERA DE 15–60s' : ''); console.log('planos:', Object.keys(gen).length, 'segundos a generar:', Object.values(gen).reduce((a, b) => a + b, 0)); }
+  return out;
+}
+
+// ───────────── fotogramas de los planos
+function frames(ids) {
+  const all = ids.length ? ids : Object.keys(CLIPS).filter((c) => !CLIPS[c].alias);
+  for (const c of all) {
+    const src = P('assets/clips', c + '.mp4'); if (!fs.existsSync(src)) { console.log('falta plano', c); continue; }
+    const dir = P('work/frames', c); if (fs.existsSync(dir) && fs.statSync(dir).mtimeMs > fs.statSync(src).mtimeMs && fs.readdirSync(dir).length) continue;
+    fs.rmSync(dir, { recursive: true, force: true }); mkdir(dir);
+    sh('ffmpeg', ['-y', '-v', 'error', '-i', src, '-vf', `fps=${FPS},scale=${W}:${H}:force_original_aspect_ratio=increase:flags=lanczos,crop=${W}:${H}`, '-q:v', '2', path.join(dir, '%05d.jpg')]);
+    console.log('fotogramas', c, fs.readdirSync(dir).length);
+  }
+}
+
+// ───────────── render
+async function render(ids) {
+  const tls = plan(true); const require = createRequire(import.meta.url); const { chromium } = require('playwright');
+  mkdir(P('work/render')); const browser = await chromium.launch();
+  for (const id of ids) {
+    const tl = tls[id]; if (!tl) { console.log('no existe', id); continue; }
+    if (process.env.TMA_DRAFT) tl.scenes.forEach((s) => { if (s.clip && !s.clip.n) s.clip = null; });
+    const missing = tl.scenes.filter((s) => s.clip && !s.clip.n).map((s) => s.clipId); if (missing.length) { console.log(id, 'faltan planos:', [...new Set(missing)].join(', ')); continue; }
+    // Caché por entradas reales: guion+tiempos, plantilla gráfica y contenido (tamaño+fecha) de cada plano usado.
+    const sig = createHash('sha256').update(JSON.stringify(tl)).update(['index.html', 'style.css', 'gfx.js'].map((f) => fs.readFileSync(P('pipeline/template', f), 'utf8')).join('')).update([...new Set(tl.scenes.filter((s) => s.clipId).map((s) => s.clipId))].map((c) => { const st = fs.statSync(P('assets/clips', c + '.mp4')); return c + st.size + Math.round(st.mtimeMs); }).join('|')).digest('hex');
+    const sigF = P('work/render', id + '.sig');
+    if (!process.env.TMA_FORCE && !process.env.TMA_DRAFT && fs.existsSync(sigF) && fs.readFileSync(sigF, 'utf8') === sig && fs.existsSync(P('work/render', id + '.mp4'))) { console.log('render', id, 'sin cambios → se reutiliza'); continue; }
+    const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
+    page.on('pageerror', (e) => console.log('pageerror', id, e.message));
+    await page.goto('file://' + P('pipeline/template/index.html')); await page.evaluate(() => document.fonts.ready);
+    const sfx = await page.evaluate((t) => window.build(t), tl);
+    fs.writeFileSync(P('work/timelines', id + '.sfx.json'), JSON.stringify(sfx));
+    const out = P('work/render', id + '.mp4'); const total = Math.round(tl.dur * FPS);
+    const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-vf', 'scale=in_color_matrix=bt601:in_range=full:out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+    const done = new Promise((r) => ff.on('close', r)); const t0 = Date.now();
+    for (let i = 0; i < total; i++) {
+      await page.evaluate((n) => window.setFrame(n), i);
+      const buf = await page.screenshot({ type: 'jpeg', quality: 96 });
+      if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
+    }
+    ff.stdin.end(); await done; await page.close();
+    if (!process.env.TMA_DRAFT) fs.writeFileSync(sigF, sig);
+    console.log('render', id, tl.slug, tl.dur + 's', total + ' fotogramas', ((Date.now() - t0) / 1000).toFixed(0) + 's');
+  }
+  await browser.close();
+}
+
+// ───────────── hoja de contacto: un fotograma por escena (control de calidad rápido)
+async function stills(ids) {
+  const tls = plan(true); const require = createRequire(import.meta.url); const { chromium } = require('playwright');
+  mkdir(P('work/stills')); const browser = await chromium.launch();
+  for (const id of ids) {
+    const tl = tls[id]; tl.scenes.forEach((s) => { if (s.clip && !s.clip.n) s.clip = null; });
+    const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 0.5 });
+    page.on('pageerror', (e) => console.log('pageerror', id, e.message));
+    await page.goto('file://' + P('pipeline/template/index.html')); await page.evaluate((t) => window.build(t), tl);
+    const files = [];
+    for (const [i, s] of tl.scenes.entries()) { await page.evaluate((n) => window.setFrame(n), Math.round((s.start + s.dur - 0.12) * FPS)); const f = P('work/stills', `${id}_${i}.jpg`); await page.screenshot({ path: f, type: 'jpeg', quality: 85 }); files.push(f); }
+    sh('ffmpeg', ['-y', '-v', 'error', ...files.flatMap((f) => ['-i', f]), '-filter_complex', files.length > 1 ? `hstack=inputs=${files.length}` : 'null', P('work/stills', id + '.jpg')]);
+    files.forEach((f) => fs.rmSync(f)); await page.close(); console.log('stills', id, tl.dur + 's');
+  }
+  await browser.close();
+}
+
+// ───────────── mezcla
+function mix(ids) {
+  const tls = plan(true); mkdir(P('output', VERSION));
+  for (const id of ids) {
+    const tl = tls[id]; const vid = P('work/render', id + '.mp4'); if (!fs.existsSync(vid)) { console.log('sin render', id); continue; }
+    const sfx = JSON.parse(fs.readFileSync(P('work/timelines', id + '.sfx.json'))).filter((e) => e.t < tl.dur - 0.05);
+    const inputs = ['-i', vid]; const fc = []; let n = 1; const voL = [], fxL = [];
+    for (const s of tl.scenes) if (s.vo) { inputs.push('-i', P('work/vo', s.vo.key + '.wav')); fc.push(`[${n}:a]adelay=${Math.round(s.vo.at * 1000)}:all=1[v${n}]`); voL.push(`[v${n}]`); n++; }
+    const gain = { tick: 0.16, pop: 0.2, thud: 0.24, beep: 0.22, rise: 0.12, whoosh: 0.14 };
+    for (const e of sfx) { inputs.push('-i', P('assets/audio/sfx', e.type + '.wav')); fc.push(`[${n}:a]volume=${gain[e.type]},adelay=${Math.round(e.t * 1000)}:all=1[f${n}]`); fxL.push(`[f${n}]`); n++; }
+    fc.push(`${voL.join('')}amix=inputs=${voL.length}:normalize=0,apad=whole_dur=${tl.dur},asplit=2[vo][key]`);
+    fc.push(fxL.length ? `${fxL.join('')}amix=inputs=${fxL.length}:normalize=0,apad=whole_dur=${tl.dur}[fx]` : `anullsrc=r=48000:cl=mono,atrim=0:${tl.dur}[fx]`);
+    const mus = P('assets/audio/music', tl.music + '.wav'); let last = '[vo][fx]amix=inputs=2:normalize=0';
+    if (fs.existsSync(mus)) {
+      inputs.push('-stream_loop', '-1', '-i', mus);
+      fc.push(`[${n}:a]aresample=48000,pan=mono|c0=0.5*c0+0.5*c1,atrim=0:${tl.dur},volume=0.2,afade=t=in:d=0.4,afade=t=out:st=${(tl.dur - 1.4).toFixed(2)}:d=1.4[m0]`);
+      fc.push(`[m0][key]sidechaincompress=threshold=0.02:ratio=5:attack=40:release=420:makeup=1[mu]`);
+      last = '[vo][fx][mu]amix=inputs=3:normalize=0';
+    } else { fc.push('[key]anullsink'); console.log('  (sin música para', id, tl.music + ')'); }
+    fc.push(`${last},atrim=0:${tl.dur},loudnorm=I=-16.5:TP=-1.5:LRA=9,aresample=48000,pan=stereo|c0=c0|c1=c0[a]`);
+    const out = P('output', VERSION, `TMA-${id}-${tl.slug}.mp4`);
+    sh('ffmpeg', ['-y', '-v', 'error', ...inputs, '-filter_complex', fc.join(';'), '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', String(tl.dur), '-movflags', '+faststart', out]);
+    console.log('exportado', path.relative(ROOT, out), probeDur(out).toFixed(2) + 's');
+  }
+}
+
+const [cmd, ...rest] = process.argv.slice(2);
+const idsOf = (a) => (a[0] === 'all' || !a.length ? ADS.map((x) => x.id) : a);
+if (cmd === 'prep-vo') prepVo();
+else if (cmd === 'sfx') makeSfx();
+else if (cmd === 'plan') plan(false);
+else if (cmd === 'frames') frames(rest);
+else if (cmd === 'render') await render(idsOf(rest));
+else if (cmd === 'mix') mix(idsOf(rest));
+else if (cmd === 'stills') await stills(idsOf(rest));
+else console.log('uso: build.mjs prep-vo | sfx | plan | frames [clips] | render <ids|all> | mix <ids|all>');
