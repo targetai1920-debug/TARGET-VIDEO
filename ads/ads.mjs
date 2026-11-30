@@ -100,8 +100,8 @@ export const ADS = [
   ] },
   { ...meta('11'), scenes: [
     { clip: 'c11a', vo: 'I can see my street myself.', es: 'Mi calle ya la veo yo.', gfx: [{ t: 'quote', text: 'I can see my street myself.' }] },
-    { clip: 'c11a', vo: 'Sure. Between the coffees.', es: 'Claro. Entre café y café.', gfx: [{ t: 'hud', title: 'While you made this coffee', rows: [{ label: 'Walked past', value: 6 }], pos: [56, 300] }] },
-    { clip: 'c11b', vo: 'While you made this one, fourteen people walked past. Three looked in. You saw none of them.', es: 'Mientras hacías este, han pasado catorce personas. Tres han mirado dentro. No has visto a ninguna.', gfx: [{ t: 'hud', title: 'While you made this coffee', rows: [{ label: 'Walked past', value: 14, at: 0.2 }, { label: 'Looked in', value: 3, at: 2.4 }], pos: [56, 300] }] },
+    { clip: 'c11a', vo: 'Sure. Between the coffees.', es: 'Claro. Entre café y café.', gfx: [{ t: 'hud', title: 'While you made this coffee', rows: [{ label: 'Walked past', value: 6 }], pos: [640, 300] }] },
+    { clip: 'c11b', vo: 'While you made this one, fourteen people walked past. Three looked in. You saw none of them.', es: 'Mientras hacías este, han pasado catorce personas. Tres han mirado dentro. No has visto a ninguna.', gfx: [{ t: 'hud', title: 'While you made this coffee', rows: [{ label: 'Walked past', value: 14, at: 0.2 }, { label: 'Looked in', value: 3, at: 2.4 }], pos: [640, 300] }] },
     { bg: 'dark', plain: true, vo: "You notice the street when you're free. We measure it when you're busy.", es: 'Tú te fijas en la calle cuando estás libre. Nosotros la medimos cuando estás ocupada.', gfx: [{ t: 'bigtext', text: "You notice it when you're free. We measure it **when you're busy.**" }] },
     END(`We count the street while you work. ${FREE}`, 'We count the street **while you work.**', 'Contamos la calle mientras trabajas. Pruébalo gratis una semana.'),
   ] },
