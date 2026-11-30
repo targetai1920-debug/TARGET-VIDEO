@@ -3,7 +3,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import { createHash } from 'node:crypto'; import { fileURLToPath } from 'node:url'; import { execFileSync } from 'node:child_process';
 import { ADS } from '../ads/ads.mjs'; import { CLIPS } from '../ads/clips.mjs'; import { voKey } from './vo-list.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'); const P = (...a) => path.join(ROOT, ...a);
-const VERSION = process.env.TMA_VERSION || 'v1';
+const VERSION = process.env.TMA_VERSION || 'v2';
 const J = (f) => (fs.existsSync(P(f)) ? JSON.parse(fs.readFileSync(P(f))) : {});
 const sha = (f) => createHash('sha256').update(fs.readFileSync(f)).digest('hex').slice(0, 16);
 const real = (id) => (CLIPS[id]?.alias ? real(CLIPS[id].alias) : id);

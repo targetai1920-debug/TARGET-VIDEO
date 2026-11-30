@@ -120,4 +120,18 @@ export const CLIPS = {
           mot: 'Static camera. He lifts the bright orange bicycle onto the display stand in the window, straightens the handlebar and steps back to look at it.' },
   c20g: { ref: 'c20a', img: 'Early evening. The same man, Sebastiaan, mid-40s, short sandy-blond hair, light stubble, navy work apron over a grey sweater, leans relaxed in the open doorway of his lit bicycle shop holding a mug, watching the street with a small content smile. A pedestrian passing by looks at the bright orange bicycle in the window.',
           mot: 'Static camera. He leans in the doorway, takes a sip from his mug and watches the street with a calm smile. A pedestrian walking past turns their head to look at the orange bicycle in the shop window.' },
+  // tablets con pantalla verde para componer gráficos dentro del plano (v2)
+  dev1: { img: 'Tablet on a stand on a boutique counter, green screen.', mot: 'Static camera, tablet does not move, blurred pedestrians pass behind.' },
+  dev2: { img: 'Tablet on a stand on a café bar, green screen.', mot: 'Static camera, tablet does not move, blurred pedestrians pass behind.' },
 };
+
+// Zonas de medición sobre el suelo, en píxeles de 1080x1920: [sup-izq, sup-der, inf-der, inf-izq].
+Object.assign(CLIPS.c19a, { zone: [[40, 1215], [1040, 1215], [1080, 1500], [0, 1500]] });
+Object.assign(CLIPS.c19b, { zone: [[40, 1215], [1040, 1215], [1080, 1500], [0, 1500]] });
+Object.assign(CLIPS.c02a, { zone: [[300, 900], [1060, 1040], [960, 1560], [100, 1330]] });
+Object.assign(CLIPS.c01c, { zone: [[470, 1095], [1080, 1075], [1080, 1290], [470, 1300]] });
+Object.assign(CLIPS.c04c, { zone: [[0, 1040], [1080, 1000], [1080, 1300], [0, 1330]] });
+Object.assign(CLIPS.c06b, { zone: [[300, 1250], [900, 1250], [1080, 1900], [120, 1900]] });
+// Esquinas de la pantalla de cada tablet (detectadas sobre la imagen base, con 4 px de margen).
+Object.assign(CLIPS.dev1, { screen: [[192, 456], [890, 458], [891, 1475], [187, 1473]] });
+Object.assign(CLIPS.dev2, { screen: [[208, 362], [868, 363], [877, 1352], [204, 1356]] });

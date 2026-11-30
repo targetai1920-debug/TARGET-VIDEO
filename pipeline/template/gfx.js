@@ -141,30 +141,61 @@
       illus(S, 930, conv + 1.2);
     },
     timer(sc, S, g, t) {
-      const c = $('div', 'timer card', `<div class="n"></div><div class="tr"><div class="lbl">Count everyone who walks past</div><div class="tk"><div class="fl"></div></div></div>`); S.appendChild(c); pop(c, t, 0.25);
+      const c = $('div', 'timer card', `<div class="n"></div><div class="tr"><div class="lbl">${md(g.label || "Count everyone who walks past")}</div><div class="tk"><div class="fl"></div></div></div>`); S.appendChild(c); pop(c, t, 0.25);
       const d = Math.min(g.seconds, sc.dur - 0.1); tw(c.querySelector('.n'), t, d, { num: [g.seconds, 0, (x) => String(Math.ceil(x - 0.001))] }, 'lin'); tw(c.querySelector('.fl'), t, d, { sx: [1, 0] }, 'lin');
       for (let i = 0; i < g.seconds; i++) sfx(t + (i * d) / g.seconds, 'beep');
     },
     end(sc, S, g, t) {
-      const e = $('div', 'end', `<div class="mark">${TL.brand.logoSvg}</div><div class="name">${TL.brand.name}</div><div class="line"><span>${md(g.line)}</span></div><div class="btn">${TL.brand.cta} →</div><div class="offer">${TL.brand.offer}</div><div class="fine">${TL.story ? 'Illustrative story and figures — not customer results.' : 'Figures shown are illustrative samples, not customer results.'}</div>`); S.appendChild(e);
+      const e = $('div', 'end', `<div class="tile">${TL.brand.logoSvg}</div><div class="name">${TL.brand.name}</div><div class="line"><span>${md(g.line)}</span></div><div class="btn">${TL.brand.cta}</div><div class="offer">${TL.brand.offer}</div><div class="fine">${TL.story ? 'Illustrative story and figures — not customer results.' : 'Figures shown are illustrative samples, not customer results.'}</div>`); S.appendChild(e);
       const q = (s) => e.querySelector(s);
-      tw(q('.mark'), t + 0.05, 0.5, { opacity: [0, 1], scale: [0.7, 1] }, 'back'); fade(q('.name'), t + 0.3, 0.4); tw(q('.line'), t + 0.55, 0.45, { opacity: [0, 1], y: [30, 0] }); tw(q('.btn'), t + 1.0, 0.45, { opacity: [0, 1], scale: [0.8, 1] }, 'back'); fade(q('.offer'), t + 1.4, 0.4); fade(q('.fine'), t + 1.6, 0.4);
-      tw(q('.btn'), t + 2.0, 0.5, { scale: [1, 1.05] }, 'io'); tw(q('.btn'), t + 2.5, 0.5, { scale: [1.05, 1] }, 'io');
-      sfx(t + 0.05, 'whoosh'); sfx(t + 1.0, 'pop');
+      tw(q('.tile'), t + 0.05, 0.4, { opacity: [0, 1], scale: [0.6, 1] }, 'back'); fade(q('.name'), t + 0.2, 0.3); tw(q('.line'), t + 0.4, 0.4, { opacity: [0, 1], y: [30, 0] }); tw(q('.btn'), t + 0.8, 0.4, { opacity: [0, 1], scale: [0.8, 1] }, 'back'); fade(q('.offer'), t + 1.1, 0.3); fade(q('.fine'), t + 1.2, 0.3);
+      tw(q('.btn'), t + 1.6, 0.4, { scale: [1, 1.06] }, 'io'); tw(q('.btn'), t + 2.0, 0.4, { scale: [1.06, 1] }, 'io');
+      sfx(t + 0.05, 'whoosh'); sfx(t + 0.8, 'pop');
+    },
+    // Zona de medición dibujada sobre el suelo de la escena + contador anclado a ella.
+    zone(sc, S, g, t) {
+      const q = sc.zoneQuad; if (!q) return; const W = sc.wrapEl;
+      const pts = q.map((p) => p.join(',')).join(' '); const mid = (a, b, f) => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; const m1 = mid(q[0], q[3], 0.55), m2 = mid(q[1], q[2], 0.55);
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 1080 1920'); svg.setAttribute('class', 'zone');
+      svg.innerHTML = `<polygon points="${pts}" fill="rgba(124,108,240,.26)" stroke="#b9afff" stroke-width="5" stroke-linejoin="round"/><line x1="${m1[0]}" y1="${m1[1]}" x2="${m2[0]}" y2="${m2[1]}" stroke="#d9d3ff" stroke-width="5" stroke-dasharray="22 16"/>`;
+      W.appendChild(svg); tw(svg, t + 0.15, 0.4, { opacity: [0, 1] });
+      const x = Math.min(q[0][0], q[3][0]), y = Math.min(q[0][1], q[1][1]);
+      const tag = $('div', 'ztag', `<b></b><span>${md(g.label)}</span><i>Illustrative data</i>`); tag.style.left = Math.max(40, Math.min(x + 20, 560)) + 'px'; const ty = y - 210; tag.style.top = (ty > 820 && ty < 1270 ? 300 : ty) + 'px'; if (ty > 820 && ty < 1270) tag.style.left = '56px'; W.appendChild(tag);
+      tw(tag, t + 0.3, 0.3, { opacity: [0, 1], y: [24, 0] }, 'back'); const n = tag.querySelector('b'); const steps = g.to - g.from; const span = Math.max(0.5, sc.dur - 0.9);
+      n.textContent = fmtInt(g.to); tw(n, t + 0.45, span, { num: [g.from, g.to, (v) => fmtInt(Math.floor(v + 0.001))] }, 'lin'); for (let i = 1; i <= steps; i++) sfx(t + 0.45 + (span * i) / steps, 'tick');
+    },
+    // Panel pequeño y translúcido dentro de la escena (no tapa el plano).
+    hud(sc, S, g, t) {
+      const h = $('div', 'hud', (g.title ? `<div class="ht">${md(g.title)}</div>` : '') + g.rows.map((r) => `<div class="hr"><span>${md(r.label)}</span><b></b></div>`).join('') + '<i>Illustrative data</i>'); h.style.left = g.pos[0] + 'px'; h.style.top = g.pos[1] + 'px'; S.appendChild(h);
+      tw(h, t + 0.1, 0.3, { opacity: [0, 1], x: [-30, 0] });
+      g.rows.forEach((r, i) => { const row = h.querySelectorAll('.hr')[i]; const at = t + (r.at ?? 0.25 + i * 0.7); if (i > 0 || r.at) tw(row, at, 0.3, { opacity: [0, 1], y: [14, 0] }); numTween(row.querySelector('b'), r.value, at, 0.7); sfx(at, 'tick'); });
     },
   };
+
+  // Homografía rectángulo → cuadrilátero (para "pintar" gráficos sobre una pantalla dentro del plano).
+  function m3d(w, h, q) {
+    const s = [[0, 0], [w, 0], [w, h], [0, h]]; const A = [], B = [];
+    for (let i = 0; i < 4; i++) { const [x, y] = s[i], [u, v] = q[i]; A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); B.push(u); A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); B.push(v); }
+    for (let c = 0; c < 8; c++) { let p = c; for (let r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r; [A[c], A[p]] = [A[p], A[c]]; [B[c], B[p]] = [B[p], B[c]];
+      for (let r = 0; r < 8; r++) if (r !== c) { const f = A[r][c] / A[c][c]; for (let k = c; k < 8; k++) A[r][k] -= f * A[c][k]; B[r] -= f * B[c]; } }
+    const H = B.map((b, i) => b / A[i][i]); return `matrix3d(${H[0]},${H[3]},0,${H[6]},${H[1]},${H[4]},0,${H[7]},0,0,1,0,${H[2]},${H[5]},0,1)`;
+  }
 
   window.build = (timeline) => {
     TL = timeline; const stage = document.getElementById('stage');
     TL.scenes.forEach((sc, si) => {
-      const S = $('div', 'scene'); stage.appendChild(S); const t = sc.start; const o = { sc, S, img: null };
-      if (sc.clip) { const img = $('img', 'vid' + (sc.dim ? ' blur' : '')); S.appendChild(img); o.img = img; S.appendChild($('div', sc.dim ? 'dim' : 'shade')); }
-      else { S.appendChild($('div', 'darkbg')); S.appendChild($('div', 'grid')); if (si > 0) sfx(t, 'whoosh'); if (!(sc.gfx || []).some((x) => x.t === 'end')) S.appendChild($('div', 'wm', `${TL.brand.logoSvg}<span>${TL.brand.name}</span>`)); }
-      const has = (k) => (sc.gfx || []).some((x) => x.t === k);
+      const has = (k) => (sc.gfx || []).some((x) => x.t === k); const isEnd = has('end');
+      const S = $('div', 'scene' + (isEnd ? ' endv' : '')); stage.appendChild(S); const t = sc.start; const o = { sc, S, img: null };
+      let C = S;
+      if (sc.shots) {
+        const W = $('div', 'vwrap'); S.appendChild(W); sc.wrapEl = W; o.wrap = W; const img = $('img', 'vid' + (sc.dim || isEnd ? ' blur' : '')); W.appendChild(img); o.img = img;
+        if (sc.screenQuad) { const q = sc.screenQuad; const w = 1080; const wd = (Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]) + Math.hypot(q[2][0] - q[3][0], q[2][1] - q[3][1])) / 2, hd = (Math.hypot(q[3][0] - q[0][0], q[3][1] - q[0][1]) + Math.hypot(q[2][0] - q[1][0], q[2][1] - q[1][1])) / 2; const h = Math.round((w * hd) / wd);
+          const scr = $('div', 'scr', `<div class="sh"><span>${TL.brand.name}</span><em>Sample data</em></div>`); scr.style.height = h + 'px'; scr.style.transform = m3d(w, h, q); W.appendChild(scr); C = $('div', 'scrin'); C.style.top = Math.round((h - 840) / 2 - 250) + 'px'; scr.appendChild(C); }
+        S.appendChild($('div', isEnd ? 'endtint' : sc.dim ? 'dim' : 'shade'));
+      } else { S.appendChild($('div', 'darkbg')); S.appendChild($('div', 'grid')); if (si > 0) sfx(t, 'whoosh'); if (!isEnd) S.appendChild($('div', 'wm', `${TL.brand.logoSvg}<span>${TL.brand.name}</span>`)); if (!isEnd) { C = $('div', 'dkwrap'); S.appendChild(C); } }
       const L = { dataTop: has('hook') || has('quote') || has('meme') ? 720 : has('tag') ? 400 : 300 };
-      let C = S; if (!sc.clip && !has('end')) { C = $('div', 'dkwrap'); S.appendChild(C); }
-      for (const g of sc.gfx || []) G[g.t](sc, C, g, t + (g.t === 'counter' || g.t === 'checklist' || g.t === 'tiles' ? 0 : g.at || 0), L);
-      if (TL.story && !has('end')) S.appendChild($('div', 'storytag', 'Illustrative story'));
+      for (const g of sc.gfx || []) { const inScr = sc.screenQuad && !['tag', 'hook'].includes(g.t); G[g.t](sc, inScr ? C : (C.className === 'scrin' ? S : C), g, t + (['counter', 'checklist', 'tiles', 'hud', 'zone'].includes(g.t) ? 0 : g.at || 0), L); }
+      if (TL.story && !isEnd) S.appendChild($('div', 'storytag', 'Illustrative story'));
       if (sc.caps && sc.caps.length) { const c = $('div', 'cap', '<span></span>'); S.appendChild(c); o.cap = c.firstChild; }
       scenes.push(o);
     });
@@ -176,10 +207,11 @@
     const T = i / TL.fps; const jobs = [];
     for (const o of scenes) {
       const { sc, S } = o; const on = T >= sc.start - 1e-6 && T < sc.start + sc.dur - 1e-6; S.style.display = on ? 'block' : 'none'; if (!on) continue;
-      if (o.img) { const c = sc.clip; const p = (T - sc.start) / sc.dur; const idx = clamp(Math.round((c.from + (T - sc.start) * c.speed) * TL.fps) + 1, 1, c.n); const src = `${c.dir}/${pad(idx)}.jpg`;
+      if (o.img) { const lt = T - sc.start; let sh = sc.shots[0]; for (const x of sc.shots) if (lt >= x.t0 - 1e-6) sh = x; const p = lt / sc.dur;
+        const idx = (Math.round((sh.from + (lt - sh.t0) * sh.speed) * TL.fps) % sh.n) + 1; const src = `${sh.dir}/${pad(idx)}.jpg`;
         if (o.img.dataset.s !== src) { o.img.dataset.s = src; o.img.src = src; jobs.push(o.img.decode().catch(() => {})); }
-        const z = c.zoomIn ? 1.03 + 0.05 * p : 1.08 - 0.05 * p; o.img.style.transform = `scale(${z.toFixed(4)})`; }
-      if (o.cap) { const ch = sc.caps.find((c) => T >= c.t0 && T < c.t1); if (ch) { o.cap.textContent = ch.text; const q = clamp((T - ch.t0) / 0.12); o.cap.style.opacity = 1; o.cap.style.transform = `scale(${(0.9 + 0.1 * EASE.out(q)).toFixed(3)})`; o.cap.style.display = 'inline-block'; } else o.cap.style.opacity = 0; }
+        const kb = sc.screenQuad ? 1.0 + 0.04 * p : sc.zoomIn ? 1.02 + 0.05 * p : 1.07 - 0.05 * p; o.wrap.style.transformOrigin = `${sh.ox}% ${sh.oy}%`; o.wrap.style.transform = `scale(${(kb * sh.z).toFixed(4)})`; }
+      if (o.cap) { const ch = sc.caps.find((c) => T >= c.t0 && T < c.t1); if (ch) { o.cap.textContent = ch.text; const q = clamp((T - ch.t0) / 0.1); o.cap.style.opacity = 1; o.cap.style.transform = `scale(${(0.9 + 0.1 * EASE.out(q)).toFixed(3)})`; o.cap.style.display = 'inline-block'; } else o.cap.style.opacity = 0; }
     }
     for (const [el, tr] of tracks) {
       const v = {};
