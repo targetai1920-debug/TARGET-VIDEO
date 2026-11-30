@@ -28,7 +28,7 @@ export const ADS = [
     { bg: 'dark', vo: 'And when. Hour by hour, twenty-four seven.', cap: 'And when. Hour by hour, 24/7.', es: 'Y cuándo. Hora a hora, 24/7.', gfx: [{ t: 'hours', title: 'Passers-by per hour', highlight: [17, 19] }] },
     END(`See your street in numbers. ${FREE}`, 'See your street **in numbers.**', 'Mira tu calle en cifras. Pruébalo gratis una semana.'),
   ] },
-  { ...meta('02'), scenes: [
+  { ...meta('02', { slug: 'pass-and-look', title: 'Pasar no es mirar' }), scenes: [
     { clip: 'c02a', vo: 'A hundred people just walked past your window.', es: 'Cien personas acaban de pasar por delante de tu escaparate.', gfx: [{ t: 'hook', text: '**100 people** just walked past your window.' }, { t: 'zone', label: 'Walked past', from: 94, to: 100 }] },
     { clip: 'c07b', vo: 'How many actually looked?', es: '¿Cuántas han mirado de verdad?', gfx: [{ t: 'hud', title: 'Of 100 passers-by', rows: [{ label: 'Looked', value: 32 }], pos: [56, 300] }] },
     { clip: 'c02b', vo: 'And for how long?', es: '¿Y durante cuánto tiempo?', tail: 0.4, gfx: [{ t: 'hud', title: 'Of 100 passers-by', rows: [{ label: 'Looked', value: 32, at: 0 }, { label: 'Est. viewing time', value: '3.4 s', at: 0.5 }], pos: [56, 300] }] },

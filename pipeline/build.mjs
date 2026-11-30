@@ -105,7 +105,7 @@ function plan(silent) {
       }
       scenes.push(sc); t += dur;
     });
-    out[ad.id] = { id: ad.id, slug: ad.slug, fps: FPS, W, H, dur: fr(t), story: !!ad.story, music: ad.music, scenes, brand: { ...BRAND, logoSvg: fs.readFileSync(P('brand/logo-mark.svg'), 'utf8') } };
+    out[ad.id] = { id: ad.id, slug: ad.slug, fps: FPS, W, H, dur: fr(t), story: !!ad.story, music: ad.music === 'calm' && !['12', '16'].includes(ad.id) ? 'drive' : ad.music, scenes, brand: { ...BRAND, logoSvg: fs.readFileSync(P('brand/logo-mark.svg'), 'utf8') } };
   }
   mkdir(P('work/timelines')); for (const [id, tl] of Object.entries(out)) fs.writeFileSync(P('work/timelines', id + '.json'), JSON.stringify(tl));
   if (!silent) { for (const tl of Object.values(out)) { const cuts = tl.scenes.reduce((a, s) => a + (s.shots ? s.shots.length : 1), 0); console.log(tl.id, tl.slug.padEnd(22), tl.dur.toFixed(1) + 's', cuts + ' planos', (tl.dur / cuts).toFixed(1) + 's/plano', tl.dur < 15 || tl.dur > 60 ? '  ⚠ FUERA DE 15–60s' : ''); } }
