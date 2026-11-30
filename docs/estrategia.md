@@ -64,3 +64,10 @@ La hipótesis y la señal de cada anuncio están registradas en `docs/guiones.md
 - La web actual no tiene píxel de Meta ni analítica (lo declara su README). Sin eso, Meta no puede optimizar por solicitudes ni medir conversiones; habrá que decidirlo antes de invertir.
 - El aspecto del dispositivo en los planos es ilustrativo: la web solo muestra el módulo de cámara, sin carcasa.
 - El audio se ha medido (duraciones, sonoridad, picos) pero no se ha escuchado: este entorno no permite la escucha. Conviene una escucha humana antes de publicar.
+
+## 7. Alcance de la revisión de la versión v1
+
+- **Imagen:** cada exportación final se revisó con una hoja de fotogramas (uno cada 1,25 s) y los 45 planos con hojas de 6 fotogramas. No se han visto los vídeos en movimiento a velocidad real, así que un defecto que dure pocos fotogramas podría no haberse detectado.
+- **Audio:** medido en cada exportación (sonoridad entre −14,2 y −13,3 LUFS, pico máximo −1,1 dBFS, sin silencios de más de 1,2 s). No se ha escuchado: pronunciación (por ejemplo «Sebastiaan»), naturalidad de la voz, gusto de la música y nivel de los efectos necesitan una escucha humana.
+- **Sincronía de subtítulos:** los subtítulos se reparten dentro de cada frase en proporción a su longitud, no con tiempos palabra a palabra.
+- **Correcciones hechas tras la revisión:** fondos atenuados demasiado oscuros, contador que tapaba el contador manual (05), tarjetas que pisaban subtítulos o etiquetas (07, 13), precio escrito con letras en un subtítulo (17), rótulo «Illustrative story» que pisaba el titular (20), cara con manchas rojas en un plano (12, regenerado) y lista que tapaba las caras (12).

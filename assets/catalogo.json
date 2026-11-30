@@ -1,0 +1,2986 @@
+{
+ "nota": "Consultar antes de generar o descargar. Los recursos seleccionados no se sobrescriben: una modificación es una versión nueva.",
+ "recursos": [
+  {
+   "id": "logo",
+   "ruta": "brand/logo-mark.svg",
+   "descripcion": "Logotipo (marca) copiado de la web pública",
+   "tecnico": "100,100,25/1 | N/A",
+   "procedencia": "web target-media, index.html",
+   "usos": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+   ],
+   "estado": "seleccionado",
+   "sha256": "6a26d3e39602f55c",
+   "bytes": 1255,
+   "mtime": 1796073088611
+  },
+  {
+   "id": "img:c01a",
+   "ruta": "assets/images/c01a.png",
+   "descripcion": "Inside a small independent clothing boutique, a woman shop owner in her 30s with dark curly hair tied back, wearing a cream knit sweater, st",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job b1b05613-57fa-4168-aad7-3c3fb383dc24",
+   "usos": [
+    "01"
+   ],
+   "estado": "seleccionado",
+   "sha256": "d394dfe3fc631467",
+   "bytes": 5870072,
+   "mtime": 1796074175324
+  },
+  {
+   "id": "clip:c01a",
+   "ruta": "assets/clips/c01a.mp4",
+   "descripcion": "Static camera. The woman carefully adjusts the scarf on the mannequin with both hands, then glances out through the window at the people wal",
+   "tecnico": "1080,1920,25/1 | 5.200000",
+   "procedencia": "Higgsfield magi_2 · job 9c3e63bc-3d69-4051-8116-9cce40594dc4",
+   "usos": [
+    "01"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "98a2b83707e5d5b9",
+   "bytes": 4586588,
+   "mtime": 1796074861488
+  },
+  {
+   "id": "img:c01b",
+   "ruta": "assets/images/c01b.png",
+   "descripcion": "Close-up from inside a shop: two hands of a technician pressing a small palm-sized matte-black rectangular device with a single small round ",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job 5dfa1814-3a22-4eb7-87eb-0c200fd718f9",
+   "usos": [
+    "01",
+    "14"
+   ],
+   "estado": "seleccionado",
+   "sha256": "f8e6aaeef8ac82b7",
+   "bytes": 5280761,
+   "mtime": 1796074303728
+  },
+  {
+   "id": "clip:c01b",
+   "ruta": "assets/clips/c01b.mp4",
+   "descripcion": "Slow gentle push-in. The hands press the small black device firmly against the window frame, hold a moment, then let go and move out of fram",
+   "tecnico": "1080,1920,25/1 | 8.080000",
+   "procedencia": "Higgsfield magi_2 · job 0e9da628-e3a5-49da-a1cc-ab85454f5024",
+   "usos": [
+    "01",
+    "14"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "d9e239bd35d48d4b",
+   "bytes": 5886474,
+   "mtime": 1796074862976
+  },
+  {
+   "id": "img:c01c",
+   "ruta": "assets/images/c01c.png",
+   "descripcion": "View from inside a small independent clothing boutique looking out through a large clean shop window onto the street. In the lower foregroun",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job 3639da60-cf8a-4e6f-a909-06484eb64825",
+   "usos": [
+    "01",
+    "16"
+   ],
+   "estado": "seleccionado",
+   "sha256": "7017207ce5e09669",
+   "bytes": 5308803,
+   "mtime": 1796074095470
+  },
+  {
+   "id": "clip:c01c",
+   "ruta": "assets/clips/c01c.mp4",
+   "descripcion": "Static locked-off camera inside the boutique. Pedestrians outside keep walking naturally past the shop window at a normal pace; one woman tu",
+   "tecnico": "1080,1920,25/1 | 11.280000",
+   "procedencia": "Higgsfield magi_2 · job 1179a0be-0990-4216-8909-a1fa2fb67937",
+   "usos": [
+    "01",
+    "16"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "cb37900246685dd5",
+   "bytes": 10441589,
+   "mtime": 1796074864512
+  },
+  {
+   "id": "img:c02a",
+   "ruta": "assets/images/c02a.png",
+   "descripcion": "High-angle view from a first-floor window looking down at the pavement in front of an independent shop with a large display window and a pla",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job dbe77f4e-aea6-400a-be80-dd0d1ba6f82e",
+   "usos": [
+    "02"
+   ],
+   "estado": "seleccionado",
+   "sha256": "ed6f26b1a6b53baf",
+   "bytes": 6583270,
+   "mtime": 1796074305000
+  },
+  {
+   "id": "clip:c02a",
+   "ruta": "assets/clips/c02a.mp4",
+   "descripcion": "Static high-angle camera. Pedestrians walk steadily in both directions past the shop window; one person turns their head toward the window b",
+   "tecnico": "1080,1920,25/1 | 6.160000",
+   "procedencia": "Higgsfield magi_2 · job bc2f77eb-1ea7-4e91-9e47-3d6c5a22d6dc",
+   "usos": [
+    "02"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "24d33470bf625ebb",
+   "bytes": 8133914,
+   "mtime": 1796074866084
+  },
+  {
+   "id": "img:c02b",
+   "ruta": "assets/images/c02b.png",
+   "descripcion": "Street-level side view of the pavement in front of an independent ceramics shop window. A man and a woman in their 30s have stopped in front",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job 7dea9023-69a4-48b6-9387-8c345f82d561",
+   "usos": [
+    "02"
+   ],
+   "estado": "seleccionado",
+   "sha256": "944f660c1d0eb66d",
+   "bytes": 6410543,
+   "mtime": 1796074306556
+  },
+  {
+   "id": "clip:c02b",
+   "ruta": "assets/clips/c02b.mp4",
+   "descripcion": "Static camera. The couple stands in front of the shop window looking at the display, the woman points and they lean in slightly, talking. Ot",
+   "tecnico": "1080,1920,25/1 | 10.000000",
+   "procedencia": "Higgsfield magi_2 · job 3fe68b7f-3bb3-4726-ab3f-bb57a37b688b",
+   "usos": [
+    "02"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "1ea8ebf5c8756cf8",
+   "bytes": 9316480,
+   "mtime": 1796074867500
+  },
+  {
+   "id": "img:c03a",
+   "ruta": "assets/images/c03a.png",
+   "descripcion": "Early morning inside a small homeware shop before opening. A woman shop owner in her 50s with short grey hair and glasses, wearing a navy ca",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job 43d2fde1-ad3b-494b-ad4b-1ddc7c01f95d",
+   "usos": [
+    "03"
+   ],
+   "estado": "seleccionado",
+   "sha256": "ccc599f052e32a87",
+   "bytes": 5526159,
+   "mtime": 1796074169936
+  },
+  {
+   "id": "clip:c03a",
+   "ruta": "assets/clips/c03a.mp4",
+   "descripcion": "Static camera. She opens the laptop lid fully, leans in and reads the screen attentively, then takes a sip of coffee. Calm, focused.",
+   "tecnico": "1080,1920,25/1 | 4.240000",
+   "procedencia": "Higgsfield magi_2 · job 4a24d082-acb1-46d9-a758-f4959b59cecd",
+   "usos": [
+    "03"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "7d78045488fdb5bc",
+   "bytes": 3469152,
+   "mtime": 1796074869660
+  },
+  {
+   "id": "img:c03b",
+   "ruta": "assets/images/c03b.png",
+   "descripcion": "The same woman shop owner in her 50s with short grey hair and glasses, navy cardigan, now standing just inside the glass door of her homewar",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job b8c372ce-c11e-469b-82dd-a3aece94a2a6",
+   "usos": [
+    "03"
+   ],
+   "estado": "seleccionado",
+   "sha256": "984b377a50fe0cd6",
+   "bytes": 5825190,
+   "mtime": 1796074253816
+  },
+  {
+   "id": "clip:c03b",
+   "ruta": "assets/clips/c03b.mp4",
+   "descripcion": "Static camera. She watches the street through the glass door, nods slightly to herself with a small confident smile. Pedestrians walk past o",
+   "tecnico": "1080,1920,25/1 | 7.120000",
+   "procedencia": "Higgsfield magi_2 · job 6fc9d51a-06b5-4580-92e0-b2dfc6df6e28",
+   "usos": [
+    "03"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "84f064ce8796b071",
+   "bytes": 5168399,
+   "mtime": 1796074871268
+  },
+  {
+   "id": "img:c04a",
+   "ruta": "assets/images/c04a.png",
+   "descripcion": "An empty neighbourhood café interior in the afternoon. The male owner in his 30s with a short beard and a black t-shirt stands behind the co",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job 58df8827-bc3c-4736-bc5c-0b7d9c70e54f",
+   "usos": [
+    "04"
+   ],
+   "estado": "seleccionado",
+   "sha256": "4f89e7e6c765508f",
+   "bytes": 5135242,
+   "mtime": 1796074385632
+  },
+  {
+   "id": "clip:c04a",
+   "ruta": "assets/clips/c04a.mp4",
+   "descripcion": "Static camera. He slowly wipes the counter, pauses and looks toward the door and the street outside, then continues wiping. The café stays e",
+   "tecnico": "1080,1920,25/1 | 6.160000",
+   "procedencia": "Higgsfield magi_2 · job 638dbfe3-e448-4162-8818-f37ab0b367d1",
+   "usos": [
+    "04"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "6f4317265ca0ace3",
+   "bytes": 3918190,
+   "mtime": 1796074872348
+  },
+  {
+   "id": "img:c04b",
+   "ruta": "assets/images/c04b.png",
+   "descripcion": "Exterior view from across the street of a small café frontage with a few empty terrace chairs and tables. Several pedestrians walk past on t",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job 36aaf7f4-9637-4633-aa4f-5c7ea9b1ea33",
+   "usos": [
+    "04"
+   ],
+   "estado": "seleccionado",
+   "sha256": "d5ca2af86b8de471",
+   "bytes": 6857717,
+   "mtime": 1796074386376
+  },
+  {
+   "id": "clip:c04b",
+   "ruta": "assets/clips/c04b.mp4",
+   "descripcion": "Static camera. Pedestrians walk past the café in both directions without looking at it; a cyclist rides past. Terrace stays empty.",
+   "tecnico": "1080,1920,25/1 | 4.240000",
+   "procedencia": "Higgsfield magi_2 · job f00aee42-32da-43f9-8884-5cc46ea670d1",
+   "usos": [
+    "04"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "83b2d701d6dda74f",
+   "bytes": 5373124,
+   "mtime": 1796075020092
+  },
+  {
+   "id": "img:c04c",
+   "ruta": "assets/images/c04c.png",
+   "descripcion": "View from inside a café through its large front window onto the street. In the foreground on a wooden bar by the window, two espresso cups s",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job 59891756-dbe2-4fcb-bc8a-1980b7bfecc2",
+   "usos": [
+    "04"
+   ],
+   "estado": "seleccionado",
+   "sha256": "24239347a226d5fe",
+   "bytes": 5649343,
+   "mtime": 1796074387928
+  },
+  {
+   "id": "clip:c04c",
+   "ruta": "assets/clips/c04c.mp4",
+   "descripcion": "Static camera inside the café. Pedestrians walk past the window outside; one man turns his head and glances inside as he walks by. Cups stay",
+   "tecnico": "1080,1920,25/1 | 5.200000",
+   "procedencia": "Higgsfield magi_2 · job c19ddc32-55fb-418f-9637-f911cd4eab34",
+   "usos": [
+    "04"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "e700d0fdad963776",
+   "bytes": 4744133,
+   "mtime": 1796075021076
+  },
+  {
+   "id": "img:c05a",
+   "ruta": "assets/images/c05a.png",
+   "descripcion": "A tired but good-humoured shop owner in his 40s wearing a dark green apron stands in the open doorway of his small independent boutique, hol",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job 9009dfc3-844f-4300-9e1f-dd5af33c4724",
+   "usos": [
+    "05"
+   ],
+   "estado": "seleccionado",
+   "sha256": "f986719b854eda52",
+   "bytes": 5703918,
+   "mtime": 1796074095476
+  },
+  {
+   "id": "clip:c05a",
+   "ruta": "assets/clips/c05a.mp4",
+   "descripcion": "Static camera. The shop owner clicks the hand tally counter with his thumb each time a pedestrian walks past, his eyes darting to follow eac",
+   "tecnico": "1080,1920,25/1 | 4.240000",
+   "procedencia": "Higgsfield magi_2 · job b9e9b4a6-faf5-4a48-93a6-dd644a74dd64",
+   "usos": [
+    "05"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "302f6d9282af287f",
+   "bytes": 4582832,
+   "mtime": 1796075022116
+  },
+  {
+   "id": "img:c05b",
+   "ruta": "assets/images/c05b.png",
+   "descripcion": "Inside a small independent gift shop, a woman customer in her 60s stands alone at an unattended wooden counter holding a small wrapped item,",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job 3ef4ab98-4bff-423f-bee2-c6817105a237",
+   "usos": [
+    "05"
+   ],
+   "estado": "seleccionado",
+   "sha256": "7505c59a398797db",
+   "bytes": 5765158,
+   "mtime": 1796074388840
+  },
+  {
+   "id": "clip:c05b",
+   "ruta": "assets/clips/c05b.mp4",
+   "descripcion": "Static camera. The customer waits at the empty counter, looks around, checks her watch and glances toward the open door with mild impatience",
+   "tecnico": "1080,1920,25/1 | 4.240000",
+   "procedencia": "Higgsfield magi_2 · job ef31ba09-50eb-414f-8547-707cbe9e22ac",
+   "usos": [
+    "05"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "36d803d5577b70a5",
+   "bytes": 3611818,
+   "mtime": 1796075023940
+  },
+  {
+   "id": "img:c05c",
+   "ruta": "assets/images/c05c.png",
+   "descripcion": "Close view from inside a shop: a small palm-sized matte-black rectangular device with a single small round lens and a tiny steady green stat",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job 226c8e9f-adfe-4943-bb58-aacd419681d0",
+   "usos": [
+    "05",
+    "20"
+   ],
+   "estado": "seleccionado",
+   "sha256": "209819391f41784f",
+   "bytes": 5495857,
+   "mtime": 1796074390340
+  },
+  {
+   "id": "clip:c05c",
+   "ruta": "assets/clips/c05c.mp4",
+   "descripcion": "Very slow push-in on the small black device. Its tiny green light stays steady. Blurred pedestrians walk past outside the window in the back",
+   "tecnico": "1080,1920,25/1 | 7.120000",
+   "procedencia": "Higgsfield magi_2 · job 1b6245eb-f4ce-4455-b8c9-419efc775817",
+   "usos": [
+    "05",
+    "20"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "69db6bfdd4cf5a61",
+   "bytes": 4676052,
+   "mtime": 1796075025536
+  },
+  {
+   "id": "img:c06a",
+   "ruta": "assets/images/c06a.png",
+   "descripcion": "Dusk on a shopping street. A bakery owner in his 50s wearing a white apron under an open jacket stands outside his small bakery, turning a k",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job 1df5a31a-c124-42f1-a65a-9afd824b4234",
+   "usos": [
+    "06"
+   ],
+   "estado": "seleccionado",
+   "sha256": "723fe6e071c6fc09",
+   "bytes": 6203264,
+   "mtime": 1796074391156
+  },
+  {
+   "id": "clip:c06a",
+   "ruta": "assets/clips/c06a.mp4",
+   "descripcion": "Static camera. He turns the key to lock the glass door, pulls the handle once to check it is locked, then turns away from the door. Pedestri",
+   "tecnico": "1080,1920,25/1 | 4.240000",
+   "procedencia": "Higgsfield magi_2 · job 88ad47e2-fecf-4a7c-8909-595442f6182a",
+   "usos": [
+    "06"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "1316cca1f4c2ee4e",
+   "bytes": 4499096,
+   "mtime": 1796075026720
+  },
+  {
+   "id": "img:c06b",
+   "ruta": "assets/images/c06b.png",
+   "descripcion": "Blue hour on a shopping street. A busy pavement with many pedestrians walking past a closed, dark bakery window. Warm street lamps and light",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job 4b7ef6fb-2caa-48dc-9c67-614de9d77b93",
+   "usos": [
+    "06"
+   ],
+   "estado": "seleccionado",
+   "sha256": "6cb69e8c7811a44f",
+   "bytes": 5785647,
+   "mtime": 1796074437484
+  },
+  {
+   "id": "clip:c06b",
+   "ruta": "assets/clips/c06b.mp4",
+   "descripcion": "Static camera. A steady dense stream of pedestrians walks past the dark closed shop window in both directions; a few cyclists pass in the ba",
+   "tecnico": "1080,1920,25/1 | 10.000000",
+   "procedencia": "Higgsfield magi_2 · job 6e2295b2-ca99-4bd3-9d29-edc21fa03697",
+   "usos": [
+    "06"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "1c678cdd1ccc7bf6",
+   "bytes": 12395955,
+   "mtime": 1796075172680
+  },
+  {
+   "id": "img:c07a",
+   "ruta": "assets/images/c07a.png",
+   "descripcion": "Evening inside a boutique shop window. A woman shop owner in her 40s with shoulder-length red hair, wearing a black turtleneck, carefully ad",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job aafca4e7-2ac4-4627-8fbc-0a551be8c688",
+   "usos": [
+    "07"
+   ],
+   "estado": "seleccionado",
+   "sha256": "2ccd0d905500a1b2",
+   "bytes": 5021314,
+   "mtime": 1796074438144
+  },
+  {
+   "id": "clip:c07a",
+   "ruta": "assets/clips/c07a.mp4",
+   "descripcion": "Static camera. She adjusts the collar and smooths the sleeve of the coat on the mannequin, steps back half a step to judge it, then adjusts ",
+   "tecnico": "1080,1920,25/1 | 4.240000",
+   "procedencia": "Higgsfield magi_2 · job 06483717-50b1-4364-9257-cb94c3e96e48",
+   "usos": [
+    "07"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "de4909797d7ea259",
+   "bytes": 2962801,
+   "mtime": 1796075028500
+  },
+  {
+   "id": "img:c07b",
+   "ruta": "assets/images/c07b.png",
+   "descripcion": "Morning, seen from the pavement at an angle: a boutique display window with a mannequin wearing a camel coat. Five pedestrians walk past on ",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job 785e562c-c33f-42be-8c5a-0a999f427889",
+   "usos": [
+    "07"
+   ],
+   "estado": "seleccionado",
+   "sha256": "07a4c095ffcf0fe9",
+   "bytes": 6168977,
+   "mtime": 1796074438780
+  },
+  {
+   "id": "clip:c07b",
+   "ruta": "assets/clips/c07b.mp4",
+   "descripcion": "Static camera. Pedestrians walk past the boutique window; the man slows down, looks at the display for a moment, then continues walking. Oth",
+   "tecnico": "1080,1920,25/1 | 8.080000",
+   "procedencia": "Higgsfield magi_2 · job 7dc9933f-9da4-4152-91ef-921e6bd17c35",
+   "usos": [
+    "07"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "732fc9a0697c4518",
+   "bytes": 8503773,
+   "mtime": 1796075176460
+  },
+  {
+   "id": "img:c08a",
+   "ruta": "assets/images/c08a.png",
+   "descripcion": "Top-down close-up of a wooden desk in the back office of a small shop: two hands holding a printed invoice sheet with blurred, unreadable gr",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job c2cbd3d6-b698-42c5-8ce1-cefb8bfe861c",
+   "usos": [
+    "08"
+   ],
+   "estado": "seleccionado",
+   "sha256": "8c2088674acbf1b5",
+   "bytes": 5721068,
+   "mtime": 1796074440300
+  },
+  {
+   "id": "clip:c08a",
+   "ruta": "assets/clips/c08a.mp4",
+   "descripcion": "Static top-down camera. One hand puts the invoice down on the desk and taps a few keys on the calculator, the other hand picks up the shop k",
+   "tecnico": "1080,1920,25/1 | 4.240000",
+   "procedencia": "Higgsfield magi_2 · job a5d36ab5-47b3-4449-b2e6-d8151f31fdd3",
+   "usos": [
+    "08"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "d3314f40aca02485",
+   "bytes": 4268281,
+   "mtime": 1796075179348
+  },
+  {
+   "id": "img:c08b",
+   "ruta": "assets/images/c08b.png",
+   "descripcion": "Wide golden-hour shot of a small independent corner shop with large display windows on a lively street. Pedestrians and two cyclists pass in",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job bb94a609-97ec-463d-a91c-29c64950e350",
+   "usos": [
+    "08",
+    "17"
+   ],
+   "estado": "seleccionado",
+   "sha256": "a50fd6c83085a6ec",
+   "bytes": 6554027,
+   "mtime": 1796074441060
+  },
+  {
+   "id": "clip:c08b",
+   "ruta": "assets/clips/c08b.mp4",
+   "descripcion": "Very slow push-in. Pedestrians walk past the shopfront in both directions and cyclists ride by; warm sunlight flickers between passers-by.",
+   "tecnico": "1080,1920,25/1 | 9.040000",
+   "procedencia": "Higgsfield magi_2 · job 96d60f47-2e74-453e-a4b1-852bf233badd",
+   "usos": [
+    "08",
+    "17"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "f1fd01900bfacf8f",
+   "bytes": 19782055,
+   "mtime": 1796075181984
+  },
+  {
+   "id": "img:c09a",
+   "ruta": "assets/images/c09a.png",
+   "descripcion": "A woman restaurant owner in her 30s with a ponytail, wearing a linen apron, carries a wooden A-frame pavement sign with a completely blank b",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job 673b2810-b30c-44a4-ad53-c373429b7125",
+   "usos": [
+    "09"
+   ],
+   "estado": "seleccionado",
+   "sha256": "01c94d9d5b5b1fcb",
+   "bytes": 6473126,
+   "mtime": 1796074442640
+  },
+  {
+   "id": "clip:c09a",
+   "ruta": "assets/clips/c09a.mp4",
+   "descripcion": "Static camera. She carries the A-frame sign out, sets it down on the pavement, opens its legs and adjusts its angle toward the street, then ",
+   "tecnico": "1080,1920,25/1 | 9.040000",
+   "procedencia": "Higgsfield magi_2 · job 620285f5-d755-4ce9-b0f1-4382d6333a5f",
+   "usos": [
+    "09"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "cde6fa4c2d2a7a61",
+   "bytes": 9593854,
+   "mtime": 1796075329780
+  },
+  {
+   "id": "img:c09b",
+   "ruta": "assets/images/c09b.png",
+   "descripcion": "Lunchtime on a lively shopping street: many office workers and shoppers walk past a small lunchroom terrace, some carrying takeaway paper ba",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job db5d558e-af90-42ac-b729-5fb83ff8ddc6",
+   "usos": [
+    "09"
+   ],
+   "estado": "seleccionado",
+   "sha256": "d55bbb6423a028a4",
+   "bytes": 7254822,
+   "mtime": 1796074490056
+  },
+  {
+   "id": "clip:c09b",
+   "ruta": "assets/clips/c09b.mp4",
+   "descripcion": "Static camera. A dense flow of people walks past the lunchroom terrace in both directions, some carrying takeaway bags; a couple glances at ",
+   "tecnico": "1080,1920,25/1 | 4.240000",
+   "procedencia": "Higgsfield magi_2 · job dded732b-f8b3-43f8-85d4-10c9d72aa271",
+   "usos": [
+    "09"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "50c3d81991d1f648",
+   "bytes": 6924954,
+   "mtime": 1796075185640
+  },
+  {
+   "id": "img:c10a",
+   "ruta": "assets/images/c10a.png",
+   "descripcion": "Over-the-shoulder view from inside a café: the owner, a man in his 60s with grey hair wearing a brown apron, stands behind the front window ",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job c7ccee7c-3348-4df3-9d75-0c200c2c631f",
+   "usos": [
+    "10"
+   ],
+   "estado": "seleccionado",
+   "sha256": "e6f030f5e151fb82",
+   "bytes": 5804060,
+   "mtime": 1796074490776
+  },
+  {
+   "id": "clip:c10a",
+   "ruta": "assets/clips/c10a.mp4",
+   "descripcion": "Static camera. He watches the people walking past outside, slowly turning his head to follow them, and takes a sip from his cup.",
+   "tecnico": "1080,1920,25/1 | 6.160000",
+   "procedencia": "Higgsfield magi_2 · job c9a61957-9fd0-4877-905d-3c8a8fc2b550",
+   "usos": [
+    "10"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "f5f4fd5997d34d5a",
+   "bytes": 5422406,
+   "mtime": 1796075187960
+  },
+  {
+   "id": "img:c10b",
+   "ruta": "assets/images/c10b.png",
+   "descripcion": "Medium telephoto shot of a mixed group of pedestrians walking toward the camera on a shopping street: two students with backpacks, an older ",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job f52f8311-1675-478f-8e7b-83fcda252e9c",
+   "usos": [
+    "10"
+   ],
+   "estado": "seleccionado",
+   "sha256": "c24fe9ad217e269e",
+   "bytes": 6303152,
+   "mtime": 1796074491480
+  },
+  {
+   "id": "clip:c10b",
+   "ruta": "assets/clips/c10b.mp4",
+   "descripcion": "Static telephoto camera. The pedestrians walk toward the camera at a natural pace, chatting; more people of different ages follow behind the",
+   "tecnico": "1080,1920,25/1 | 6.160000",
+   "procedencia": "Higgsfield magi_2 · job 4a71a1b5-aa3d-46d5-bbc4-8647992ba53a",
+   "usos": [
+    "10"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "1db0b078284efdc3",
+   "bytes": 7812625,
+   "mtime": 1796075190100
+  },
+  {
+   "id": "img:c11a",
+   "ruta": "assets/images/c11a.png",
+   "descripcion": "Inside a small specialty coffee bar: a woman barista-owner in her late 20s with a short blonde ponytail and a grey apron works at an espress",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job b876250e-0122-464f-a1cd-a3016c8ad4e0",
+   "usos": [
+    "11"
+   ],
+   "estado": "seleccionado",
+   "sha256": "3a5144052acfd659",
+   "bytes": 6032822,
+   "mtime": 1796074170976
+  },
+  {
+   "id": "clip:c11a",
+   "ruta": "assets/clips/c11a.mp4",
+   "descripcion": "Static camera. She locks the portafilter into the espresso machine, places a cup under it and starts the shot, eyes fixed on the machine. Be",
+   "tecnico": "1080,1920,25/1 | 6.160000",
+   "procedencia": "Higgsfield magi_2 · job 996e65c9-e4b9-45b1-b3c1-aa405ff3e0ad",
+   "usos": [
+    "11"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "3a10ad66141e2404",
+   "bytes": 6434869,
+   "mtime": 1796075332044
+  },
+  {
+   "id": "img:c11b",
+   "ruta": "assets/images/c11b.png",
+   "descripcion": "The same woman barista-owner in her late 20s with a short blonde ponytail and grey apron, same coffee bar, now closer: she pours steamed mil",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job 5ef08a1f-3e2c-44d5-aced-122741db269d",
+   "usos": [
+    "11"
+   ],
+   "estado": "seleccionado",
+   "sha256": "45881c578bf8055e",
+   "bytes": 6436984,
+   "mtime": 1796074255132
+  },
+  {
+   "id": "clip:c11b",
+   "ruta": "assets/clips/c11b.mp4",
+   "descripcion": "Static camera. She pours steamed milk into the cup, concentrating on the latte art, never looking up. Behind her, pedestrians walk past the ",
+   "tecnico": "1080,1920,25/1 | 9.040000",
+   "procedencia": "Higgsfield magi_2 · job 3d2acd57-0584-4e74-bea0-9bc377006f2c",
+   "usos": [
+    "11"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "d3166150ffdb05d9",
+   "bytes": 9566457,
+   "mtime": 1796075433176
+  },
+  {
+   "id": "img:c12a",
+   "ruta": "assets/images/c12a.png",
+   "descripcion": "A shop owner, a man in his 40s wearing a grey wool sweater, stands on the pavement outside his small bookshop with his arms crossed, looking",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job 6b6e183e-9aeb-4ecf-ab2f-8419254f650d",
+   "usos": [
+    "12"
+   ],
+   "estado": "seleccionado",
+   "sha256": "e1e8c471611162ed",
+   "bytes": 6570391,
+   "mtime": 1796074492192
+  },
+  {
+   "id": "clip:c12a",
+   "ruta": "assets/clips/c12a.mp4",
+   "descripcion": "Static camera. He looks up at the top corner of the shop window with a doubtful expression, tilts his head and frowns slightly.",
+   "tecnico": "1080,1920,25/1 | 4.240000",
+   "procedencia": "Higgsfield magi_2 · job 24fdbef3-3c38-4f27-875c-39906b6fd018",
+   "usos": [
+    "12"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "00001387cacef83b",
+   "bytes": 4817935,
+   "mtime": 1796075333292
+  },
+  {
+   "id": "img:c12b",
+   "ruta": "assets/images/c12b.png",
+   "descripcion": "Inside a small bookshop by the front window: a woman technician in her 30s wearing a plain dark polo shirt holds a tablet and explains somet",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job dd872c1a-903b-4804-a051-550e582a3900",
+   "usos": [
+    "12"
+   ],
+   "estado": "seleccionado",
+   "sha256": "2f2df7ee281c81da",
+   "bytes": 5983636,
+   "mtime": 1796076847753
+  },
+  {
+   "id": "clip:c12b",
+   "ruta": "assets/clips/c12b.mp4",
+   "descripcion": "Static camera. The technician points at the upper corner of the window, then shows the owner something on her tablet; he nods, listening att",
+   "tecnico": "1080,1920,25/1 | 10.000000",
+   "procedencia": "Higgsfield magi_2 · job 3187ddfa-dae3-4dee-9590-247f8cc2cfe0",
+   "usos": [
+    "12"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "d5a35d72aaadf18c",
+   "bytes": 9988640,
+   "mtime": 1796077556892
+  },
+  {
+   "id": "img:c13a",
+   "ruta": "assets/images/c13a.png",
+   "descripcion": "A woman shop owner in her 40s with a black bob haircut wearing a denim shirt stands in the middle of her plant and gift shop holding a table",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job a45cf9e5-0a59-4615-9ebb-bab070493c24",
+   "usos": [
+    "13"
+   ],
+   "estado": "seleccionado",
+   "sha256": "ff9c630e31a823fd",
+   "bytes": 6455863,
+   "mtime": 1796074494360
+  },
+  {
+   "id": "clip:c13a",
+   "ruta": "assets/clips/c13a.mp4",
+   "descripcion": "Static camera. She looks at the tablet, scrolls with one finger, then looks up thoughtfully toward the shop window, as if wondering what to ",
+   "tecnico": "1080,1920,25/1 | 10.000000",
+   "procedencia": "Higgsfield magi_2 · job 24ec7329-796f-4a16-9476-2d67f5776b39",
+   "usos": [
+    "13"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "330401772ee87af6",
+   "bytes": 9140155,
+   "mtime": 1796075434884
+  },
+  {
+   "id": "img:c13b",
+   "ruta": "assets/images/c13b.png",
+   "descripcion": "Close view from inside a plant and gift shop: two hands rearranging ceramic vases and small potted plants on a wooden display in the shop wi",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job dbc36a30-712a-4873-9d34-8b241574a366",
+   "usos": [
+    "13"
+   ],
+   "estado": "seleccionado",
+   "sha256": "0ef353be28f9302a",
+   "bytes": 6261188,
+   "mtime": 1796074528708
+  },
+  {
+   "id": "clip:c13b",
+   "ruta": "assets/clips/c13b.mp4",
+   "descripcion": "Static camera. The hands move a large vase to the centre of the window display and reposition two small plants beside it. Blurred pedestrian",
+   "tecnico": "1080,1920,25/1 | 7.120000",
+   "procedencia": "Higgsfield magi_2 · job 3c2e3dfb-b9f7-4fb5-a4e4-85e7d93fe240",
+   "usos": [
+    "13"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "0d14186c04155b30",
+   "bytes": 6925094,
+   "mtime": 1796075335112
+  },
+  {
+   "id": "img:c14b",
+   "ruta": "assets/images/c14b.png",
+   "descripcion": "A friendly woman in her 30s wearing a light headset sits at a tidy desk with a laptop in a small bright office, mid-conversation, smiling an",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job 6c78bd62-da93-43e1-b211-85e26d677d74",
+   "usos": [
+    "14"
+   ],
+   "estado": "seleccionado",
+   "sha256": "ee14e7c448e62600",
+   "bytes": 5690914,
+   "mtime": 1796074529980
+  },
+  {
+   "id": "clip:c14b",
+   "ruta": "assets/clips/c14b.mp4",
+   "descripcion": "Static camera. She talks warmly into the headset, nods and gestures with one hand while glancing at her laptop.",
+   "tecnico": "1080,1920,25/1 | 5.200000",
+   "procedencia": "Higgsfield magi_2 · job ffbf8307-f35b-4d21-9f10-46b7631d91c0",
+   "usos": [
+    "14"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "cde0fc9788f18554",
+   "bytes": 4466282,
+   "mtime": 1796075337000
+  },
+  {
+   "id": "img:c15a",
+   "ruta": "assets/images/c15a.png",
+   "descripcion": "Evening in a closed small flower shop. The owner, a woman in her 30s with long dark braided hair wearing an olive apron, sits on a stool by ",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job 0bab723d-6122-4f32-87bb-ba05b7e2a49d",
+   "usos": [
+    "15"
+   ],
+   "estado": "seleccionado",
+   "sha256": "6d0c0add8e62bb4b",
+   "bytes": 5554603,
+   "mtime": 1796074530600
+  },
+  {
+   "id": "clip:c15a",
+   "ruta": "assets/clips/c15a.mp4",
+   "descripcion": "Static camera. She types on her smartphone with both thumbs, pauses to think, then continues typing and nods.",
+   "tecnico": "1080,1920,25/1 | 6.160000",
+   "procedencia": "Higgsfield magi_2 · job 644c90df-1554-4ea8-abee-42b2b9354396",
+   "usos": [
+    "15"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "2b34a5c30dc8b979",
+   "bytes": 4329973,
+   "mtime": 1796075547272
+  },
+  {
+   "id": "img:c15b",
+   "ruta": "assets/images/c15b.png",
+   "descripcion": "Daytime on the pavement in front of a small flower shop: a male technician in his 30s in a plain dark jacket holding a tablet stands next to",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job b1a17dc5-c940-4f65-938c-9dad2314bae5",
+   "usos": [
+    "15"
+   ],
+   "estado": "seleccionado",
+   "sha256": "a934da087a9c8cc3",
+   "bytes": 6498957,
+   "mtime": 1796074531888
+  },
+  {
+   "id": "clip:c15b",
+   "ruta": "assets/clips/c15b.mp4",
+   "descripcion": "Static camera. The technician gestures along the shop window and the entrance, checking something on his tablet; the owner follows his gestu",
+   "tecnico": "1080,1920,25/1 | 7.120000",
+   "procedencia": "Higgsfield magi_2 · job 56384a20-dd2a-425e-8999-8a25c4ad27ae",
+   "usos": [
+    "15"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "36790176d4e71f77",
+   "bytes": 6766577,
+   "mtime": 1796075548632
+  },
+  {
+   "id": "img:c16a",
+   "ruta": "assets/images/c16a.png",
+   "descripcion": "View from inside a shop through a rain-covered display window: raindrops and streaks on the glass in sharp focus, pedestrians with umbrellas",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job 0da5b40c-4c7d-4e6f-93dc-0ec0a89d156b",
+   "usos": [
+    "16"
+   ],
+   "estado": "seleccionado",
+   "sha256": "4e0f3b99bbb1230c",
+   "bytes": 7059672,
+   "mtime": 1796074533160
+  },
+  {
+   "id": "clip:c16a",
+   "ruta": "assets/clips/c16a.mp4",
+   "descripcion": "Static camera. Raindrops run down the glass; blurred pedestrians with umbrellas hurry past outside.",
+   "tecnico": "1080,1920,25/1 | 5.200000",
+   "procedencia": "Higgsfield magi_2 · job 2abe319f-4bde-4bc3-8c5f-656a5ee7d808",
+   "usos": [
+    "16"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "fb833705fce1c805",
+   "bytes": 8178817,
+   "mtime": 1796075550220
+  },
+  {
+   "id": "img:c16b",
+   "ruta": "assets/images/c16b.png",
+   "descripcion": "View from inside a small shop looking out through the display window: a plain white delivery van with no markings is parked directly in fron",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job c3776924-aa7a-4c54-94d1-c7cfcaab9b89",
+   "usos": [
+    "16"
+   ],
+   "estado": "seleccionado",
+   "sha256": "4e9b97c1c0860fa9",
+   "bytes": 5381104,
+   "mtime": 1796074533792
+  },
+  {
+   "id": "clip:c16b",
+   "ruta": "assets/clips/c16b.mp4",
+   "descripcion": "Static camera. Pedestrians squeeze past in the narrow gap between the parked white van and the shop window; the van stays still.",
+   "tecnico": "1080,1920,25/1 | 8.080000",
+   "procedencia": "Higgsfield magi_2 · job ba696b11-83e2-4d89-a269-e4849697a114",
+   "usos": [
+    "16"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "a6051c4d6e1b62c9",
+   "bytes": 8332538,
+   "mtime": 1796075552572
+  },
+  {
+   "id": "img:c18a",
+   "ruta": "assets/images/c18a.png",
+   "descripcion": "Point of view from inside a shop display window looking straight out through the glass at eye level. Dark silhouettes of two mannequin shoul",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job 512851dc-735e-4e64-9ca2-b00bd4c6c18d",
+   "usos": [
+    "18"
+   ],
+   "estado": "seleccionado",
+   "sha256": "1b69ea92bb01a678",
+   "bytes": 5637611,
+   "mtime": 1796074172400
+  },
+  {
+   "id": "clip:c18a",
+   "ruta": "assets/clips/c18a.mp4",
+   "descripcion": "Static camera, first-person view of the shop window. Pedestrians walk past close to the glass from both sides; some glance directly into the",
+   "tecnico": "1080,1920,25/1 | 6.160000",
+   "procedencia": "Higgsfield magi_2 · job a226586f-df42-43f4-bb2a-58029569af0e",
+   "usos": [
+    "18"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "139ca36c24f2f6e3",
+   "bytes": 5460782,
+   "mtime": 1796075554816
+  },
+  {
+   "id": "img:c18b",
+   "ruta": "assets/images/c18b.png",
+   "descripcion": "The same point of view from inside the shop display window, dark mannequin shoulder silhouettes at the left and right edges. A young couple ",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job 5342cb28-af32-4911-9277-28c381432f07",
+   "usos": [
+    "18"
+   ],
+   "estado": "seleccionado",
+   "sha256": "f0166d82ea50151d",
+   "bytes": 5674675,
+   "mtime": 1796074256648
+  },
+  {
+   "id": "clip:c18b",
+   "ruta": "assets/clips/c18b.mp4",
+   "descripcion": "Static camera. The couple leans toward the glass looking at the display just below the camera, pointing and talking; other pedestrians keep ",
+   "tecnico": "1080,1920,25/1 | 7.120000",
+   "procedencia": "Higgsfield magi_2 · job 6cf6e9fb-5ad7-45ff-b402-7f94c86bae59",
+   "usos": [
+    "18"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "6379d7699819412a",
+   "bytes": 6302354,
+   "mtime": 1796075650176
+  },
+  {
+   "id": "img:c18c",
+   "ruta": "assets/images/c18c.png",
+   "descripcion": "Inside a small record shop: the owner, a man in his 30s with a moustache wearing a beanie, sits behind the counter scrolling on his smartpho",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job b7c3aae8-0d91-4cd6-9795-1fca11df5c1f",
+   "usos": [
+    "18"
+   ],
+   "estado": "seleccionado",
+   "sha256": "f1008daa4de75243",
+   "bytes": 5858837,
+   "mtime": 1796074569460
+  },
+  {
+   "id": "clip:c18c",
+   "ruta": "assets/clips/c18c.mp4",
+   "descripcion": "Static camera. He scrolls on his phone without looking up. Behind him, pedestrians walk past the shop window and one stops briefly to look i",
+   "tecnico": "1080,1920,25/1 | 5.200000",
+   "procedencia": "Higgsfield magi_2 · job 19b047a0-a9f7-477c-8906-d8b373dea795",
+   "usos": [
+    "18"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "f642295f3369724a",
+   "bytes": 4518559,
+   "mtime": 1796075652196
+  },
+  {
+   "id": "img:c19a",
+   "ruta": "assets/images/c19a.png",
+   "descripcion": "Frontal view from across a pedestrian shopping street of an independent shopfront with two large display windows. A dense stream of about tw",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job 94dcb1a0-14c2-4650-b18b-9017c14ce84f",
+   "usos": [
+    "19"
+   ],
+   "estado": "seleccionado",
+   "sha256": "ac1517ed931e6f6a",
+   "bytes": 6967159,
+   "mtime": 1796074200684
+  },
+  {
+   "id": "clip:c19a",
+   "ruta": "assets/clips/c19a.mp4",
+   "descripcion": "Static frontal camera. A continuous dense stream of pedestrians walks past the shopfront in both directions at different speeds, overlapping",
+   "tecnico": "1080,1920,25/1 | 9.040000",
+   "procedencia": "Higgsfield magi_2 · job 8fde402a-dd6a-4a9e-9771-66e4fceca274",
+   "usos": [
+    "19"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "912372b9ee7cc67f",
+   "bytes": 16353442,
+   "mtime": 1796075772936
+  },
+  {
+   "id": "img:c19b",
+   "ruta": "assets/images/c19b.png",
+   "descripcion": "The same frontal view of the same independent shopfront with two large display windows, slightly closer. Pedestrians walk past in both direc",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job 9923a7bf-90f9-45a3-8ccc-ea143aac003c",
+   "usos": [
+    "19"
+   ],
+   "estado": "seleccionado",
+   "sha256": "a04a2fc0f632499d",
+   "bytes": 6688153,
+   "mtime": 1796074257360
+  },
+  {
+   "id": "clip:c19b",
+   "ruta": "assets/clips/c19b.mp4",
+   "descripcion": "Static frontal camera. Pedestrians walk past the shopfront in both directions; two of them turn their heads to look at the display window as",
+   "tecnico": "1080,1920,25/1 | 9.040000",
+   "procedencia": "Higgsfield magi_2 · job c50c8050-317c-4ab4-9567-6fdfd0894fdc",
+   "usos": [
+    "19"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "133f1e98a74fb12b",
+   "bytes": 13160725,
+   "mtime": 1796075774872
+  },
+  {
+   "id": "img:c20a",
+   "ruta": "assets/images/c20a.png",
+   "descripcion": "Morning. Sebastiaan, a tall man in his mid-40s with short sandy-blond hair and light stubble, wearing a navy work apron over a grey sweater,",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job 58e22056-0ede-4670-ab39-45faa3be54cc",
+   "usos": [
+    "20"
+   ],
+   "estado": "seleccionado",
+   "sha256": "6abb264793c317c0",
+   "bytes": 6134206,
+   "mtime": 1796074173876
+  },
+  {
+   "id": "clip:c20a",
+   "ruta": "assets/clips/c20a.mp4",
+   "descripcion": "Static camera. He unlocks the door of his bicycle shop and pushes it open, glancing over his shoulder at the busy street. Cyclists and pedes",
+   "tecnico": "1080,1920,25/1 | 5.200000",
+   "procedencia": "Higgsfield magi_2 · job 7ef8fda9-5fcb-4e62-b656-094c7d57943d",
+   "usos": [
+    "20"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "dbf004650acd5848",
+   "bytes": 5995859,
+   "mtime": 1796075776304
+  },
+  {
+   "id": "img:c20b",
+   "ruta": "assets/images/c20b.png",
+   "descripcion": "The same man, Sebastiaan, tall, mid-40s, short sandy-blond hair, light stubble, navy work apron over a grey sweater, rolls a metal display r",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job 5ebe269f-3936-452e-ba76-1fee80d11fb4",
+   "usos": [
+    "20"
+   ],
+   "estado": "seleccionado",
+   "sha256": "7ed1fd536d8c1151",
+   "bytes": 6413919,
+   "mtime": 1796074258872
+  },
+  {
+   "id": "clip:c20b",
+   "ruta": "assets/clips/c20b.mp4",
+   "descripcion": "Static camera. He rolls the display rack out onto the pavement, positions it next to the door and straightens a helmet on it. Pedestrians wa",
+   "tecnico": "1080,1920,25/1 | 7.120000",
+   "procedencia": "Higgsfield magi_2 · job 6c0dd682-ba10-4df1-b67c-61c7e59fb382",
+   "usos": [
+    "20"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "1eea6911f0ddf64c",
+   "bytes": 9054125,
+   "mtime": 1796075653364
+  },
+  {
+   "id": "img:c20c",
+   "ruta": "assets/images/c20c.png",
+   "descripcion": "Night inside the same bicycle shop. The same man, Sebastiaan, mid-40s, short sandy-blond hair, light stubble, grey sweater, sits alone at th",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job b9680d4c-9f4a-4fe7-9574-1383d6dad074",
+   "usos": [
+    "20"
+   ],
+   "estado": "seleccionado",
+   "sha256": "9d95d468ed1679a5",
+   "bytes": 5299869,
+   "mtime": 1796074253184
+  },
+  {
+   "id": "clip:c20c",
+   "ruta": "assets/clips/c20c.mp4",
+   "descripcion": "Static camera. He looks down at the papers, taps the calculator, then leans back and rubs his forehead with a sigh.",
+   "tecnico": "1080,1920,25/1 | 4.240000",
+   "procedencia": "Higgsfield magi_2 · job a2f23e0c-0998-4cda-b6b4-3e412e9e81b2",
+   "usos": [
+    "20"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "871f0b0de80d761f",
+   "bytes": 3528709,
+   "mtime": 1796075654788
+  },
+  {
+   "id": "img:c20e",
+   "ruta": "assets/images/c20e.png",
+   "descripcion": "Exterior of the same small bicycle shop in the early evening: pedestrians and cyclists pass the shop window without looking at it. Inside be",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job 844f6c38-230e-4cf4-898b-d161d9104ef8",
+   "usos": [
+    "20"
+   ],
+   "estado": "seleccionado",
+   "sha256": "6e401152595debb8",
+   "bytes": 6099620,
+   "mtime": 1796074302476
+  },
+  {
+   "id": "clip:c20e",
+   "ruta": "assets/clips/c20e.mp4",
+   "descripcion": "Static camera. Pedestrians and cyclists pass the bicycle shop window without turning their heads. Inside, the man watches them go by.",
+   "tecnico": "1080,1920,25/1 | 6.160000",
+   "procedencia": "Higgsfield magi_2 · job 3defc1e2-8d72-419c-94e2-5088ede74801",
+   "usos": [
+    "20"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "99f38d350ccb43f3",
+   "bytes": 6928780,
+   "mtime": 1796075778368
+  },
+  {
+   "id": "img:c20f",
+   "ruta": "assets/images/c20f.png",
+   "descripcion": "Inside the same bicycle shop window area: the same man, Sebastiaan, mid-40s, short sandy-blond hair, light stubble, navy work apron over a g",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job 9b428e5e-5a47-42a4-887e-18fdd247fe0e",
+   "usos": [
+    "20"
+   ],
+   "estado": "seleccionado",
+   "sha256": "e9812dba076f7cee",
+   "bytes": 6584942,
+   "mtime": 1796074336868
+  },
+  {
+   "id": "clip:c20f",
+   "ruta": "assets/clips/c20f.mp4",
+   "descripcion": "Static camera. He lifts the bright orange bicycle onto the display stand in the window, straightens the handlebar and steps back to look at ",
+   "tecnico": "1080,1920,25/1 | 8.080000",
+   "procedencia": "Higgsfield magi_2 · job 81e0b24a-3ad7-4442-99a9-5e8e92e6ecd2",
+   "usos": [
+    "20"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "0b334ed5e1be3a1c",
+   "bytes": 11856478,
+   "mtime": 1796075820436
+  },
+  {
+   "id": "img:c20g",
+   "ruta": "assets/images/c20g.png",
+   "descripcion": "Early evening. The same man, Sebastiaan, mid-40s, short sandy-blond hair, light stubble, navy work apron over a grey sweater, leans relaxed ",
+   "tecnico": "1520,2688,25/1 | N/A",
+   "procedencia": "Higgsfield gpt_image_2_6 · job c115a97f-7a34-4b13-b0fa-70e485d5a548",
+   "usos": [
+    "20"
+   ],
+   "estado": "seleccionado",
+   "sha256": "d44e4885e25e1557",
+   "bytes": 5948967,
+   "mtime": 1796074338124
+  },
+  {
+   "id": "clip:c20g",
+   "ruta": "assets/clips/c20g.mp4",
+   "descripcion": "Static camera. He leans in the doorway, takes a sip from his mug and watches the street with a calm smile. A pedestrian walking past turns t",
+   "tecnico": "1080,1920,25/1 | 4.240000",
+   "procedencia": "Higgsfield magi_2 · job 56026787-adc8-4d87-b58a-43e986478a7e",
+   "usos": [
+    "20"
+   ],
+   "estado": "pendiente de revisión",
+   "sha256": "f3b1763ec9d2f44b",
+   "bytes": 3690543,
+   "mtime": 1796075780284
+  },
+  {
+   "id": "vo:1571873609",
+   "ruta": "assets/audio/vo/1571873609.wav",
+   "descripcion": "Counts, not faces. Apply for Monitor.",
+   "tecnico": "44100,0/0 | 4.400000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 48cc27c4-8b73-4d01-ba6f-826a5348316b",
+   "usos": [
+    "12"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "7b83144f8b9be49a",
+   "bytes": 776204,
+   "mtime": 1796074223880
+  },
+  {
+   "id": "vo:2275172617",
+   "ruta": "assets/audio/vo/2275172617.wav",
+   "descripcion": "The device, installed and set up. Your dashboard. A summary every quarter. And support from a real person.",
+   "tecnico": "44100,0/0 | 9.000000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job b208b4fb-bfd4-48f7-a97b-653e03cdb7d0",
+   "usos": [
+    "14"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "b5ab55f43d620c1a",
+   "bytes": 1587644,
+   "mtime": 1796074285056
+  },
+  {
+   "id": "vo:de89865bd0",
+   "ruta": "assets/audio/vo/de89865bd0.wav",
+   "descripcion": "How many people walked past your shop today?",
+   "tecnico": "44100,0/0 | 2.787234",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 55d9dfff-9113-4617-9dc8-a1e61a400518",
+   "usos": [
+    "01"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "9f9e5f90486d1d04",
+   "bytes": 491712,
+   "mtime": 1796073670068
+  },
+  {
+   "id": "vo:808a690f35",
+   "ruta": "assets/audio/vo/808a690f35.wav",
+   "descripcion": "Most owners have to guess.",
+   "tecnico": "44100,0/0 | 4.000000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job a47240ae-92d9-4233-bad5-96e934eefd7c",
+   "usos": [
+    "01"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "57572f7b0f55af6e",
+   "bytes": 705644,
+   "mtime": 1796073671012
+  },
+  {
+   "id": "vo:8ef17342df",
+   "ruta": "assets/audio/vo/8ef17342df.wav",
+   "descripcion": "We install one small device at your storefront.",
+   "tecnico": "44100,0/0 | 4.800000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job c8d2ad02-0056-4c46-bdd5-b7588bb44625",
+   "usos": [
+    "01"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "9385e789421efe91",
+   "bytes": 846764,
+   "mtime": 1796073721608
+  },
+  {
+   "id": "vo:f76c8be6e2",
+   "ruta": "assets/audio/vo/f76c8be6e2.wav",
+   "descripcion": "It estimates how many people pass, how many look, and how many stop.",
+   "tecnico": "44100,0/0 | 5.385828",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job fce32e2d-fe78-4530-9e12-bd370cfec7e0",
+   "usos": [
+    "01"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "17770c2276e8a6bb",
+   "bytes": 950104,
+   "mtime": 1796073671896
+  },
+  {
+   "id": "vo:a657832a0f",
+   "ruta": "assets/audio/vo/a657832a0f.wav",
+   "descripcion": "You see your strong and weak hours, day by day, week by week.",
+   "tecnico": "44100,0/0 | 6.500000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 2e98c280-c564-456f-a384-6276111f9ab5",
+   "usos": [
+    "01"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "316da1eaad47be59",
+   "bytes": 1146644,
+   "mtime": 1796073678540
+  },
+  {
+   "id": "vo:026da24fd2",
+   "ruta": "assets/audio/vo/026da24fd2.wav",
+   "descripcion": "And every quarter, you get a clear summary of what happened out front.",
+   "tecnico": "44100,0/0 | 4.584580",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 89bd5821-c4fa-41bb-9f53-07cc77506c07",
+   "usos": [
+    "01"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "6ed4fa1fa148f3da",
+   "bytes": 808764,
+   "mtime": 1796073677404
+  },
+  {
+   "id": "vo:34c23a9726",
+   "ruta": "assets/audio/vo/34c23a9726.wav",
+   "descripcion": "Target Media Analytics. Apply for Monitor.",
+   "tecnico": "44100,0/0 | 4.400000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 9277551a-30cd-479f-af81-daac39e8eb72",
+   "usos": [
+    "01",
+    "04",
+    "06",
+    "07",
+    "09",
+    "10",
+    "11",
+    "13",
+    "14",
+    "19",
+    "20"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "e142a86247687924",
+   "bytes": 776204,
+   "mtime": 1796073672964
+  },
+  {
+   "id": "vo:6ea321e28c",
+   "ruta": "assets/audio/vo/6ea321e28c.wav",
+   "descripcion": "A hundred people just walked past your window.",
+   "tecnico": "44100,0/0 | 4.800000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 60cf581a-28f6-4f7a-9883-a7f049165f72",
+   "usos": [
+    "02"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "b761bcddfec7a4a8",
+   "bytes": 846764,
+   "mtime": 1796073673340
+  },
+  {
+   "id": "vo:ba462069d3",
+   "ruta": "assets/audio/vo/ba462069d3.wav",
+   "descripcion": "How many actually looked?",
+   "tecnico": "44100,0/0 | 3.580000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job ad817d8d-4312-46c2-b246-fd96738eaedd",
+   "usos": [
+    "02"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "7b7dc2677382debf",
+   "bytes": 631556,
+   "mtime": 1796073673724
+  },
+  {
+   "id": "vo:7aa061a147",
+   "ruta": "assets/audio/vo/7aa061a147.wav",
+   "descripcion": "And how many stopped?",
+   "tecnico": "44100,0/0 | 3.580000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 9e420b4d-8ef6-41bd-9684-95e17c3f213f",
+   "usos": [
+    "02"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "88d94dcbdad512b7",
+   "bytes": 631556,
+   "mtime": 1796073674300
+  },
+  {
+   "id": "vo:5256e33865",
+   "ruta": "assets/audio/vo/5256e33865.wav",
+   "descripcion": "Passing, looking and stopping are three different numbers. Most shops know none of them.",
+   "tecnico": "44100,0/0 | 5.691020",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 768936ce-1491-44a7-9859-e77030b41c4a",
+   "usos": [
+    "02"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "721a425fbd729e86",
+   "bytes": 1003940,
+   "mtime": 1796073675412
+  },
+  {
+   "id": "vo:c5f373ef1c",
+   "ruta": "assets/audio/vo/c5f373ef1c.wav",
+   "descripcion": "None of them is a sale. But together they show how your storefront is doing.",
+   "tecnico": "44100,0/0 | 5.762222",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job d1dd46ce-9d8d-4a9a-8133-abff889485f2",
+   "usos": [
+    "02"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "cfefcbb6e6eda1ef",
+   "bytes": 1016500,
+   "mtime": 1796073676304
+  },
+  {
+   "id": "vo:f00270e5cb",
+   "ruta": "assets/audio/vo/f00270e5cb.wav",
+   "descripcion": "Target Media Analytics measures all three. Apply for Monitor.",
+   "tecnico": "44100,0/0 | 6.500000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 295ce8fa-0780-40e4-a51c-9155646cdfe3",
+   "usos": [
+    "02"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "83f5865efddbceff",
+   "bytes": 1146644,
+   "mtime": 1796073722000
+  },
+  {
+   "id": "vo:ca47ea2413",
+   "ruta": "assets/audio/vo/ca47ea2413.wav",
+   "descripcion": "Here's what you actually get from us.",
+   "tecnico": "44100,0/0 | 2.754240",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job b0e4816a-ebf7-42e2-873b-83e6a07dc30e",
+   "usos": [
+    "03"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "56e323085ddf259a",
+   "bytes": 485892,
+   "mtime": 1796073883800
+  },
+  {
+   "id": "vo:0026ba12f9",
+   "ruta": "assets/audio/vo/0026ba12f9.wav",
+   "descripcion": "A dashboard with your passers-by, your look rate and your stop rate.",
+   "tecnico": "44100,0/0 | 6.900000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job a93a631d-e6ec-45cc-a468-890cd1b626eb",
+   "usos": [
+    "03"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "1aa6871bdfa686b0",
+   "bytes": 1217204,
+   "mtime": 1796073679404
+  },
+  {
+   "id": "vo:62ce7f67fc",
+   "ruta": "assets/audio/vo/62ce7f67fc.wav",
+   "descripcion": "Your strong and weak hours.",
+   "tecnico": "44100,0/0 | 4.000000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 73833504-88fb-4fff-8265-11c17d56daea",
+   "usos": [
+    "03"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "3aba8fcf79861374",
+   "bytes": 705644,
+   "mtime": 1796073679760
+  },
+  {
+   "id": "vo:8497c98341",
+   "ruta": "assets/audio/vo/8497c98341.wav",
+   "descripcion": "This month against last month.",
+   "tecnico": "44100,0/0 | 4.000000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job c027b07f-7f76-498c-b1a1-040879072b54",
+   "usos": [
+    "03"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "a00b333e99edc62d",
+   "bytes": 705644,
+   "mtime": 1796073723000
+  },
+  {
+   "id": "vo:1f07b0ed6c",
+   "ruta": "assets/audio/vo/1f07b0ed6c.wav",
+   "descripcion": "And every quarter, a plain-language summary of what changed.",
+   "tecnico": "44100,0/0 | 4.313469",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 0f333252-69c3-4481-bf3f-bb6d939fa12e",
+   "usos": [
+    "03"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "ce49907305589acc",
+   "bytes": 760940,
+   "mtime": 1796073680760
+  },
+  {
+   "id": "vo:0e79895aed",
+   "ruta": "assets/audio/vo/0e79895aed.wav",
+   "descripcion": "No jargon. No black box. If the data is weak, we tell you.",
+   "tecnico": "44100,0/0 | 6.500000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 831f6647-4f7e-4051-886e-d552df1ce8af",
+   "usos": [
+    "03"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "83eac50602fffb9c",
+   "bytes": 1146644,
+   "mtime": 1796073801356
+  },
+  {
+   "id": "vo:9bf24fcbca",
+   "ruta": "assets/audio/vo/9bf24fcbca.wav",
+   "descripcion": "Monitor. Two hundred ninety-nine euros per quarter, installation included. Apply now.",
+   "tecnico": "44100,0/0 | 6.080000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 4c897d6b-e7fb-4357-a8c9-9485209978e0",
+   "usos": [
+    "03"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "71ed7771730122af",
+   "bytes": 1072556,
+   "mtime": 1796073670360
+  },
+  {
+   "id": "vo:b689e6d482",
+   "ruta": "assets/audio/vo/b689e6d482.wav",
+   "descripcion": "A quiet café.",
+   "tecnico": "44100,0/0 | 2.280000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 08f249ff-f35c-415f-bf1a-9d4fd77627af",
+   "usos": [
+    "04"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "0663da2e064ad9a5",
+   "bytes": 402236,
+   "mtime": 1796073827520
+  },
+  {
+   "id": "vo:75ea4da9f3",
+   "ruta": "assets/audio/vo/75ea4da9f3.wav",
+   "descripcion": "But is it a quiet street?",
+   "tecnico": "44100,0/0 | 2.164807",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 30a099a7-a0cf-44d0-9d35-314bf8bcc2dd",
+   "usos": [
+    "04"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "b7ba576c4e729c14",
+   "bytes": 381916,
+   "mtime": 1796073862184
+  },
+  {
+   "id": "vo:0a7c2e6d46",
+   "ruta": "assets/audio/vo/0a7c2e6d46.wav",
+   "descripcion": "If nobody walks past, that's a location problem. If hundreds walk past and nobody looks, that's a storefront problem.",
+   "tecnico": "44100,0/0 | 9.650272",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 6d6467f8-1985-4055-b53f-afb283e68d29",
+   "usos": [
+    "04"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "25b9c3a9dcec293c",
+   "bytes": 1702352,
+   "mtime": 1796073802336
+  },
+  {
+   "id": "vo:6734472cef",
+   "ruta": "assets/audio/vo/6734472cef.wav",
+   "descripcion": "From behind the counter, they look exactly the same.",
+   "tecnico": "44100,0/0 | 3.383651",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job da8eaed1-40bd-4b8b-84ea-acc9b944f4be",
+   "usos": [
+    "04"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "a98601b55a96344e",
+   "bytes": 596920,
+   "mtime": 1796073827884
+  },
+  {
+   "id": "vo:900100504c",
+   "ruta": "assets/audio/vo/900100504c.wav",
+   "descripcion": "We measure what happens out front, so you can tell them apart.",
+   "tecnico": "44100,0/0 | 3.845760",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 5cd038e7-582a-408c-bc98-05e65c28baef",
+   "usos": [
+    "04"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "8f70678b13abcfed",
+   "bytes": 678436,
+   "mtime": 1796073828260
+  },
+  {
+   "id": "vo:de91e56ffc",
+   "ruta": "assets/audio/vo/de91e56ffc.wav",
+   "descripcion": "This is one way to find out how many people pass your shop.",
+   "tecnico": "44100,0/0 | 3.770703",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 2b97ad90-24ec-4ba3-9261-8f53dbcb79b3",
+   "usos": [
+    "05"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "62033607dfb16411",
+   "bytes": 665196,
+   "mtime": 1796073800444
+  },
+  {
+   "id": "vo:7ccbdfa2f5",
+   "ruta": "assets/audio/vo/7ccbdfa2f5.wav",
+   "descripcion": "The problem: you also have a shop to run.",
+   "tecnico": "44100,0/0 | 3.384785",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job b57d1042-87b7-4182-a026-987abcd08471",
+   "usos": [
+    "05"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "8bb49f24b11f0c86",
+   "bytes": 597120,
+   "mtime": 1796073910632
+  },
+  {
+   "id": "vo:05b99a775d",
+   "ruta": "assets/audio/vo/05b99a775d.wav",
+   "descripcion": "We count for you. Passers-by, looks and stops. Continuously.",
+   "tecnico": "44100,0/0 | 6.500000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job c6d6f8e5-bd96-4c92-8d5f-335f7440be5e",
+   "usos": [
+    "05"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "066182615bd4ecd2",
+   "bytes": 1146644,
+   "mtime": 1796073911528
+  },
+  {
+   "id": "vo:ebbfc32c3e",
+   "ruta": "assets/audio/vo/ebbfc32c3e.wav",
+   "descripcion": "Stop guessing. Apply for Monitor.",
+   "tecnico": "44100,0/0 | 3.580000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 286a21b2-52a5-47b5-9b79-c5d4835261d9",
+   "usos": [
+    "05"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "4a8e4af0ea34d192",
+   "bytes": 631556,
+   "mtime": 1796073912316
+  },
+  {
+   "id": "vo:81a41dfa8c",
+   "ruta": "assets/audio/vo/81a41dfa8c.wav",
+   "descripcion": "You close at six.",
+   "tecnico": "44100,0/0 | 3.200000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 8bed25af-3f69-43ce-85b5-18deed541bc1",
+   "usos": [
+    "06"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "045961e134ee01b2",
+   "bytes": 564524,
+   "mtime": 1796073912696
+  },
+  {
+   "id": "vo:a3ab1d8648",
+   "ruta": "assets/audio/vo/a3ab1d8648.wav",
+   "descripcion": "What if your street is busiest at half past?",
+   "tecnico": "44100,0/0 | 3.204376",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 8becf24c-12d4-43f9-a6a1-81c30173eefc",
+   "usos": [
+    "06"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "1ad89a879d0801e5",
+   "bytes": 565296,
+   "mtime": 1796073913080
+  },
+  {
+   "id": "vo:c1a934e22e",
+   "ruta": "assets/audio/vo/c1a934e22e.wav",
+   "descripcion": "Opening hours, staffing, when the lights go on. Most of it is decided by habit.",
+   "tecnico": "44100,0/0 | 6.572812",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 2e14ecdc-bc1d-4538-8401-e9caa3dba8e3",
+   "usos": [
+    "06"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "73be088a0429a8e6",
+   "bytes": 1159488,
+   "mtime": 1796073913484
+  },
+  {
+   "id": "vo:bf64f7b966",
+   "ruta": "assets/audio/vo/bf64f7b966.wav",
+   "descripcion": "We show you your street's strong and weak hours, so the next decision starts from a measurement.",
+   "tecnico": "44100,0/0 | 6.498707",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job f10f9bae-2b22-4ec0-a0d7-b62e0f2656be",
+   "usos": [
+    "06"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "51f93a07b0e65305",
+   "bytes": 1146416,
+   "mtime": 1796073910256
+  },
+  {
+   "id": "vo:17b50008ba",
+   "ruta": "assets/audio/vo/17b50008ba.wav",
+   "descripcion": "You spent your whole Sunday on a new window display.",
+   "tecnico": "44100,0/0 | 3.386916",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 9ef521d4-6475-4ada-ad1d-845681442213",
+   "usos": [
+    "07"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "8c379c86bfafe0c2",
+   "bytes": 597496,
+   "mtime": 1796074039068
+  },
+  {
+   "id": "vo:3ccbc8d0d0",
+   "ruta": "assets/audio/vo/3ccbc8d0d0.wav",
+   "descripcion": "Monday morning. Did anyone notice?",
+   "tecnico": "44100,0/0 | 3.580000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 6c3cc979-0c9b-40ca-8763-c9f8f3fa8a98",
+   "usos": [
+    "07"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "c2e63f57650421cc",
+   "bytes": 631556,
+   "mtime": 1796074079588
+  },
+  {
+   "id": "vo:3b739f7603",
+   "ruta": "assets/audio/vo/3b739f7603.wav",
+   "descripcion": "We estimate how many passers-by look at your window, and for how long. Before, and after.",
+   "tecnico": "44100,0/0 | 6.555147",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 2618069c-a8a8-4cf7-a0ea-baf8f5011689",
+   "usos": [
+    "07"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "e833f752d3bc8faa",
+   "bytes": 1156372,
+   "mtime": 1796073985464
+  },
+  {
+   "id": "vo:497152c9a1",
+   "ruta": "assets/audio/vo/497152c9a1.wav",
+   "descripcion": "So you can compare one display with the next, instead of hoping.",
+   "tecnico": "44100,0/0 | 4.156576",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job fea11783-5cdc-49f7-9b16-5650e652dde4",
+   "usos": [
+    "07"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "28e69b82c4b4775b",
+   "bytes": 733264,
+   "mtime": 1796073985052
+  },
+  {
+   "id": "vo:b29ab7fb0e",
+   "ruta": "assets/audio/vo/b29ab7fb0e.wav",
+   "descripcion": "You know exactly what your location costs.",
+   "tecnico": "44100,0/0 | 3.319841",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 46fcf9dc-46b9-431d-b875-5820d95f91bb",
+   "usos": [
+    "08"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "1245dcebac96fd4f",
+   "bytes": 585664,
+   "mtime": 1796074101608
+  },
+  {
+   "id": "vo:7532a3bcba",
+   "ruta": "assets/audio/vo/7532a3bcba.wav",
+   "descripcion": "Do you know what it delivers?",
+   "tecnico": "44100,0/0 | 2.175578",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job bd8b3e22-55e9-41f6-ba88-3337e4c988ef",
+   "usos": [
+    "08"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "7a2e9869fc13189d",
+   "bytes": 383816,
+   "mtime": 1796073986408
+  },
+  {
+   "id": "vo:8ee0f4a822",
+   "ruta": "assets/audio/vo/8ee0f4a822.wav",
+   "descripcion": "Foot traffic is the reason you pay for a street-front location. Most owners have never seen a number for it.",
+   "tecnico": "44100,0/0 | 7.034875",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 595d7996-5dd2-4735-a2bf-fa5fc69d6ca4",
+   "usos": [
+    "08"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "27563738e2b26f9c",
+   "bytes": 1240996,
+   "mtime": 1796073986828
+  },
+  {
+   "id": "vo:0c5c5fadef",
+   "ruta": "assets/audio/vo/0c5c5fadef.wav",
+   "descripcion": "We put numbers on it: how many pass, how many look, how many stop, and when.",
+   "tecnico": "44100,0/0 | 7.800000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 8f3b155d-ccd2-4365-9410-610d66c544f7",
+   "usos": [
+    "08"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "32583fd4cecc5977",
+   "bytes": 1375964,
+   "mtime": 1796073987248
+  },
+  {
+   "id": "vo:10f1f76345",
+   "ruta": "assets/audio/vo/10f1f76345.wav",
+   "descripcion": "Know what your location gives you. Apply for Monitor.",
+   "tecnico": "44100,0/0 | 3.990658",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 9d5bf5d0-398a-4d13-8559-df027f50c6e5",
+   "usos": [
+    "08"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "1d43ef001b4a0c7f",
+   "bytes": 703996,
+   "mtime": 1796074079944
+  },
+  {
+   "id": "vo:e636ff0e79",
+   "ruta": "assets/audio/vo/e636ff0e79.wav",
+   "descripcion": "Before your next promotion, one question.",
+   "tecnico": "44100,0/0 | 4.400000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 15b7f568-e26d-44a6-b87f-f4c50156416e",
+   "usos": [
+    "09"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "838af9aaeafecb54",
+   "bytes": 776204,
+   "mtime": 1796074080360
+  },
+  {
+   "id": "vo:f07ed8f659",
+   "ruta": "assets/audio/vo/f07ed8f659.wav",
+   "descripcion": "When is your street actually busy?",
+   "tecnico": "44100,0/0 | 2.009161",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job b07adb58-0212-48ff-be42-1aaa565bdb0a",
+   "usos": [
+    "09"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "0523235271a40d02",
+   "bytes": 354460,
+   "mtime": 1796074039952
+  },
+  {
+   "id": "vo:afe8d40629",
+   "ruta": "assets/audio/vo/afe8d40629.wav",
+   "descripcion": "A lunch deal promoted in a dead hour is just a sign on the pavement.",
+   "tecnico": "44100,0/0 | 4.833787",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job a3d9a27a-ef86-4e32-931e-e0ce19e2e79e",
+   "usos": [
+    "09"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "4bf9dfe8e989ac73",
+   "bytes": 852724,
+   "mtime": 1796074041020
+  },
+  {
+   "id": "vo:1f222e079d",
+   "ruta": "assets/audio/vo/1f222e079d.wav",
+   "descripcion": "We show you the activity outside by hour and by day. Time it, then compare the weeks.",
+   "tecnico": "44100,0/0 | 6.279048",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 81c074ec-2c6b-45df-afc0-1a78ab4c98ba",
+   "usos": [
+    "09"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "a90be66b1e09860a",
+   "bytes": 1107668,
+   "mtime": 1796074041408
+  },
+  {
+   "id": "vo:006feffaea",
+   "ruta": "assets/audio/vo/006feffaea.wav",
+   "descripcion": "Who do you think walks past your shop?",
+   "tecnico": "44100,0/0 | 2.689909",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 48a28297-d6e0-4eab-b7f2-626233e4735a",
+   "usos": [
+    "10"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "6e7e7704bb380bd3",
+   "bytes": 474544,
+   "mtime": 1796074102588
+  },
+  {
+   "id": "vo:dedc67891c",
+   "ruta": "assets/audio/vo/dedc67891c.wav",
+   "descripcion": "You know the customers who come in. The people who walk past can be a different crowd.",
+   "tecnico": "44100,0/0 | 6.250295",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 3fc9cff9-9141-4cd3-910b-09301a3376df",
+   "usos": [
+    "10"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "ca13154fd4ed0494",
+   "bytes": 1102596,
+   "mtime": 1796074151980
+  },
+  {
+   "id": "vo:5e289a75ca",
+   "ruta": "assets/audio/vo/5e289a75ca.wav",
+   "descripcion": "We estimate the mix of age groups and gender out front. Reported as totals, not as individuals.",
+   "tecnico": "44100,0/0 | 8.053061",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 2fa99569-3341-4317-93a5-e038a8864280",
+   "usos": [
+    "10"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "48a30609e9f46341",
+   "bytes": 1420604,
+   "mtime": 1796074140852
+  },
+  {
+   "id": "vo:c8abd58dce",
+   "ruta": "assets/audio/vo/c8abd58dce.wav",
+   "descripcion": "So your window can speak to the street you actually have.",
+   "tecnico": "44100,0/0 | 3.497234",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job bf24e8be-1e75-4667-8540-a5ec0c869009",
+   "usos": [
+    "10"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "039d79458fa6ef2d",
+   "bytes": 616956,
+   "mtime": 1796074102960
+  },
+  {
+   "id": "vo:63fa7fcc83",
+   "ruta": "assets/audio/vo/63fa7fcc83.wav",
+   "descripcion": "I can see my street myself.",
+   "tecnico": "44100,0/0 | 2.640295",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 9ed90a86-ad3c-41af-aac4-eb6e32c29830",
+   "usos": [
+    "11"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "3ff0b76f6da7f242",
+   "bytes": 465792,
+   "mtime": 1796074141324
+  },
+  {
+   "id": "vo:5a5760aa46",
+   "ruta": "assets/audio/vo/5a5760aa46.wav",
+   "descripcion": "Sure. Between the coffees.",
+   "tecnico": "44100,0/0 | 4.000000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 89287562-481b-4b37-a801-6caeeefe4cfc",
+   "usos": [
+    "11"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "6ac457e9e8ea1798",
+   "bytes": 705644,
+   "mtime": 1796074152912
+  },
+  {
+   "id": "vo:db7f749903",
+   "ruta": "assets/audio/vo/db7f749903.wav",
+   "descripcion": "While you made this one, fourteen people walked past. Three looked in. You saw none of them.",
+   "tecnico": "44100,0/0 | 8.600000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 59a4e01c-76e4-46e9-8f0e-66106bdd7a25",
+   "usos": [
+    "11"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "2099618597db4a97",
+   "bytes": 1517084,
+   "mtime": 1796074153788
+  },
+  {
+   "id": "vo:8948d0ef20",
+   "ruta": "assets/audio/vo/8948d0ef20.wav",
+   "descripcion": "You notice the street when you're free. We measure it when you're busy.",
+   "tecnico": "44100,0/0 | 4.504943",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 9f57fedd-aa75-46c9-a02b-8d643532876a",
+   "usos": [
+    "11"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "4b916bd002705e28",
+   "bytes": 794716,
+   "mtime": 1796074223496
+  },
+  {
+   "id": "vo:7c84812507",
+   "ruta": "assets/audio/vo/7c84812507.wav",
+   "descripcion": "A camera on my storefront? What about privacy?",
+   "tecnico": "44100,0/0 | 4.280227",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 600a5fdd-9f37-4b33-8715-56e6d66cf01f",
+   "usos": [
+    "12"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "167c79a1777ca421",
+   "bytes": 755076,
+   "mtime": 1796074186276
+  },
+  {
+   "id": "vo:0666db07c6",
+   "ruta": "assets/audio/vo/0666db07c6.wav",
+   "descripcion": "Fair question. Here's what you get from us: counts, rates and trends.",
+   "tecnico": "44100,0/0 | 6.390204",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 03945711-b554-4404-8914-955e6212eef2",
+   "usos": [
+    "12"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "23349e89fffb7810",
+   "bytes": 1127276,
+   "mtime": 1796074187356
+  },
+  {
+   "id": "vo:05468e470e",
+   "ruta": "assets/audio/vo/05468e470e.wav",
+   "descripcion": "No facial recognition. No identity tracking. No profiles of individuals.",
+   "tecnico": "44100,0/0 | 5.680000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job d752e67b-0e82-416b-b7be-e0141abdd50d",
+   "usos": [
+    "12"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "edb4a4a413668e6e",
+   "bytes": 1001996,
+   "mtime": 1796074188224
+  },
+  {
+   "id": "vo:bf2c54fa69",
+   "ruta": "assets/audio/vo/bf2c54fa69.wav",
+   "descripcion": "And before anything goes live, the setup for your location is documented: placement, signage, retention.",
+   "tecnico": "44100,0/0 | 9.800000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 594e71ad-d0bb-4d56-a005-8d0accb27e22",
+   "usos": [
+    "12"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "0c089ddc24eddc30",
+   "bytes": 1728764,
+   "mtime": 1796074189408
+  },
+  {
+   "id": "vo:a38c34a8ba",
+   "ruta": "assets/audio/vo/a38c34a8ba.wav",
+   "descripcion": "Okay. You have the numbers. Now what?",
+   "tecnico": "44100,0/0 | 5.680000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job fb87af13-59f8-4770-876a-bd9f14ff5693",
+   "usos": [
+    "13"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "4f1962531a04e9ba",
+   "bytes": 1001996,
+   "mtime": 1796074224972
+  },
+  {
+   "id": "vo:2116ad5ff6",
+   "ruta": "assets/audio/vo/2116ad5ff6.wav",
+   "descripcion": "One: your strongest hours. That's where opening times and staffing start.",
+   "tecnico": "44100,0/0 | 8.180000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job f0fe7c2d-e143-4b58-9d74-5ade09d77d89",
+   "usos": [
+    "13"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "b748ce015894f3c8",
+   "bytes": 1442996,
+   "mtime": 1796074225408
+  },
+  {
+   "id": "vo:ae1b0bcf90",
+   "ruta": "assets/audio/vo/ae1b0bcf90.wav",
+   "descripcion": "Two: your look rate. Change the window, then check whether more people look.",
+   "tecnico": "44100,0/0 | 6.900000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job fefd3b36-a039-4610-a93b-f3be74c5140d",
+   "usos": [
+    "13"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "e648aebc1a743010",
+   "bytes": 1217204,
+   "mtime": 1796074257760
+  },
+  {
+   "id": "vo:52f216242d",
+   "ruta": "assets/audio/vo/52f216242d.wav",
+   "descripcion": "Three: your quarter. Compare it with the last one and see what really moved.",
+   "tecnico": "44100,0/0 | 8.180000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job d819b035-e8fd-4d27-a2ad-073cb2f2ff0e",
+   "usos": [
+    "13"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "d58168bee0ae3adf",
+   "bytes": 1442996,
+   "mtime": 1796074258228
+  },
+  {
+   "id": "vo:d57b14d99e",
+   "ruta": "assets/audio/vo/d57b14d99e.wav",
+   "descripcion": "The data doesn't make the decision. It gives the decision something to stand on.",
+   "tecnico": "44100,0/0 | 5.420091",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job fec8b593-e574-4ee3-8f21-f4b54c9048fc",
+   "usos": [
+    "13"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "cdde2482ad7eb46d",
+   "bytes": 956148,
+   "mtime": 1796074259340
+  },
+  {
+   "id": "vo:0f106ac813",
+   "ruta": "assets/audio/vo/0f106ac813.wav",
+   "descripcion": "Two hundred ninety-nine euros a quarter. For what, exactly?",
+   "tecnico": "44100,0/0 | 6.500000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 2f8faba1-0864-4e4f-a0e8-5260ee5e1474",
+   "usos": [
+    "14"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "8a087da18f984cee",
+   "bytes": 1146644,
+   "mtime": 1796074259768
+  },
+  {
+   "id": "vo:84587e9be7",
+   "ruta": "assets/audio/vo/84587e9be7.wav",
+   "descripcion": "One price per location. No separate installation fee.",
+   "tecnico": "44100,0/0 | 6.080000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 95f7bacf-d938-4228-8533-4fb97f1604e4",
+   "usos": [
+    "14"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "e15e968c474db355",
+   "bytes": 1072556,
+   "mtime": 1796074260184
+  },
+  {
+   "id": "vo:19ea963381",
+   "ruta": "assets/audio/vo/19ea963381.wav",
+   "descripcion": "That's about three euros thirty a day to know what your storefront is doing.",
+   "tecnico": "44100,0/0 | 4.631043",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 7d24ff54-cfef-45d1-8edc-0377306c8adf",
+   "usos": [
+    "14"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "11e81679beb60d28",
+   "bytes": 816960,
+   "mtime": 1796074260580
+  },
+  {
+   "id": "vo:a3a9d30ddd",
+   "ruta": "assets/audio/vo/a3a9d30ddd.wav",
+   "descripcion": "Not every location is a good fit for this. So we check first.",
+   "tecnico": "44100,0/0 | 5.258141",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 98f43018-c3f8-418e-af05-0baea3aeeba7",
+   "usos": [
+    "15"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "f54c5e9bd4913019",
+   "bytes": 927580,
+   "mtime": 1796074260968
+  },
+  {
+   "id": "vo:6fe4c4f0f2",
+   "ruta": "assets/audio/vo/6fe4c4f0f2.wav",
+   "descripcion": "You apply and tell us about your storefront. Is it visible from the street? Is there power? Is there Wi-Fi?",
+   "tecnico": "44100,0/0 | 9.930385",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job c8610a41-1c6e-4531-8fa9-711ce872ffd8",
+   "usos": [
+    "15"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "a1de2afbe0e7a617",
+   "bytes": 1751764,
+   "mtime": 1796074329620
+  },
+  {
+   "id": "vo:eff5d3e1f7",
+   "ruta": "assets/audio/vo/eff5d3e1f7.wav",
+   "descripcion": "We review every application before any payment. If your location won't measure well, we tell you.",
+   "tecnico": "44100,0/0 | 6.922154",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job f021e3bb-6f45-4328-82c5-03b3e1d6f86d",
+   "usos": [
+    "15"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "b3c52bc5f10b683b",
+   "bytes": 1221112,
+   "mtime": 1796074363564
+  },
+  {
+   "id": "vo:dc439e666d",
+   "ruta": "assets/audio/vo/dc439e666d.wav",
+   "descripcion": "If it will: you pay, pick an installation date, and we set it up.",
+   "tecnico": "44100,0/0 | 9.380000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 343f744f-27f4-4d62-b35a-322f92532c01",
+   "usos": [
+    "15"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "f9a0f405768861e5",
+   "bytes": 1654676,
+   "mtime": 1796074363972
+  },
+  {
+   "id": "vo:b95b3ee0ba",
+   "ruta": "assets/audio/vo/b95b3ee0ba.wav",
+   "descripcion": "Start with the application. Apply for Monitor.",
+   "tecnico": "44100,0/0 | 5.300000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job ae7d6452-de5b-4564-b334-1981fd43ec56",
+   "usos": [
+    "15"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "24ac02ebf012bf4a",
+   "bytes": 934964,
+   "mtime": 1796074285904
+  },
+  {
+   "id": "vo:8f617a01eb",
+   "ruta": "assets/audio/vo/8f617a01eb.wav",
+   "descripcion": "This is an ad about what our product can't do.",
+   "tecnico": "44100,0/0 | 3.952472",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 9b1f8f07-632e-4099-8d91-060fc688d6c8",
+   "usos": [
+    "16"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "b3840187464b1cd8",
+   "bytes": 697260,
+   "mtime": 1796074329960
+  },
+  {
+   "id": "vo:7403fcabd3",
+   "ruta": "assets/audio/vo/7403fcabd3.wav",
+   "descripcion": "It can't tell you why sales dropped. It can't see who bought what.",
+   "tecnico": "44100,0/0 | 4.721429",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 21b1bafe-a598-43c2-ae1f-3dee1cc36ca5",
+   "usos": [
+    "16"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "b94014f7b3c518df",
+   "bytes": 832904,
+   "mtime": 1796074286268
+  },
+  {
+   "id": "vo:66e2d7c63b",
+   "ruta": "assets/audio/vo/66e2d7c63b.wav",
+   "descripcion": "And its numbers are estimates. Rain, glare or a parked van can throw them off.",
+   "tecnico": "44100,0/0 | 7.800000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 58c81915-22be-4148-b412-e73e82e65ae1",
+   "usos": [
+    "16"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "b56f5338a2a92aa4",
+   "bytes": 1375964,
+   "mtime": 1796074330836
+  },
+  {
+   "id": "vo:75ad62e182",
+   "ruta": "assets/audio/vo/75ad62e182.wav",
+   "descripcion": "What it can do: estimate how many people pass your storefront, how many look, and how many stop. Hour by hour, week after week.",
+   "tecnico": "44100,0/0 | 11.320658",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 97b22e83-8804-4097-8e23-3d56ac6420fb",
+   "usos": [
+    "16"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "08ee6198930ffcf4",
+   "bytes": 1997008,
+   "mtime": 1796074364428
+  },
+  {
+   "id": "vo:c3e9c75f50",
+   "ruta": "assets/audio/vo/c3e9c75f50.wav",
+   "descripcion": "And when the data is weak, we say so.",
+   "tecnico": "44100,0/0 | 3.441837",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 2029e22e-1cbb-4b12-840a-06acc27b8ff9",
+   "usos": [
+    "16"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "8ba34054c27d5901",
+   "bytes": 607184,
+   "mtime": 1796074364792
+  },
+  {
+   "id": "vo:145be64f2b",
+   "ruta": "assets/audio/vo/145be64f2b.wav",
+   "descripcion": "Useful numbers. Honest limits. Apply for Monitor.",
+   "tecnico": "44100,0/0 | 4.400000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 35974bde-8f5f-4c53-93b8-1d39b625318c",
+   "usos": [
+    "16"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "64dd7b453c9ce463",
+   "bytes": 776204,
+   "mtime": 1796074331840
+  },
+  {
+   "id": "vo:78ee052074",
+   "ruta": "assets/audio/vo/78ee052074.wav",
+   "descripcion": "Storefront analytics for your shop: two hundred ninety-nine euros per quarter.",
+   "tecnico": "44100,0/0 | 6.080000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 54501569-8c62-4286-8386-233b230e37cf",
+   "usos": [
+    "17"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "2e8d844a1741acb0",
+   "bytes": 1072556,
+   "mtime": 1796074397284
+  },
+  {
+   "id": "vo:d1713d362b",
+   "ruta": "assets/audio/vo/d1713d362b.wav",
+   "descripcion": "Installation included. Dashboard included. Quarterly summary included.",
+   "tecnico": "44100,0/0 | 7.080000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 1da60f65-caa2-49ee-93b1-718252a3ada7",
+   "usos": [
+    "17"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "c643183840a3c0fc",
+   "bytes": 1248956,
+   "mtime": 1796074398236
+  },
+  {
+   "id": "vo:534cc6ad6c",
+   "ruta": "assets/audio/vo/534cc6ad6c.wav",
+   "descripcion": "And we check that your location fits before you pay.",
+   "tecnico": "44100,0/0 | 3.394739",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job de21b5b5-b5b6-4be6-afdb-3fcbda4509b1",
+   "usos": [
+    "17"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "446699425d2351f6",
+   "bytes": 598876,
+   "mtime": 1796074399212
+  },
+  {
+   "id": "vo:0a4cca7e19",
+   "ruta": "assets/audio/vo/0a4cca7e19.wav",
+   "descripcion": "One plan. One price per location. Apply for Monitor.",
+   "tecnico": "44100,0/0 | 5.680000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 373763be-3159-4d33-8c40-68087dd45476",
+   "usos": [
+    "17"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "80d2b416fd0f455c",
+   "bytes": 1001996,
+   "mtime": 1796074400256
+  },
+  {
+   "id": "vo:f5c3e1af68",
+   "ruta": "assets/audio/vo/f5c3e1af68.wav",
+   "descripcion": "I'm a shop window. I've been standing here all day.",
+   "tecnico": "44100,0/0 | 4.012245",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job a3e26df7-8067-4b1a-b0ab-98de18ea1a47",
+   "usos": [
+    "18"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "e261c7fcfbd1d479",
+   "bytes": 707804,
+   "mtime": 1796074433900
+  },
+  {
+   "id": "vo:7b26d8b2a2",
+   "ruta": "assets/audio/vo/7b26d8b2a2.wav",
+   "descripcion": "About two thousand people walked past me. Seven hundred looked. Nearly two hundred stopped.",
+   "tecnico": "44100,0/0 | 7.939116",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job d670dd26-3e1a-45e9-9ef0-eb7fe1a4b6f1",
+   "usos": [
+    "18"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "f2397e5a217a58b8",
+   "bytes": 1400504,
+   "mtime": 1796074435032
+  },
+  {
+   "id": "vo:172587a8f8",
+   "ruta": "assets/audio/vo/172587a8f8.wav",
+   "descripcion": "My owner has no idea. Nobody counts.",
+   "tecnico": "44100,0/0 | 5.300000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 8a00f96f-428f-4f86-99e0-97f5ca3eb95f",
+   "usos": [
+    "18"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "0ac74745d8c11896",
+   "bytes": 934964,
+   "mtime": 1796074436104
+  },
+  {
+   "id": "vo:ec71b8ea02",
+   "ruta": "assets/audio/vo/ec71b8ea02.wav",
+   "descripcion": "Somebody should.",
+   "tecnico": "44100,0/0 | 2.280000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 705f87d7-7e0f-4ac1-8995-d4a3f57d6197",
+   "usos": [
+    "18"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "9e271d9e7fb36423",
+   "bytes": 402236,
+   "mtime": 1796074400608
+  },
+  {
+   "id": "vo:aae3db5644",
+   "ruta": "assets/audio/vo/aae3db5644.wav",
+   "descripcion": "Target Media Analytics counts. Apply for Monitor.",
+   "tecnico": "44100,0/0 | 6.080000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 7bd9bb97-10c0-40cf-ad4e-e238d6276016",
+   "usos": [
+    "18"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "8765df90ae9857e9",
+   "bytes": 1072556,
+   "mtime": 1796074468920
+  },
+  {
+   "id": "vo:77e8ccd489",
+   "ruta": "assets/audio/vo/77e8ccd489.wav",
+   "descripcion": "Quick test. Count everyone who walks past this shop.",
+   "tecnico": "44100,0/0 | 6.500000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job f73f7e3a-260a-4942-b613-da091909085a",
+   "usos": [
+    "19"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "9a9b18b9cec8a69a",
+   "bytes": 1146644,
+   "mtime": 1796074437424
+  },
+  {
+   "id": "vo:3b927918bb",
+   "ruta": "assets/audio/vo/3b927918bb.wav",
+   "descripcion": "Got a number? Good. Now, how many of them looked at the window?",
+   "tecnico": "44100,0/0 | 6.900000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 36a70ba8-3b33-4fca-a7ca-ba23ecb9025a",
+   "usos": [
+    "19"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "aa3987408e2b572c",
+   "bytes": 1217204,
+   "mtime": 1796074437808
+  },
+  {
+   "id": "vo:7474c53961",
+   "ruta": "assets/audio/vo/7474c53961.wav",
+   "descripcion": "That was five seconds. Your shop does this ten hours a day.",
+   "tecnico": "44100,0/0 | 6.500000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 2b46cf68-2c88-4691-9fdc-6284e44ca51f",
+   "usos": [
+    "19"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "2c7aea98fb3cdb1b",
+   "bytes": 1146644,
+   "mtime": 1796074438864
+  },
+  {
+   "id": "vo:7fecdba7b5",
+   "ruta": "assets/audio/vo/7fecdba7b5.wav",
+   "descripcion": "You can't count that. We can estimate it.",
+   "tecnico": "44100,0/0 | 3.298027",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 8adb9a00-df16-402f-8f2b-6c8467bb1799",
+   "usos": [
+    "19"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "412b7842ad188e1b",
+   "bytes": 581816,
+   "mtime": 1796074469396
+  },
+  {
+   "id": "vo:a94384af81",
+   "ruta": "assets/audio/vo/a94384af81.wav",
+   "descripcion": "Sebastiaan had a busy street and a quiet shop.",
+   "tecnico": "44100,0/0 | 5.680000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 454c2253-fe06-400c-8e55-eb969ee09ec2",
+   "usos": [
+    "20"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "81efd354cd09a51d",
+   "bytes": 1001996,
+   "mtime": 1796074498720
+  },
+  {
+   "id": "vo:779764eda2",
+   "ruta": "assets/audio/vo/779764eda2.wav",
+   "descripcion": "He tried things. A new sign. Longer Saturdays. A sale rack out front.",
+   "tecnico": "44100,0/0 | 6.900000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job dcc8d2a6-c997-4d08-9e14-af8463fb0c4d",
+   "usos": [
+    "20"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "25668fb99b221df4",
+   "bytes": 1217204,
+   "mtime": 1796074470280
+  },
+  {
+   "id": "vo:542a259a53",
+   "ruta": "assets/audio/vo/542a259a53.wav",
+   "descripcion": "Some weeks felt better. He never knew why.",
+   "tecnico": "44100,0/0 | 3.399501",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job e01b58e6-847d-4850-a63a-d6aacdea351c",
+   "usos": [
+    "20"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "2349ed02376266b5",
+   "bytes": 599716,
+   "mtime": 1796074471060
+  },
+  {
+   "id": "vo:eecf6c05d2",
+   "ruta": "assets/audio/vo/eecf6c05d2.wav",
+   "descripcion": "Then he had his storefront measured.",
+   "tecnico": "44100,0/0 | 2.066281",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 73058e3d-3da1-4ce2-b292-8eef24430886",
+   "usos": [
+    "20"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "a95636b9f87ec38e",
+   "bytes": 364536,
+   "mtime": 1796074471676
+  },
+  {
+   "id": "vo:a846e1ce04",
+   "ruta": "assets/audio/vo/a846e1ce04.wav",
+   "descripcion": "It turned out his street was busiest on weekday evenings, after he'd closed.",
+   "tecnico": "44100,0/0 | 5.054875",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 90f5b6ad-13e7-406f-82d3-ca78f06d625f",
+   "usos": [
+    "20"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "44b968ed452c1d95",
+   "bytes": 891724,
+   "mtime": 1796074472784
+  },
+  {
+   "id": "vo:d29c611bb7",
+   "ruta": "assets/audio/vo/d29c611bb7.wav",
+   "descripcion": "And most people passed without looking at the window.",
+   "tecnico": "44100,0/0 | 6.080000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job eae16d3e-62f7-4176-8a2a-b2f2a55cabf4",
+   "usos": [
+    "20"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "eaf2dbde8dda9d15",
+   "bytes": 1072556,
+   "mtime": 1796074473420
+  },
+  {
+   "id": "vo:2716d79abe",
+   "ruta": "assets/audio/vo/2716d79abe.wav",
+   "descripcion": "So he shifted his hours and rebuilt the window. Now he can check, week by week, whether more people look.",
+   "tecnico": "44100,0/0 | 7.944127",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job d08862bd-2145-47c1-9de9-b4fd3fcbab8b",
+   "usos": [
+    "20"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "e621c0dac7e5e9b6",
+   "bytes": 1401388,
+   "mtime": 1796074499912
+  },
+  {
+   "id": "vo:2efc162f8d",
+   "ruta": "assets/audio/vo/2efc162f8d.wav",
+   "descripcion": "He stopped guessing.",
+   "tecnico": "44100,0/0 | 2.780000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 360b1900-70d9-4079-a1b8-c81ef90058cb",
+   "usos": [
+    "20"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "b41188de60b57002",
+   "bytes": 490436,
+   "mtime": 1796074500648
+  },
+  {
+   "id": "music:calm",
+   "ruta": "assets/audio/music/calm.wav",
+   "descripcion": "Pista instrumental «calm»",
+   "tecnico": "48000,0/0 | 45.035104",
+   "procedencia": "Higgsfield elevenlabs_music_v2_5",
+   "usos": [
+    "01",
+    "03",
+    "04",
+    "07",
+    "12",
+    "15",
+    "16"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "404a8f4b6c7476a5",
+   "bytes": 8646818,
+   "mtime": 1796074242736
+  },
+  {
+   "id": "music:drive",
+   "ruta": "assets/audio/music/drive.wav",
+   "descripcion": "Pista instrumental «drive»",
+   "tecnico": "48000,0/0 | 45.035104",
+   "procedencia": "Higgsfield elevenlabs_music_v2_5",
+   "usos": [
+    "06",
+    "08",
+    "13",
+    "14",
+    "17",
+    "19"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "de970f58bd286294",
+   "bytes": 8646818,
+   "mtime": 1796074244500
+  },
+  {
+   "id": "music:curious",
+   "ruta": "assets/audio/music/curious.wav",
+   "descripcion": "Pista instrumental «curious»",
+   "tecnico": "48000,0/0 | 45.035104",
+   "procedencia": "Higgsfield elevenlabs_music_v2_5",
+   "usos": [
+    "02",
+    "05",
+    "09",
+    "10",
+    "11",
+    "18"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "a586079f135f61f2",
+   "bytes": 8646818,
+   "mtime": 1796074246276
+  },
+  {
+   "id": "music:story",
+   "ruta": "assets/audio/music/story.wav",
+   "descripcion": "Pista instrumental «story»",
+   "tecnico": "48000,0/0 | 50.050625",
+   "procedencia": "Higgsfield elevenlabs_music_v2_5",
+   "usos": [
+    "20"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "adb2df29b4eae012",
+   "bytes": 9609798,
+   "mtime": 1796074248436
+  },
+  {
+   "id": "sfx:tick",
+   "ruta": "assets/audio/sfx/tick.wav",
+   "descripcion": "Efecto de interfaz «tick»",
+   "tecnico": "48000,0/0 | 0.090000",
+   "procedencia": "síntesis local (build.mjs sfx)",
+   "usos": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "91ab6b2d1753f9b8",
+   "bytes": 8718,
+   "mtime": 1796074002256
+  },
+  {
+   "id": "sfx:pop",
+   "ruta": "assets/audio/sfx/pop.wav",
+   "descripcion": "Efecto de interfaz «pop»",
+   "tecnico": "48000,0/0 | 0.160000",
+   "procedencia": "síntesis local (build.mjs sfx)",
+   "usos": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "f7105f74a6045780",
+   "bytes": 15438,
+   "mtime": 1796074002308
+  },
+  {
+   "id": "sfx:thud",
+   "ruta": "assets/audio/sfx/thud.wav",
+   "descripcion": "Efecto de interfaz «thud»",
+   "tecnico": "48000,0/0 | 0.200000",
+   "procedencia": "síntesis local (build.mjs sfx)",
+   "usos": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "4d75a41f865b96f9",
+   "bytes": 19278,
+   "mtime": 1796074002368
+  },
+  {
+   "id": "sfx:beep",
+   "ruta": "assets/audio/sfx/beep.wav",
+   "descripcion": "Efecto de interfaz «beep»",
+   "tecnico": "48000,0/0 | 0.140000",
+   "procedencia": "síntesis local (build.mjs sfx)",
+   "usos": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "3953e5afc6c7ad43",
+   "bytes": 13518,
+   "mtime": 1796074002416
+  },
+  {
+   "id": "sfx:rise",
+   "ruta": "assets/audio/sfx/rise.wav",
+   "descripcion": "Efecto de interfaz «rise»",
+   "tecnico": "48000,0/0 | 0.550000",
+   "procedencia": "síntesis local (build.mjs sfx)",
+   "usos": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "8c1571fdb1ffcdd8",
+   "bytes": 52878,
+   "mtime": 1796074002464
+  },
+  {
+   "id": "sfx:whoosh",
+   "ruta": "assets/audio/sfx/whoosh.wav",
+   "descripcion": "Efecto de interfaz «whoosh»",
+   "tecnico": "48000,0/0 | 0.420000",
+   "procedencia": "síntesis local (build.mjs sfx)",
+   "usos": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "7a3208aa2ce9a148",
+   "bytes": 40398,
+   "mtime": 1796074002512
+  }
+ ]
+}
