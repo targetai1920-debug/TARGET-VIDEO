@@ -190,13 +190,13 @@
       if (sc.shots) {
         const W = $('div', 'vwrap'); S.appendChild(W); sc.wrapEl = W; o.wrap = W; const img = $('img', 'vid' + (sc.dim || isEnd ? ' blur' : '')); W.appendChild(img); o.img = img;
         if (sc.screenQuad) { const q = sc.screenQuad; const w = 860; const wd = (Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]) + Math.hypot(q[2][0] - q[3][0], q[2][1] - q[3][1])) / 2, hd = (Math.hypot(q[3][0] - q[0][0], q[3][1] - q[0][1]) + Math.hypot(q[2][0] - q[1][0], q[2][1] - q[1][1])) / 2; const h = Math.round((w * hd) / wd);
-          const scr = $('div', 'scr', `<div class="sh"><span>${TL.brand.name}</span><em>Sample data</em></div>`); scr.style.height = h + 'px'; scr.style.width = w + 'px'; scr.style.transform = m3d(w, h, q); W.appendChild(scr); C = $('div', 'scrin'); C.style.top = Math.round((h - 800) / 2 - 240) + 'px'; scr.appendChild(C); }
+          const scr = $('div', 'scr', `<div class="sh"><span>${TL.brand.name}</span><em>Sample data</em></div>`); scr.style.height = h + 'px'; scr.style.width = w + 'px'; scr.style.transform = m3d(w, h, q); W.appendChild(scr); C = $('div', 'scrin'); C.style.top = '-175px'; scr.appendChild(C); }
         S.appendChild($('div', isEnd ? 'endtint' : sc.dim ? 'dim' : 'shade'));
       } else { S.appendChild($('div', 'darkbg')); S.appendChild($('div', 'grid')); if (si > 0) sfx(t, 'whoosh'); if (!isEnd) S.appendChild($('div', 'wm', `${TL.brand.logoSvg}<span>${TL.brand.name}</span>`)); if (!isEnd) { C = $('div', 'dkwrap'); S.appendChild(C); } }
       const L = { dataTop: has('hook') || has('quote') || has('meme') ? 720 : has('tag') ? 400 : 300 };
       for (const g of sc.gfx || []) { const inScr = sc.screenQuad && !['tag', 'hook'].includes(g.t); G[g.t](sc, inScr ? C : (C.className === 'scrin' ? S : C), g, t + (['counter', 'checklist', 'tiles', 'hud', 'zone'].includes(g.t) ? 0 : g.at || 0), L); }
       if (TL.story && !isEnd) S.appendChild($('div', 'storytag', 'Illustrative story'));
-      if (sc.caps && sc.caps.length) { const c = $('div', 'cap', '<span></span>'); S.appendChild(c); o.cap = c.firstChild; }
+      if (sc.caps && sc.caps.length) { const c = $('div', 'cap' + (sc.screenQuad ? ' low' : ''), '<span></span>'); S.appendChild(c); o.cap = c.firstChild; }
       scenes.push(o);
     });
     window.SFX = SFX; return SFX;

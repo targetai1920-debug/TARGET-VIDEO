@@ -12,3 +12,13 @@ Saldo leído con la herramienta de saldo de Higgsfield. Los identificadores de c
 **Total consumido en la campaña v1: 959,54 créditos de 2.669,57. Saldo restante: 1.710,03.**
 
 Generaciones repetidas: una sola (c12b, por defecto visual). Una locución falló en el servidor y se reintentó una vez. Reutilizados sin coste adicional: las 2 imágenes de prueba, 2 locuciones de prueba y 4 planos que aparecen en más de un anuncio (c01b, c01c, c05c, c08b).
+
+## Versión 2
+
+| Momento | Saldo | Gasto del tramo | Concepto |
+|---|---|---|---|
+| Versión 2 terminada | 1.624,33 | 85,70 | 79 locuciones nuevas, 2 imágenes y 2 planos de tablet de 10 s para componer los gráficos dentro de la escena |
+
+**Total consumido entre v1 y v2: 1.045,24 créditos. Saldo restante: 1.624,33.**
+
+La versión 2 reutiliza los 45 planos de vídeo de la v1 sin regenerar ninguno. Quedaron sin usar 13 locuciones de dos guiones que se descartaron al convertir los anuncios 14 y 15 en juegos.

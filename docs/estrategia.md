@@ -71,3 +71,27 @@ La hipótesis y la señal de cada anuncio están registradas en `docs/guiones.md
 - **Audio:** medido en cada exportación (sonoridad entre −14,2 y −13,3 LUFS, pico máximo −1,1 dBFS, sin silencios de más de 1,2 s). No se ha escuchado: pronunciación (por ejemplo «Sebastiaan»), naturalidad de la voz, gusto de la música y nivel de los efectos necesitan una escucha humana.
 - **Sincronía de subtítulos:** los subtítulos se reparten dentro de cada frase en proporción a su longitud, no con tiempos palabra a palabra.
 - **Correcciones hechas tras la revisión:** fondos atenuados demasiado oscuros, contador que tapaba el contador manual (05), tarjetas que pisaban subtítulos o etiquetas (07, 13), precio escrito con letras en un subtítulo (17), rótulo «Illustrative story» que pisaba el titular (20), cara con manchas rojas en un plano (12, regenerado) y lista que tapaba las caras (12).
+
+## 8. Versión 2: qué cambió y por qué
+
+Tras la revisión del cliente y tomando como referencia su vídeo decisivo («You track clicks. What about your storefront?»):
+
+| Indicación | Qué se hizo |
+|---|---|
+| Ritmo lento | Locución un 8 % más ágil, pausas más cortas y un cambio de plano cada 2–2,5 s de media (antes, uno por frase). Más planos de corte por frase. |
+| Las métricas tapaban el vídeo | Zona de medición dibujada sobre la acera con su contador, paneles pequeños y translúcidos, y gráficos compuestos dentro de una tablet en la propia tienda. |
+| Cierres genéricos | Cada anuncio cierra con su propia frase, sobre su propio plano, con el botón «Start your free week». |
+| Sin precio | Eliminado de todos los anuncios. |
+| Semana de prueba gratis | Es el cierre de los 20 anuncios. |
+| La cámara nunca graba, solo saca métricas, 24/7 | Dicho de forma explícita en 01, 03, 05, 12, 14, 15, 16, 17 y 18. |
+| No mencionar «stop rates» | Eliminada la métrica de paradas. Quedan las tres del vídeo de referencia: cuántos pasan, cuántos miran y durante cuánto tiempo. |
+| Contenido tipo juego, didáctico y entretenido | El 14 («adivina la hora más concurrida») y el 15 («¿has visto quién ha mirado?») son juegos nuevos, junto al 19 (reto de contar). |
+| 10: mejores ejemplos | «Abres una tienda de skate y casi todos los que pasan tienen más de cincuenta»; «tu carta es para estudiantes y la calle está llena de oficinistas». |
+| 12: privacidad | Reescrito en torno a «la cámara nunca graba»: lee la escena, se queda con las cifras y deja ir la imagen. |
+| 13: más didáctico | Tres preguntas sencillas, cada una con su acción. |
+| 17: vender mejor sin precio | «La gente decide en segundos si entra, y tú nunca lo ves». |
+| 18: enseñar la cámara | Plano de la cámara: «Then they gave me a tiny camera». |
+
+**Afirmaciones aportadas por el cliente y no contrastadas con la web:** que la cámara nunca graba, que funciona 24/7 y la semana de prueba gratis. La web actual no las menciona, y su único paso comercial es «Apply for Monitor». Conviene alinear la web antes de publicar.
+
+**Anuncios que usan la duración de la mirada** (función de lanzamiento): ahora son 01, 02, 03, 07, 08, 15, 16, 17 y 18, porque sustituye a la métrica de paradas. El 10 sigue usando edad y sexo estimados.
