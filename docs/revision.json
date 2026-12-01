@@ -9,7 +9,7 @@
  },
  "03": {
   "estado": "ok",
-  "nota": ""
+  "nota": "el subtítulo roza la tercera fila del panel durante un instante"
  },
  "04": {
   "estado": "ok",
@@ -25,7 +25,7 @@
  },
  "07": {
   "estado": "ok",
-  "nota": "publicar solo cuando la oferta incluya duración estimada de la mirada"
+  "nota": ""
  },
  "08": {
   "estado": "ok",
@@ -37,7 +37,7 @@
  },
  "10": {
   "estado": "ok",
-  "nota": "publicar solo cuando la oferta incluya edad y sexo estimados"
+  "nota": "usa edad y sexo estimados: publicar cuando la oferta lo incluya"
  },
  "11": {
   "estado": "ok",
@@ -45,7 +45,7 @@
  },
  "12": {
   "estado": "ok",
-  "nota": "plano c12b regenerado (v2) por defecto en una cara"
+  "nota": ""
  },
  "13": {
   "estado": "ok",
