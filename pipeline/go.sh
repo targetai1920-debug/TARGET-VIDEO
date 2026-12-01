@@ -8,6 +8,8 @@ IDS="${*:-$(node -e '
 import("./ads/ads.mjs").then(async({ADS})=>{const {CLIPS}=await import("./ads/clips.mjs");const fs=await import("node:fs");const real=i=>CLIPS[i]?.alias?real(CLIPS[i].alias):i;
 console.log(ADS.filter(a=>a.scenes.every(s=>!s.clip||fs.existsSync("assets/clips/"+real(s.clip)+".mp4"))).map(a=>a.id).join(" "))})')}"
 echo "anuncios: $IDS"
-echo $IDS | tr ' ' '\n' | xargs -P 3 -I{} node pipeline/build.mjs render {}
+# dos procesos, cada uno renderiza su mitad en serie (tres navegadores en paralelo fallaban al cerrar)
+A=$(echo $IDS | tr ' ' '\n' | awk 'NR%2==1' | tr '\n' ' '); B=$(echo $IDS | tr ' ' '\n' | awk 'NR%2==0' | tr '\n' ' ')
+node pipeline/build.mjs render $A & P1=$!; [ -n "$B" ] && node pipeline/build.mjs render $B; wait $P1 || true
 node pipeline/build.mjs mix $IDS
 node pipeline/status.mjs >/dev/null

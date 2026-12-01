@@ -176,7 +176,7 @@ async function stills(ids) {
 function mix(ids) {
   const tls = plan(true); mkdir(P('output', VERSION));
   for (const id of ids) {
-    const tl = tls[id]; const vid = P('work/render', id + '.mp4'); if (!fs.existsSync(vid)) { console.log('sin render', id); continue; }
+    const tl = tls[id]; const vid = P('work/render', id + '.mp4'); if (!fs.existsSync(vid) || !fs.existsSync(P('work/render', id + '.sig'))) { console.log('sin render verificado', id, '→ no se exporta'); continue; }
     const sfx = JSON.parse(fs.readFileSync(P('work/timelines', id + '.sfx.json'))).filter((e) => e.t < tl.dur - 0.05);
     const inputs = ['-i', vid]; const fc = []; let n = 1; const voL = [], fxL = [];
     for (const s of tl.scenes) if (s.vo) { inputs.push('-i', P('work/vo', s.vo.key + '.wav')); fc.push(`[${n}:a]adelay=${Math.round(s.vo.at * 1000)}:all=1[v${n}]`); voL.push(`[v${n}]`); n++; }
