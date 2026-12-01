@@ -1,26 +1,26 @@
-# Estado de producción (v2)
+# Estado de producción (v3)
 
-Generado por `node pipeline/status.mjs`. Recursos: `assets/catalogo.json` (271). Decisiones comunes: `docs/estrategia.md` §2. Guiones: `docs/guiones.md`. Consumo: `docs/consumo.md`.
+Generado por `node pipeline/status.mjs`. Recursos: `assets/catalogo.json` (310). Decisiones comunes: `docs/estrategia.md` §2. Guiones: `docs/guiones.md`. Consumo: `docs/consumo.md`.
 
 | Nº | Vídeo | Locución | Planos | Render | Exportado | Revisión final | Siguiente acción |
 |---|---|---|---|---|---|---|---|
-| 01 | how-it-works | 9/9 | 6/7 | sí | sí | ok | esperar planos: c01a,c01c |
-| 02 | pass-and-look | 6/6 | 3/4 | sí | sí | ok | esperar planos: c19a,c18a |
-| 03 | what-you-get | 7/7 | 2/3 | sí | sí | ok — el subtítulo roza la tercera fila del panel durante un instante | esperar planos: c01b,c05c |
-| 04 | quiet-cafe | 7/7 | 3/4 | sí | sí | ok | esperar planos: c09b,c18c |
-| 05 | the-clicker | 5/5 | 4/4 | sí | sí | ok | — |
-| 06 | closing-time | 5/5 | 2/3 | sí | sí | ok | esperar planos: c06b,c09b |
-| 07 | new-window | 5/5 | 2/3 | sí | sí | ok | esperar planos: c07b,c02b |
-| 08 | the-rent | 5/5 | 2/3 | sí | sí | ok | esperar planos: c08b,c19a |
-| 09 | promo-timing | 5/5 | 2/3 | sí | sí | ok | esperar planos: c09a,c04b |
-| 10 | who-walks-past | 7/7 | 3/3 | sí | sí | ok — usa edad y sexo estimados: publicar cuando la oferta lo incluya | — |
-| 11 | i-can-see-it-myself | 5/5 | 2/2 | sí | sí | ok | — |
-| 12 | privacy | 6/6 | 3/3 | sí | sí | ok | — |
-| 13 | now-what | 6/6 | 4/4 | sí | sí | ok | — |
-| 14 | guess-the-hour | 0/8 | 5/6 | sí | sí | ok | generar locución |
-| 15 | who-looked | 0/5 | 3/3 | sí | sí | ok | generar locución |
-| 16 | what-it-cant-do | 7/7 | 3/4 | sí | sí | ok | esperar planos: c01c,c07b |
-| 17 | the-offer | 5/5 | 3/4 | sí | sí | ok | esperar planos: c19a,c07b |
-| 18 | pov-shop-window | 5/5 | 4/4 | sí | sí | ok | — |
-| 19 | count-challenge | 5/5 | 2/2 | sí | sí | ok | — |
-| 20 | sebastiaan | 9/9 | 7/7 | sí | sí | ok | — |
+| 01 | how-it-works | 10/10 | 7/7 | sí | no | ok | mezclar y exportar |
+| 02 | pass-and-look | 7/7 | 5/5 | sí | no | ok | mezclar y exportar |
+| 03 | what-you-get | 8/8 | 4/4 | sí | no | ok — el subtítulo roza la tercera fila del panel durante un instante | mezclar y exportar |
+| 04 | quiet-cafe | 8/8 | 5/5 | sí | no | ok | mezclar y exportar |
+| 05 | the-clicker | 6/6 | 4/4 | sí | no | ok | mezclar y exportar |
+| 06 | closing-time | 6/6 | 3/3 | sí | no | ok | mezclar y exportar |
+| 07 | new-window | 6/6 | 3/3 | sí | no | ok | mezclar y exportar |
+| 08 | the-rent | 6/6 | 3/3 | sí | no | ok | mezclar y exportar |
+| 09 | promo-timing | 6/6 | 3/3 | sí | no | ok | mezclar y exportar |
+| 10 | who-walks-past | 8/8 | 3/3 | sí | no | ok — usa edad y sexo estimados: publicar cuando la oferta lo incluya | mezclar y exportar |
+| 11 | i-can-see-it-myself | 6/6 | 2/2 | sí | no | ok | mezclar y exportar |
+| 12 | privacy | 7/7 | 3/3 | sí | no | ok | mezclar y exportar |
+| 13 | now-what | 7/7 | 4/4 | sí | no | ok | mezclar y exportar |
+| 14 | guess-the-hour | 4/7 | 5/5 | sí | no | ok | generar locución |
+| 15 | who-looked | 3/6 | 3/3 | sí | no | ok | generar locución |
+| 16 | what-it-cant-do | 8/8 | 5/5 | sí | no | ok | mezclar y exportar |
+| 17 | the-offer | 6/6 | 5/5 | sí | no | ok | mezclar y exportar |
+| 18 | pov-shop-window | 7/7 | 4/4 | sí | no | ok | mezclar y exportar |
+| 19 | count-challenge | 6/6 | 2/2 | sí | no | ok | mezclar y exportar |
+| 20 | sebastiaan | 10/10 | 7/7 | sí | no | ok | mezclar y exportar |

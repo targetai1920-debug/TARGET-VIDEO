@@ -12,7 +12,7 @@
   const md = (s) => String(s).replace(/'/g, '’').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*\*(.+?)\*\*/g, '<b class="ac">$1</b>');
   const fmtInt = (n) => Math.round(n).toLocaleString('en-US');
 
-  let TL = null; const tracks = new Map(); const SFX = []; const scenes = []; let caps = [];
+  let TL = null; const tracks = new Map(); const SFX = []; const scenes = []; const steppers = [];
   // tween: props = { opacity:[a,b], x:[a,b], y:[a,b], scale:[a,b], sx:[a,b], sy:[a,b], num:[a,b,fmt] }
   function tw(el, t0, d, props, ease = 'out') {
     if (!tracks.has(el)) tracks.set(el, {});
@@ -152,17 +152,20 @@
       tw(q('.btn'), t + 1.6, 0.4, { scale: [1, 1.06] }, 'io'); tw(q('.btn'), t + 2.0, 0.4, { scale: [1.06, 1] }, 'io');
       sfx(t + 0.05, 'whoosh'); sfx(t + 0.8, 'pop');
     },
-    // Zona de medición dibujada sobre el suelo de la escena + contador anclado a ella.
+    // Zona de medición sobre el suelo. La línea de conteo cruza el recorrido de la gente (de un borde
+    // de la acera al otro) y el contador sube en el instante en que alguien la pisa, con un anillo
+    // donde pisa. Los cruces se detectan en el propio plano (pipeline/crossings.py).
     zone(sc, S, g, t) {
-      const q = sc.zoneQuad; if (!q) return; const W = sc.wrapEl;
-      const pts = q.map((p) => p.join(',')).join(' '); const mid = (a, b, f) => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; const m1 = mid(q[0], q[3], 0.55), m2 = mid(q[1], q[2], 0.55);
+      const z = sc.zone; if (!z) return; const W = sc.wrapEl; const q = z.quad, [p1, p2] = z.line;
       const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 1080 1920'); svg.setAttribute('class', 'zone');
-      svg.innerHTML = `<polygon points="${pts}" fill="rgba(124,108,240,.26)" stroke="#b9afff" stroke-width="5" stroke-linejoin="round"/><line x1="${m1[0]}" y1="${m1[1]}" x2="${m2[0]}" y2="${m2[1]}" stroke="#d9d3ff" stroke-width="5" stroke-dasharray="22 16"/>`;
-      W.appendChild(svg); tw(svg, t + 0.15, 0.4, { opacity: [0, 1] });
-      const x = Math.min(q[0][0], q[3][0]), y = Math.min(q[0][1], q[1][1]);
-      const tag = $('div', 'ztag', `<b></b><span>${md(g.label)}</span><i>Illustrative data</i>`); tag.style.left = Math.max(40, Math.min(x + 20, 560)) + 'px'; const ty = y - 210; tag.style.top = (ty > 820 && ty < 1270 ? 300 : ty) + 'px'; if (ty > 820 && ty < 1270) tag.style.left = '56px'; W.appendChild(tag);
-      tw(tag, t + 0.3, 0.3, { opacity: [0, 1], y: [24, 0] }, 'back'); const n = tag.querySelector('b'); const steps = g.to - g.from; const span = Math.max(0.5, sc.dur - 0.9);
-      n.textContent = fmtInt(g.to); tw(n, t + 0.45, span, { num: [g.from, g.to, (v) => fmtInt(Math.floor(v + 0.001))] }, 'lin'); for (let i = 1; i <= steps; i++) sfx(t + 0.45 + (span * i) / steps, 'tick');
+      svg.innerHTML = `<polygon points="${q.map((p) => p.join(',')).join(' ')}" fill="rgba(124,108,240,.20)" stroke="#b9afff" stroke-width="4" stroke-linejoin="round"/><line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="#ffffff" stroke-width="7" stroke-dasharray="26 14" stroke-linecap="round"/><circle cx="${p1[0]}" cy="${p1[1]}" r="10" fill="#fff"/><circle cx="${p2[0]}" cy="${p2[1]}" r="13" fill="#fff"/>`;
+      W.appendChild(svg); tw(svg, t + 0.1, 0.35, { opacity: [0, 1] });
+      const ty = Math.min(p1[1], q[0][1], q[1][1]) - 215; const high = ty > 820 && ty < 1270;
+      const tag = $('div', 'ztag', `<b></b><span>${md(g.label)}</span><i>Illustrative data</i>`); tag.style.left = (high ? 56 : Math.max(40, Math.min(p1[0] + 26, 600))) + 'px'; tag.style.top = (high ? (sc.gfx.some((x) => x.t === 'tag') ? 400 : sc.gfx.some((x) => x.t === 'hook') ? 720 : 300) : ty) + 'px'; W.appendChild(tag);
+      tw(tag, t + 0.2, 0.3, { opacity: [0, 1], y: [24, 0] }, 'back');
+      const n = tag.querySelector('b'); const base = g.to - z.events.length; steppers.push({ el: n, base, times: z.events.map((e) => t + e.t) });
+      z.events.forEach((e) => { const r = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse'); r.setAttribute('cx', e.x); r.setAttribute('cy', e.y); r.setAttribute('rx', 64); r.setAttribute('ry', 24); r.setAttribute('fill', 'none'); r.setAttribute('stroke', '#ffffff'); r.setAttribute('stroke-width', 7); r.style.transformOrigin = `${e.x}px ${e.y}px`; r.style.opacity = 0; svg.appendChild(r);
+        tw(r, t + e.t - 0.002, 0.002, { opacity: [0, 1] }, 'lin'); tw(r, t + e.t, 0.55, { opacity: [1, 0], scale: [0.35, 1.35] }, 'out'); sfx(t + e.t, 'tick'); });
     },
     // Panel pequeño y translúcido dentro de la escena (no tapa el plano).
     hud(sc, S, g, t) {
@@ -213,6 +216,7 @@
         const kb = sc.screenQuad ? 1.0 + 0.04 * p : sc.zoomIn ? 1.02 + 0.05 * p : 1.07 - 0.05 * p; o.wrap.style.transformOrigin = `${sh.ox}% ${sh.oy}%`; o.wrap.style.transform = `scale(${(kb * sh.z).toFixed(4)})`; }
       if (o.cap) { const ch = sc.caps.find((c) => T >= c.t0 && T < c.t1); if (ch) { o.cap.textContent = ch.text; const q = clamp((T - ch.t0) / 0.1); o.cap.style.opacity = 1; o.cap.style.transform = `scale(${(0.9 + 0.1 * EASE.out(q)).toFixed(3)})`; o.cap.style.display = 'inline-block'; } else o.cap.style.opacity = 0; }
     }
+    for (const st of steppers) st.el.textContent = fmtInt(st.base + st.times.filter((x) => T >= x).length);
     for (const [el, tr] of tracks) {
       const v = {};
       for (const k in tr) { const list = tr[k]; let cur = null; for (const x of list) if (T >= x.t0) cur = x; if (!cur) { v[k] = list[0].a; if (k === 'num') v.f = list[0].f; continue; } const p = EASE[cur.ease](clamp((T - cur.t0) / cur.d)); v[k] = cur.a + (cur.b - cur.a) * p; if (k === 'num') v.f = cur.f; }

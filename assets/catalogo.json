@@ -40,7 +40,9 @@
    "descripcion": "Inside a small independent clothing boutique, a woman shop owner in her 30s with dark curly hair tied back, wearing a cream knit sweater, st",
    "tecnico": "1520,2688,25/1 | N/A",
    "procedencia": "Higgsfield gpt_image_2_6 · job b1b05613-57fa-4168-aad7-3c3fb383dc24",
-   "usos": [],
+   "usos": [
+    "01"
+   ],
    "estado": "seleccionado",
    "sha256": "d394dfe3fc631467",
    "bytes": 5870072,
@@ -52,7 +54,9 @@
    "descripcion": "Static camera. The woman carefully adjusts the scarf on the mannequin with both hands, then glances out through the window at the people wal",
    "tecnico": "1080,1920,25/1 | 5.200000",
    "procedencia": "Higgsfield magi_2 · job 9c3e63bc-3d69-4051-8116-9cce40594dc4",
-   "usos": [],
+   "usos": [
+    "01"
+   ],
    "estado": "pendiente de revisión",
    "sha256": "98a2b83707e5d5b9",
    "bytes": 4586588,
@@ -65,7 +69,8 @@
    "tecnico": "1520,2688,25/1 | N/A",
    "procedencia": "Higgsfield gpt_image_2_6 · job 5dfa1814-3a22-4eb7-87eb-0c200fd718f9",
    "usos": [
-    "01"
+    "01",
+    "03"
    ],
    "estado": "seleccionado",
    "sha256": "f8e6aaeef8ac82b7",
@@ -79,7 +84,8 @@
    "tecnico": "1080,1920,25/1 | 8.080000",
    "procedencia": "Higgsfield magi_2 · job 0e9da628-e3a5-49da-a1cc-ab85454f5024",
    "usos": [
-    "01"
+    "01",
+    "03"
    ],
    "estado": "pendiente de revisión",
    "sha256": "d9e239bd35d48d4b",
@@ -93,7 +99,8 @@
    "tecnico": "1520,2688,25/1 | N/A",
    "procedencia": "Higgsfield gpt_image_2_6 · job 3639da60-cf8a-4e6f-a909-06484eb64825",
    "usos": [
-    "01"
+    "01",
+    "16"
    ],
    "estado": "seleccionado",
    "sha256": "7017207ce5e09669",
@@ -107,7 +114,8 @@
    "tecnico": "1080,1920,25/1 | 11.280000",
    "procedencia": "Higgsfield magi_2 · job 1179a0be-0990-4216-8909-a1fa2fb67937",
    "usos": [
-    "01"
+    "01",
+    "16"
    ],
    "estado": "pendiente de revisión",
    "sha256": "cb37900246685dd5",
@@ -152,7 +160,8 @@
    "procedencia": "Higgsfield gpt_image_2_6 · job 7dea9023-69a4-48b6-9387-8c345f82d561",
    "usos": [
     "01",
-    "02"
+    "02",
+    "07"
    ],
    "estado": "seleccionado",
    "sha256": "944f660c1d0eb66d",
@@ -167,7 +176,8 @@
    "procedencia": "Higgsfield magi_2 · job 3fe68b7f-3bb3-4726-ab3f-bb57a37b688b",
    "usos": [
     "01",
-    "02"
+    "02",
+    "07"
    ],
    "estado": "pendiente de revisión",
    "sha256": "1ea8ebf5c8756cf8",
@@ -266,6 +276,7 @@
    "procedencia": "Higgsfield gpt_image_2_6 · job 36aaf7f4-9637-4633-aa4f-5c7ea9b1ea33",
    "usos": [
     "04",
+    "09",
     "14"
    ],
    "estado": "seleccionado",
@@ -281,6 +292,7 @@
    "procedencia": "Higgsfield magi_2 · job f00aee42-32da-43f9-8884-5cc46ea670d1",
    "usos": [
     "04",
+    "09",
     "14"
    ],
    "estado": "pendiente de revisión",
@@ -382,6 +394,7 @@
    "procedencia": "Higgsfield gpt_image_2_6 · job 226c8e9f-adfe-4943-bb58-aacd419681d0",
    "usos": [
     "01",
+    "03",
     "05",
     "12",
     "14",
@@ -404,6 +417,7 @@
    "procedencia": "Higgsfield magi_2 · job 1b6245eb-f4ce-4455-b8c9-419efc775817",
    "usos": [
     "01",
+    "03",
     "05",
     "12",
     "14",
@@ -516,7 +530,9 @@
     "01",
     "02",
     "07",
-    "15"
+    "15",
+    "16",
+    "17"
    ],
    "estado": "seleccionado",
    "sha256": "07a4c095ffcf0fe9",
@@ -533,7 +549,9 @@
     "01",
     "02",
     "07",
-    "15"
+    "15",
+    "16",
+    "17"
    ],
    "estado": "pendiente de revisión",
    "sha256": "732fc9a0697c4518",
@@ -631,6 +649,8 @@
    "tecnico": "1520,2688,25/1 | N/A",
    "procedencia": "Higgsfield gpt_image_2_6 · job db5d558e-af90-42ac-b729-5fb83ff8ddc6",
    "usos": [
+    "04",
+    "06",
     "09",
     "10",
     "14"
@@ -647,6 +667,8 @@
    "tecnico": "1080,1920,25/1 | 4.240000",
    "procedencia": "Higgsfield magi_2 · job dded732b-f8b3-43f8-85d4-10c9d72aa271",
    "usos": [
+    "04",
+    "06",
     "09",
     "10",
     "14"
@@ -1013,6 +1035,7 @@
    "tecnico": "1520,2688,25/1 | N/A",
    "procedencia": "Higgsfield gpt_image_2_6 · job 512851dc-735e-4e64-9ca2-b00bd4c6c18d",
    "usos": [
+    "02",
     "18"
    ],
    "estado": "seleccionado",
@@ -1027,6 +1050,7 @@
    "tecnico": "1080,1920,25/1 | 6.160000",
    "procedencia": "Higgsfield magi_2 · job a226586f-df42-43f4-bb2a-58029569af0e",
    "usos": [
+    "02",
     "18"
    ],
    "estado": "pendiente de revisión",
@@ -1069,6 +1093,7 @@
    "tecnico": "1520,2688,25/1 | N/A",
    "procedencia": "Higgsfield gpt_image_2_6 · job b7c3aae8-0d91-4cd6-9795-1fca11df5c1f",
    "usos": [
+    "04",
     "17",
     "18"
    ],
@@ -1084,6 +1109,7 @@
    "tecnico": "1080,1920,25/1 | 5.200000",
    "procedencia": "Higgsfield magi_2 · job 19b047a0-a9f7-477c-8906-d8b373dea795",
    "usos": [
+    "04",
     "17",
     "18"
    ],
@@ -1099,10 +1125,13 @@
    "tecnico": "1520,2688,25/1 | N/A",
    "procedencia": "Higgsfield gpt_image_2_6 · job 94dcb1a0-14c2-4650-b18b-9017c14ce84f",
    "usos": [
+    "02",
     "05",
+    "08",
     "12",
     "14",
     "15",
+    "17",
     "19"
    ],
    "estado": "seleccionado",
@@ -1117,10 +1146,13 @@
    "tecnico": "1080,1920,25/1 | 9.040000",
    "procedencia": "Higgsfield magi_2 · job 8fde402a-dd6a-4a9e-9771-66e4fceca274",
    "usos": [
+    "02",
     "05",
+    "08",
     "12",
     "14",
     "15",
+    "17",
     "19"
    ],
    "estado": "pendiente de revisión",
@@ -2496,7 +2528,9 @@
    "descripcion": "Somebody should.",
    "tecnico": "44100,0/0 | 2.280000",
    "procedencia": "Higgsfield seed_audio, voz Willow · job 705f87d7-7e0f-4ac1-8995-d4a3f57d6197",
-   "usos": [],
+   "usos": [
+    "18"
+   ],
    "estado": "medido, no escuchado",
    "sha256": "9e271d9e7fb36423",
    "bytes": 402236,
@@ -2644,15 +2678,15 @@
    "id": "vo:d29c611bb7",
    "ruta": "assets/audio/vo/d29c611bb7.wav",
    "descripcion": "And most people passed without looking at the window.",
-   "tecnico": "44100,0/0 | 6.080000",
-   "procedencia": "Higgsfield seed_audio, voz Willow · job eae16d3e-62f7-4176-8a2a-b2f2a55cabf4",
+   "tecnico": "44100,0/0 | 3.121088",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job f056ac35-9601-4de3-95b5-c67c0072fb62",
    "usos": [
     "20"
    ],
    "estado": "medido, no escuchado",
-   "sha256": "eaf2dbde8dda9d15",
-   "bytes": 1072556,
-   "mtime": 1796074473420
+   "sha256": "f9ab0cc289e5321e",
+   "bytes": 550604,
+   "mtime": 1796092081243
   },
   {
    "id": "vo:2716d79abe",
@@ -2702,9 +2736,7 @@
    "descripcion": "It never records. It only counts.",
    "tecnico": "44100,0/0 | 2.773401",
    "procedencia": "Higgsfield seed_audio, voz Willow · job 0cda2e4f-ccf8-444d-9cca-f5cd779eb379",
-   "usos": [
-    "01"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "f2e1a076c7ef6492",
    "bytes": 489272,
@@ -2716,9 +2748,7 @@
    "descripcion": "How many pass.",
    "tecnico": "44100,0/0 | 2.780000",
    "procedencia": "Higgsfield seed_audio, voz Willow · job f0a3ab5e-021d-4068-ac76-ef2c0f415e9e",
-   "usos": [
-    "01"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "ffbbf31f7c63426d",
    "bytes": 490436,
@@ -2730,9 +2760,7 @@
    "descripcion": "And for how long.",
    "tecnico": "44100,0/0 | 3.200000",
    "procedencia": "Higgsfield seed_audio, voz Willow · job bf6680ee-1d4c-4b12-a69a-e9043721b154",
-   "usos": [
-    "01"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "4d3806cfc5e58296",
    "bytes": 564524,
@@ -2744,9 +2772,7 @@
    "descripcion": "And when. Hour by hour, twenty-four seven.",
    "tecnico": "44100,0/0 | 4.800000",
    "procedencia": "Higgsfield seed_audio, voz Willow · job c0ded973-bd69-4065-8d13-de1d5585f7af",
-   "usos": [
-    "01"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "312e74585e60afa9",
    "bytes": 846764,
@@ -2758,9 +2784,7 @@
    "descripcion": "How many look.",
    "tecnico": "44100,0/0 | 2.780000",
    "procedencia": "Higgsfield seed_audio, voz Willow · job d399eaa6-435d-474a-bad9-7b029f6a12f6",
-   "usos": [
-    "01"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "6f26ba9bcc3ff657",
    "bytes": 490436,
@@ -2772,9 +2796,7 @@
    "descripcion": "See your street in numbers. Try it free for a week.",
    "tecnico": "44100,0/0 | 7.300000",
    "procedencia": "Higgsfield seed_audio, voz Willow · job ae24e99b-9328-49a1-b336-0e36b6b5255e",
-   "usos": [
-    "01"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "2ee4fa4be9efeaf2",
    "bytes": 1287764,
@@ -2786,9 +2808,7 @@
    "descripcion": "Neither one is a sale. But together they show how your storefront is doing.",
    "tecnico": "44100,0/0 | 5.092766",
    "procedencia": "Higgsfield seed_audio, voz Willow · job be74afb8-bf63-43fd-a382-05c526f7a106",
-   "usos": [
-    "02"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "3f9acb2bffccd016",
    "bytes": 898408,
@@ -2801,6 +2821,7 @@
    "tecnico": "44100,0/0 | 1.775850",
    "procedencia": "Higgsfield seed_audio, voz Willow · job bd2a1455-1543-4e85-9e3f-03b12e451661",
    "usos": [
+    "01",
     "02"
    ],
    "estado": "medido, no escuchado",
@@ -2828,9 +2849,7 @@
    "descripcion": "We measure both. Try it free for a week.",
    "tecnico": "44100,0/0 | 3.526395",
    "procedencia": "Higgsfield seed_audio, voz Willow · job 15b19e74-e4df-4085-8ee0-47ca26022b52",
-   "usos": [
-    "02"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "e4b9816be3f2b2bc",
    "bytes": 622100,
@@ -2842,9 +2861,7 @@
    "descripcion": "A small camera at your storefront. It never records. It counts, twenty-four seven.",
    "tecnico": "44100,0/0 | 7.800000",
    "procedencia": "Higgsfield seed_audio, voz Willow · job 5b7035a8-30d0-465f-b41b-810b18c7d320",
-   "usos": [
-    "03"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "378a52c23838e47b",
    "bytes": 1375964,
@@ -2870,9 +2887,7 @@
    "descripcion": "Know what happens out front. Try it free for a week.",
    "tecnico": "44100,0/0 | 3.801111",
    "procedencia": "Higgsfield seed_audio, voz Willow · job 90eb3cb5-0b6b-4b99-b4a6-cbc4826e6b2e",
-   "usos": [
-    "03"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "fb67fad7e4ea4c9b",
    "bytes": 670560,
@@ -2926,9 +2941,7 @@
    "descripcion": "Twenty-four seven. It never records, and it never gets tired.",
    "tecnico": "44100,0/0 | 5.680000",
    "procedencia": "Higgsfield seed_audio, voz Willow · job 3e282b74-c9b8-445b-a651-2e25128796ef",
-   "usos": [
-    "05"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "56bfdebee10d6fcb",
    "bytes": 1001996,
@@ -2940,10 +2953,7 @@
    "descripcion": "Stop guessing. Try it free for a week.",
    "tecnico": "44100,0/0 | 4.400000",
    "procedencia": "Higgsfield seed_audio, voz Willow · job 0964f699-bfcd-4157-9382-3e419cbf6833",
-   "usos": [
-    "05",
-    "20"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "d22471047e497a93",
    "bytes": 776204,
@@ -2955,9 +2965,7 @@
    "descripcion": "Know your street's real hours. Try it free for a week.",
    "tecnico": "44100,0/0 | 4.383583",
    "procedencia": "Higgsfield seed_audio, voz Willow · job 07388576-5b9f-4e51-8782-6326cfa9d1ae",
-   "usos": [
-    "06"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "e76f05da81769173",
    "bytes": 773308,
@@ -2969,9 +2977,7 @@
    "descripcion": "Is it the street, or the storefront? Find out. Try it free for a week.",
    "tecnico": "44100,0/0 | 6.555420",
    "procedencia": "Higgsfield seed_audio, voz Willow · job 1c9e0c26-0d82-4bed-a949-be586c98287b",
-   "usos": [
-    "04"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "0672d8c3a6c52d3e",
    "bytes": 1156420,
@@ -2983,9 +2989,7 @@
    "descripcion": "See if your window is working. Try it free for a week.",
    "tecnico": "44100,0/0 | 3.651678",
    "procedencia": "Higgsfield seed_audio, voz Willow · job e1d849b1-6b0c-44a9-b792-7200d22704ec",
-   "usos": [
-    "07"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "9bb10c0f76a8e625",
    "bytes": 644200,
@@ -2997,9 +3001,7 @@
    "descripcion": "Know what your location gives you. Try it free for a week.",
    "tecnico": "44100,0/0 | 4.848594",
    "procedencia": "Higgsfield seed_audio, voz Willow · job 26e70eff-9927-41dc-8378-c552d014fdcd",
-   "usos": [
-    "08"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "df30e858bfbaf7ea",
    "bytes": 855336,
@@ -3039,9 +3041,7 @@
    "descripcion": "Time your next promotion with data. Try it free for a week.",
    "tecnico": "44100,0/0 | 4.726644",
    "procedencia": "Higgsfield seed_audio, voz Willow · job bbf6083d-64c2-44a4-8a0c-bd4ebc7eaf33",
-   "usos": [
-    "09"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "c3b1f0072ee36e22",
    "bytes": 833824,
@@ -3081,9 +3081,7 @@
    "descripcion": "Meet the street you actually have. Try it free for a week.",
    "tecnico": "44100,0/0 | 6.900000",
    "procedencia": "Higgsfield seed_audio, voz Willow · job 60d40967-5f9a-48a2-abf2-4f128ae4acef",
-   "usos": [
-    "10"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "07cec4ec481eaa0a",
    "bytes": 1217204,
@@ -3095,9 +3093,7 @@
    "descripcion": "No video. No faces. No identities.",
    "tecnico": "44100,0/0 | 4.000000",
    "procedencia": "Higgsfield seed_audio, voz Willow · job 52083e13-668f-4cdc-9f74-df692ee9a59d",
-   "usos": [
-    "12"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "001ce596f6c50cfb",
    "bytes": 705644,
@@ -3109,9 +3105,7 @@
    "descripcion": "We estimate the mix of age groups and gender out front. Totals only, never individuals.",
    "tecnico": "44100,0/0 | 6.700476",
    "procedencia": "Higgsfield seed_audio, voz Willow · job 2eee099e-2af5-48be-ba97-8bf62310e73a",
-   "usos": [
-    "10"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "bd3f1c9b6313daf2",
    "bytes": 1182008,
@@ -3123,9 +3117,7 @@
    "descripcion": "We count the street while you work. Try it free for a week.",
    "tecnico": "44100,0/0 | 6.900000",
    "procedencia": "Higgsfield seed_audio, voz Willow · job 9e5ed51e-2a76-4b1f-b1bb-7c2d287af737",
-   "usos": [
-    "11"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "9920409e40ab426a",
    "bytes": 1217204,
@@ -3137,9 +3129,7 @@
    "descripcion": "Fair question. Here's the important part: the camera never records.",
    "tecnico": "44100,0/0 | 5.051565",
    "procedencia": "Higgsfield seed_audio, voz Willow · job 2cdbfca8-5c63-4c1b-8aaf-fd8634a775fe",
-   "usos": [
-    "12"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "ed49d3e7758ec95c",
    "bytes": 891140,
@@ -3151,9 +3141,7 @@
    "descripcion": "It reads the scene, keeps the numbers, and lets the image go.",
    "tecnico": "44100,0/0 | 6.900000",
    "procedencia": "Higgsfield seed_audio, voz Willow · job 32a5e5db-ccbf-45d6-8e94-9a79c90ac1c1",
-   "usos": [
-    "12"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "3c96039992fd3f8b",
    "bytes": 1217204,
@@ -3193,9 +3181,7 @@
    "descripcion": "Just counts, rates and trends. Twenty-four seven.",
    "tecnico": "44100,0/0 | 4.400000",
    "procedencia": "Higgsfield seed_audio, voz Willow · job e3f00068-a385-4422-a4d0-b072fa16afeb",
-   "usos": [
-    "12"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "d5a2ce6c0b5abfa9",
    "bytes": 776204,
@@ -3207,9 +3193,7 @@
    "descripcion": "Counts, not faces. Try it free for a week.",
    "tecnico": "44100,0/0 | 6.080000",
    "procedencia": "Higgsfield seed_audio, voz Willow · job b57249c7-da80-4979-ada1-1cf6a09e143d",
-   "usos": [
-    "12"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "04407256bb1640fd",
    "bytes": 1072556,
@@ -3249,9 +3233,7 @@
    "descripcion": "Numbers you can act on. Try it free for a week.",
    "tecnico": "44100,0/0 | 7.400000",
    "procedencia": "Higgsfield seed_audio, voz Willow · job bd088beb-3ec1-468d-a617-f7ce54692ecb",
-   "usos": [
-    "13"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "e9147d2ad472dfb9",
    "bytes": 1305404,
@@ -3433,9 +3415,7 @@
    "descripcion": "How many people pass your storefront, how many look, and for how long. Hour by hour, twenty-four seven.",
    "tecnico": "44100,0/0 | 8.751134",
    "procedencia": "Higgsfield seed_audio, voz Willow · job f1dd569b-6f20-48ef-9f1b-759536da63e9",
-   "usos": [
-    "16"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "40638d02456d6aef",
    "bytes": 1543744,
@@ -3447,9 +3427,7 @@
    "descripcion": "Useful numbers. Honest limits. Try it free for a week.",
    "tecnico": "44100,0/0 | 6.080000",
    "procedencia": "Higgsfield seed_audio, voz Willow · job 3a3a9353-76ec-4ccf-ab0b-b2cbaac04e46",
-   "usos": [
-    "16"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "6fe5f0459d3dee5d",
    "bytes": 1072556,
@@ -3475,9 +3453,7 @@
    "descripcion": "One small camera. No recording. Twenty-four seven.",
    "tecnico": "44100,0/0 | 5.300000",
    "procedencia": "Higgsfield seed_audio, voz Willow · job b162ab7a-7727-48ce-bbe9-fcf5eb6925a8",
-   "usos": [
-    "17"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "645356c3f6b5b565",
    "bytes": 934964,
@@ -3517,9 +3493,7 @@
    "descripcion": "See what your storefront is missing. Try it free for a week.",
    "tecnico": "44100,0/0 | 4.795102",
    "procedencia": "Higgsfield seed_audio, voz Willow · job 4194c8b1-c42a-4882-bb56-88f2ed845654",
-   "usos": [
-    "17"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "babba35476602c80",
    "bytes": 845900,
@@ -3531,9 +3505,7 @@
    "descripcion": "Give your window a voice. Try it free for a week.",
    "tecnico": "44100,0/0 | 6.500000",
    "procedencia": "Higgsfield seed_audio, voz Willow · job 4a5f2817-6005-4c3d-806b-fdb21e79938a",
-   "usos": [
-    "18"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "1fa67b637fd2836b",
    "bytes": 1146644,
@@ -3545,9 +3517,7 @@
    "descripcion": "You can't count it. We can. Try it free for a week.",
    "tecnico": "44100,0/0 | 6.500000",
    "procedencia": "Higgsfield seed_audio, voz Willow · job 4b36dfd6-2793-4913-b89a-c34d2733fd35",
-   "usos": [
-    "19"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "95edaf75c43dd2bb",
    "bytes": 1146644,
@@ -3573,13 +3543,576 @@
    "descripcion": "Then they gave me a tiny camera. Now somebody counts. Twenty-four seven.",
    "tecnico": "44100,0/0 | 6.106984",
    "procedencia": "Higgsfield seed_audio, voz Willow · job 2391b913-bdaa-47d1-8551-db9b7d4c7aab",
-   "usos": [
-    "18"
-   ],
+   "usos": [],
    "estado": "medido, no escuchado",
    "sha256": "115bacb775eea3e3",
    "bytes": 1077316,
    "mtime": 1796082451389
+  },
+  {
+   "id": "vo:0f18933de3",
+   "ruta": "assets/audio/vo/0f18933de3.wav",
+   "descripcion": "From then on, it answers three questions.",
+   "tecnico": "44100,0/0 | 3.170522",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 097436cd-6d40-4f6c-95dd-0006c2960a3e",
+   "usos": [
+    "01"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "c3541391aec2acb1",
+   "bytes": 559324,
+   "mtime": 1796091909903
+  },
+  {
+   "id": "vo:77e96526a8",
+   "ruta": "assets/audio/vo/77e96526a8.wav",
+   "descripcion": "How many people pass your storefront?",
+   "tecnico": "44100,0/0 | 2.050907",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job c70d371b-183e-496e-bab9-61d1082c5d87",
+   "usos": [
+    "01"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "6cc601136acd0be3",
+   "bytes": 361824,
+   "mtime": 1796091910847
+  },
+  {
+   "id": "vo:bac0a13ddc",
+   "ruta": "assets/audio/vo/bac0a13ddc.wav",
+   "descripcion": "How many of them look?",
+   "tecnico": "44100,0/0 | 1.737800",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job f56556ce-011f-463c-b2f3-7d104a358564",
+   "usos": [
+    "01"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "a312d13d68a4da16",
+   "bytes": 306592,
+   "mtime": 1796091911735
+  },
+  {
+   "id": "vo:2f361ea606",
+   "ruta": "assets/audio/vo/2f361ea606.wav",
+   "descripcion": "Hour by hour, you see when your street is busiest.",
+   "tecnico": "44100,0/0 | 3.822676",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 7bb247b7-147f-4162-88b7-3662cf52dcb1",
+   "usos": [
+    "01"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "01a0e39f17945529",
+   "bytes": 674364,
+   "mtime": 1796091912743
+  },
+  {
+   "id": "vo:35973eeced",
+   "ruta": "assets/audio/vo/35973eeced.wav",
+   "descripcion": "See your street in numbers.",
+   "tecnico": "44100,0/0 | 4.000000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job f6fd3c6a-90a0-49d5-9318-6af069d5489c",
+   "usos": [
+    "01"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "88593aca7f8ef930",
+   "bytes": 705644,
+   "mtime": 1796091913739
+  },
+  {
+   "id": "vo:9c23f2be12",
+   "ruta": "assets/audio/vo/9c23f2be12.wav",
+   "descripcion": "Try it free for a week.",
+   "tecnico": "44100,0/0 | 2.305578",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 36cfae1b-d445-406d-aa6f-62511605798e",
+   "usos": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "44299aaaf225cfeb",
+   "bytes": 406748,
+   "mtime": 1796091914747
+  },
+  {
+   "id": "vo:f64b41e01d",
+   "ruta": "assets/audio/vo/f64b41e01d.wav",
+   "descripcion": "Neither one is a sale. But together, they tell you if your storefront is doing its job.",
+   "tecnico": "44100,0/0 | 6.928322",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job f3ab874d-45ce-4edf-8219-3ac188998e58",
+   "usos": [
+    "02"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "4ba07a37db26d48f",
+   "bytes": 1222200,
+   "mtime": 1796091915911
+  },
+  {
+   "id": "vo:533de3001e",
+   "ruta": "assets/audio/vo/533de3001e.wav",
+   "descripcion": "We measure both.",
+   "tecnico": "44100,0/0 | 2.780000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job f71d5ff5-9f2a-4964-a1c8-20dcf654f159",
+   "usos": [
+    "02"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "7d167b793640ff3a",
+   "bytes": 490436,
+   "mtime": 1796091916295
+  },
+  {
+   "id": "vo:da95f8dc34",
+   "ruta": "assets/audio/vo/da95f8dc34.wav",
+   "descripcion": "A small camera in your window, quietly counting.",
+   "tecnico": "44100,0/0 | 3.747528",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 7aaa72ed-8eea-415d-b0fe-c4a5d96585a1",
+   "usos": [
+    "03"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "293af28728784a23",
+   "bytes": 661108,
+   "mtime": 1796091947891
+  },
+  {
+   "id": "vo:a255df6256",
+   "ruta": "assets/audio/vo/a255df6256.wav",
+   "descripcion": "Know what happens out front.",
+   "tecnico": "44100,0/0 | 2.232585",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 67f68580-0ea6-4da0-ba70-aafb2d7b3daf",
+   "usos": [
+    "03"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "be337f7d8e403471",
+   "bytes": 393872,
+   "mtime": 1796091948903
+  },
+  {
+   "id": "vo:4368a91e47",
+   "ruta": "assets/audio/vo/4368a91e47.wav",
+   "descripcion": "Is it the street, or the storefront? Find out.",
+   "tecnico": "44100,0/0 | 5.680000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job c2ed1cc8-2a97-4c8b-aa33-c86b5eed38c1",
+   "usos": [
+    "04"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "519ce8e1e60ff74b",
+   "bytes": 1001996,
+   "mtime": 1796091950031
+  },
+  {
+   "id": "vo:132d2b7fc8",
+   "ruta": "assets/audio/vo/132d2b7fc8.wav",
+   "descripcion": "All day, every day. And it never needs a coffee break.",
+   "tecnico": "44100,0/0 | 7.400000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 3c678d03-fa40-41c6-b129-f78cebfd3b3e",
+   "usos": [
+    "05"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "c5ca551dca37ad11",
+   "bytes": 1305404,
+   "mtime": 1796091951243
+  },
+  {
+   "id": "vo:4f13630b0d",
+   "ruta": "assets/audio/vo/4f13630b0d.wav",
+   "descripcion": "Put the clicker down.",
+   "tecnico": "44100,0/0 | 1.613379",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 098e8b62-5dc5-4a0b-b4ef-211df3c00a09",
+   "usos": [
+    "05"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "94e8a4783a341fc7",
+   "bytes": 284644,
+   "mtime": 1796091951627
+  },
+  {
+   "id": "vo:57866824ab",
+   "ruta": "assets/audio/vo/57866824ab.wav",
+   "descripcion": "Know your street's real hours.",
+   "tecnico": "44100,0/0 | 2.246168",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 007301b3-b5cb-4dd2-9d0d-dcb08e0f801c",
+   "usos": [
+    "06"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "fbf023ff959d58dd",
+   "bytes": 396268,
+   "mtime": 1796091952031
+  },
+  {
+   "id": "vo:87052e8e99",
+   "ruta": "assets/audio/vo/87052e8e99.wav",
+   "descripcion": "See if your window is working.",
+   "tecnico": "44100,0/0 | 1.913401",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 368eb810-725d-462f-82d1-06f18aac492e",
+   "usos": [
+    "07"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "dcda4505fceca4a2",
+   "bytes": 337568,
+   "mtime": 1796091952399
+  },
+  {
+   "id": "vo:d9ee808f1c",
+   "ruta": "assets/audio/vo/d9ee808f1c.wav",
+   "descripcion": "Know what your location gives you.",
+   "tecnico": "44100,0/0 | 2.534263",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 0f7ab9be-2523-40f3-8dde-e5b1731152da",
+   "usos": [
+    "08"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "10d1ec2c295e42a5",
+   "bytes": 447088,
+   "mtime": 1796091953419
+  },
+  {
+   "id": "vo:27c2faa834",
+   "ruta": "assets/audio/vo/27c2faa834.wav",
+   "descripcion": "Time your next promotion with data.",
+   "tecnico": "44100,0/0 | 4.400000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 036526f3-546c-4a58-9888-c93ed6dbe16d",
+   "usos": [
+    "09"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "a435355d612e3038",
+   "bytes": 776204,
+   "mtime": 1796091978759
+  },
+  {
+   "id": "vo:f746da5ce7",
+   "ruta": "assets/audio/vo/f746da5ce7.wav",
+   "descripcion": "We estimate who's out there, by age group and gender. Always as totals, never as individuals.",
+   "tecnico": "44100,0/0 | 7.537710",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 83b2f957-000d-40d9-ad25-6a690a1f7bdb",
+   "usos": [
+    "10"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "793892338b7ed46f",
+   "bytes": 1329696,
+   "mtime": 1796091979171
+  },
+  {
+   "id": "vo:d26dea7326",
+   "ruta": "assets/audio/vo/d26dea7326.wav",
+   "descripcion": "Get to know your street.",
+   "tecnico": "44100,0/0 | 3.580000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 3d45166e-b20d-4e41-8dbb-b60c55c1c79f",
+   "usos": [
+    "10"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "02370adead7450a9",
+   "bytes": 631556,
+   "mtime": 1796091980187
+  },
+  {
+   "id": "vo:5dd4a4c84f",
+   "ruta": "assets/audio/vo/5dd4a4c84f.wav",
+   "descripcion": "We count the street while you work.",
+   "tecnico": "44100,0/0 | 2.566984",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job d51d848b-7882-4a0d-8064-719437f899da",
+   "usos": [
+    "11"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "528510b463b59d9d",
+   "bytes": 452860,
+   "mtime": 1796091981183
+  },
+  {
+   "id": "vo:57bc6bea02",
+   "ruta": "assets/audio/vo/57bc6bea02.wav",
+   "descripcion": "It looks at the street, counts what it sees, and the picture is gone.",
+   "tecnico": "44100,0/0 | 6.900000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 448f2c41-64ee-44e7-8c16-079141d81831",
+   "usos": [
+    "12"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "f2432c0a0e439c8e",
+   "bytes": 1217204,
+   "mtime": 1796091981575
+  },
+  {
+   "id": "vo:451aae4467",
+   "ruta": "assets/audio/vo/451aae4467.wav",
+   "descripcion": "It just keeps counting, day and night. And all you ever get is numbers.",
+   "tecnico": "44100,0/0 | 8.180000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 5668b3b8-0439-403a-af55-aece4f071aed",
+   "usos": [
+    "12"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "0f2bd74592dff28a",
+   "bytes": 1442996,
+   "mtime": 1796091981987
+  },
+  {
+   "id": "vo:aeb46839a2",
+   "ruta": "assets/audio/vo/aeb46839a2.wav",
+   "descripcion": "Fair question. So here's how it works: it never records.",
+   "tecnico": "44100,0/0 | 5.040159",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job c0bd6ebf-5ee5-4528-9efd-e42d96c79265",
+   "usos": [
+    "12"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "2185d85c9d54cb7a",
+   "bytes": 889128,
+   "mtime": 1796091995623
+  },
+  {
+   "id": "vo:42c2612127",
+   "ruta": "assets/audio/vo/42c2612127.wav",
+   "descripcion": "No video. No faces. No names.",
+   "tecnico": "44100,0/0 | 4.000000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job c8068407-a0d1-4ea5-8653-d451f163f5e9",
+   "usos": [
+    "12"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "7cd43e18f73499b3",
+   "bytes": 705644,
+   "mtime": 1796091996499
+  },
+  {
+   "id": "vo:83a6723811",
+   "ruta": "assets/audio/vo/83a6723811.wav",
+   "descripcion": "You guessed. Our camera doesn't have to.",
+   "tecnico": "44100,0/0 | 2.907438",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job ae84fdd9-7c26-44f2-a73b-9a454803de35",
+   "usos": [
+    "14"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "f982c3ad36e1fb22",
+   "bytes": 512916,
+   "mtime": 1796092021815
+  },
+  {
+   "id": "vo:a296d0d5b8",
+   "ruta": "assets/audio/vo/a296d0d5b8.wav",
+   "descripcion": "Stop guessing your street.",
+   "tecnico": "44100,0/0 | 3.200000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job f075548d-6ea6-4f9d-a41f-1ab8aa59f9b2",
+   "usos": [
+    "14"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "d44d8af7a68f30f1",
+   "bytes": 564524,
+   "mtime": 1796092022855
+  },
+  {
+   "id": "vo:faad1d1b92",
+   "ruta": "assets/audio/vo/faad1d1b92.wav",
+   "descripcion": "Our camera doesn't blink. It catches every single look.",
+   "tecnico": "44100,0/0 | 4.433764",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job a2ae675c-dbc0-4fcf-af41-5077353aff43",
+   "usos": [
+    "15"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "2fa9570c3d534e47",
+   "bytes": 782160,
+   "mtime": 1796092023903
+  },
+  {
+   "id": "vo:e39165ef39",
+   "ruta": "assets/audio/vo/e39165ef39.wav",
+   "descripcion": "Counts, not faces.",
+   "tecnico": "44100,0/0 | 2.780000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 73f25572-5e0f-44b0-a149-76b25b4c47be",
+   "usos": [
+    "12"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "42a39b0981e939b8",
+   "bytes": 490436,
+   "mtime": 1796092044343
+  },
+  {
+   "id": "vo:3e5962d444",
+   "ruta": "assets/audio/vo/3e5962d444.wav",
+   "descripcion": "Numbers you can act on.",
+   "tecnico": "44100,0/0 | 3.580000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 6bac3376-0d6b-414b-bb67-2dc9b7a2b355",
+   "usos": [
+    "13"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "f525b110618ee0cf",
+   "bytes": 631556,
+   "mtime": 1796092045383
+  },
+  {
+   "id": "vo:193b08806b",
+   "ruta": "assets/audio/vo/193b08806b.wav",
+   "descripcion": "Is it A, nine in the morning? B, lunchtime? Or C, half past six?",
+   "tecnico": "44100,0/0 | 7.461678",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 4d32de4f-1e01-4a90-8c93-a150e90f2015",
+   "usos": [
+    "14"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "20171a9318bc7390",
+   "bytes": 1316284,
+   "mtime": 1796092046547
+  },
+  {
+   "id": "vo:25b974caae",
+   "ruta": "assets/audio/vo/25b974caae.wav",
+   "descripcion": "Your eyes miss it. Our camera doesn't.",
+   "tecnico": "44100,0/0 | 2.824082",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job abfb7761-c208-4697-9e0c-6745e86a3a48",
+   "usos": [
+    "15"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "e52fdf5544143e1d",
+   "bytes": 498212,
+   "mtime": 1796092047587
+  },
+  {
+   "id": "vo:2230495ba6",
+   "ruta": "assets/audio/vo/2230495ba6.wav",
+   "descripcion": "How many people pass your storefront, how many look, and for how long. Hour by hour, week after week.",
+   "tecnico": "44100,0/0 | 8.171519",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job f6b58aa4-8faa-4469-8776-f7bfc6fa909e",
+   "usos": [
+    "16"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "c1ccff2a49e0b051",
+   "bytes": 1441500,
+   "mtime": 1796092048751
+  },
+  {
+   "id": "vo:7a25465e79",
+   "ruta": "assets/audio/vo/7a25465e79.wav",
+   "descripcion": "Useful numbers. Honest limits.",
+   "tecnico": "44100,0/0 | 3.580000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job c83d4fa6-4571-4e62-9d0d-7a42d71b0aec",
+   "usos": [
+    "16"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "90fa468a897ea7ab",
+   "bytes": 631556,
+   "mtime": 1796092075951
+  },
+  {
+   "id": "vo:218072d449",
+   "ruta": "assets/audio/vo/218072d449.wav",
+   "descripcion": "All from one small camera in your window.",
+   "tecnico": "44100,0/0 | 4.800000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 2a9904bc-0124-4892-a13b-bb12ee806c9f",
+   "usos": [
+    "17"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "7b71afdd19be0d51",
+   "bytes": 846764,
+   "mtime": 1796092077095
+  },
+  {
+   "id": "vo:dc067e8d73",
+   "ruta": "assets/audio/vo/dc067e8d73.wav",
+   "descripcion": "See what your storefront is missing.",
+   "tecnico": "44100,0/0 | 2.191179",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 43f0141e-a25b-45e7-a330-d7e0c153658e",
+   "usos": [
+    "17"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "f7b25c2cf9488a00",
+   "bytes": 386568,
+   "mtime": 1796092078147
+  },
+  {
+   "id": "vo:a4f00de663",
+   "ruta": "assets/audio/vo/a4f00de663.wav",
+   "descripcion": "Now somebody does.",
+   "tecnico": "44100,0/0 | 3.200000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 66b6e547-cb09-403d-bbd8-e2796ecc1617",
+   "usos": [
+    "18"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "20d9760b2d86d54a",
+   "bytes": 564524,
+   "mtime": 1796092079179
+  },
+  {
+   "id": "vo:3d451356e9",
+   "ruta": "assets/audio/vo/3d451356e9.wav",
+   "descripcion": "Give your window a voice.",
+   "tecnico": "44100,0/0 | 4.400000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 46b8ff3a-bf1e-4c97-8ca1-e8df2508dc01",
+   "usos": [
+    "18"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "8971ece3de3011ae",
+   "bytes": 776204,
+   "mtime": 1796092080291
+  },
+  {
+   "id": "vo:c04be3f47d",
+   "ruta": "assets/audio/vo/c04be3f47d.wav",
+   "descripcion": "You can't count it. We can.",
+   "tecnico": "44100,0/0 | 2.737732",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 94d773e8-4e7d-4739-8e19-a66dcd2ada3b",
+   "usos": [
+    "19"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "4c1ead332d1c525e",
+   "bytes": 482980,
+   "mtime": 1796092080763
+  },
+  {
+   "id": "vo:6bcfbce094",
+   "ruta": "assets/audio/vo/6bcfbce094.wav",
+   "descripcion": "Your turn.",
+   "tecnico": "44100,0/0 | 2.280000",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 15ba1069-d489-42c5-a1ba-a31d7e9533c4",
+   "usos": [
+    "20"
+   ],
+   "estado": "medido, no escuchado",
+   "sha256": "9f3c16e1b25a2e0f",
+   "bytes": 402236,
+   "mtime": 1796092081659
   },
   {
    "id": "music:calm",

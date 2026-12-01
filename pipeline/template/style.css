@@ -188,7 +188,7 @@ b.ac{font-weight:inherit;color:var(--lilac)}
 .end .offer{margin-top:34px;font-size:40px;font-weight:700;color:var(--sand)}
 .end .fine{margin-top:18px;font-size:24px;font-weight:500;color:rgba(245,245,247,.6)}
 /* zona en el suelo y su etiqueta */
-.zone{position:absolute;inset:0;width:1080px;height:1920px;mix-blend-mode:screen}
+.zone{position:absolute;inset:0;width:1080px;height:1920px}
 .ztag{position:absolute;padding:16px 26px 18px;border-radius:22px;background:rgba(10,10,13,.62);border-left:6px solid #a99cff;display:flex;flex-direction:column;backdrop-filter:blur(8px)}
 .ztag b{font-size:88px;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;color:#fff}
 .ztag span{margin-top:6px;font-size:28px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--lilac)}

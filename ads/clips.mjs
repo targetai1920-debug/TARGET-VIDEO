@@ -125,13 +125,15 @@ export const CLIPS = {
   dev2: { img: 'Tablet on a stand on a café bar, green screen.', mot: 'Static camera, tablet does not move, blurred pedestrians pass behind.' },
 };
 
-// Zonas de medición sobre el suelo, en píxeles de 1080x1920: [sup-izq, sup-der, inf-der, inf-izq].
-Object.assign(CLIPS.c19a, { zone: [[40, 1215], [1040, 1215], [1080, 1500], [0, 1500]] });
-Object.assign(CLIPS.c19b, { zone: [[40, 1215], [1040, 1215], [1080, 1500], [0, 1500]] });
-Object.assign(CLIPS.c02a, { zone: [[300, 900], [1060, 1040], [960, 1560], [100, 1330]] });
-Object.assign(CLIPS.c01c, { zone: [[470, 1095], [1080, 1075], [1080, 1290], [470, 1300]] });
-Object.assign(CLIPS.c04c, { zone: [[0, 1040], [1080, 1000], [1080, 1300], [0, 1330]] });
-Object.assign(CLIPS.c06b, { zone: [[300, 1250], [900, 1250], [1080, 1900], [120, 1900]] });
+// Zona de medición y línea de conteo por plano, en píxeles de 1080x1920.
+// zone: [lejos-izq, lejos-der, cerca-der, cerca-izq] sobre la acera.
+// line: [punto lejano, punto cercano]. Va de un borde de la acera al otro, es decir, ATRAVESADA al
+// recorrido de la gente (en estos planos caminan de lado a lado, así que en pantalla queda vertical).
+Object.assign(CLIPS.c19a, { zone: [[40, 1215], [1040, 1215], [1080, 1560], [0, 1560]], line: [[540, 1215], [540, 1560]] });
+Object.assign(CLIPS.c19b, { zone: [[40, 1215], [1040, 1215], [1080, 1560], [0, 1560]], line: [[540, 1215], [540, 1560]] });
+Object.assign(CLIPS.c02a, { zone: [[560, 850], [1080, 1010], [910, 1690], [390, 1530]], line: [[780, 940], [612, 1598]] });
+Object.assign(CLIPS.c01c, { zone: [[430, 1010], [1080, 1000], [1080, 1340], [430, 1350]], line: [[560, 1010], [548, 1345]] });
+Object.assign(CLIPS.c04c, { zone: [[0, 1040], [1080, 1010], [1080, 1400], [0, 1400]], line: [[520, 1020], [520, 1400]] });
 // Esquinas de la pantalla de cada tablet (detectadas sobre la imagen base, con 4 px de margen).
 Object.assign(CLIPS.dev1, { screen: [[192, 456], [890, 458], [891, 1475], [187, 1473]] });
 Object.assign(CLIPS.dev2, { screen: [[208, 362], [868, 363], [877, 1352], [204, 1356]] });
