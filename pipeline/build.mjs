@@ -193,7 +193,7 @@ function mix(ids) {
     } else { fc.push('[key]anullsink'); console.log('  (sin música para', id, tl.music + ')'); }
     fc.push(`${last},atrim=0:${tl.dur},loudnorm=I=-16.5:TP=-1.5:LRA=9,aresample=48000,pan=stereo|c0=c0|c1=c0[a]`);
     const out = P('output', VERSION, `TMA-${id}-${tl.slug}.mp4`);
-    sh('ffmpeg', ['-y', '-v', 'error', ...inputs, '-filter_complex', fc.join(';'), '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', String(tl.dur), '-movflags', '+faststart', out]);
+    try { sh('ffmpeg', ['-y', '-v', 'error', ...inputs, '-filter_complex', fc.join(';'), '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', String(tl.dur), '-movflags', '+faststart', out]); } catch (e) { console.log('FALLO mezcla', id, String(e.stderr || e.message).split('\n').filter((l) => /rror|No such|Invalid/.test(l)).slice(0, 3).join(' | ').slice(0, 300)); continue; }
     console.log('exportado', path.relative(ROOT, out), probeDur(out).toFixed(2) + 's');
   }
 }
