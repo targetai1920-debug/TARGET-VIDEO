@@ -250,10 +250,10 @@ function mix(ids) {
       fc.push(`[m0][key]sidechaincompress=threshold=0.02:ratio=5:attack=40:release=420:makeup=1[mu]`);
       last = '[vo][fx][mu]amix=inputs=3:normalize=0';
     } else { fc.push('[key]anullsink'); console.log('  (sin música para', id, tl.music + ')'); }
-    // Nivel: se mide la mezcla y se aplica UNA ganancia fija hasta -14 LUFS, con limitador de seguridad.
+    // Nivel: se mide la mezcla (mono) y se aplica UNA ganancia fija. -17 LUFS en mono equivale a -14 LUFS al duplicarla a estéreo.
     // (El normalizador dinámico anterior variaba el volumen durante el anuncio.)
     const pre = `${last},atrim=0:${tl.dur}`; let g = 0;
-    { const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', ...inputs, '-filter_complex', [...fc, `${pre},ebur128[m]`].join(';'), '-map', '[m]', '-f', 'null', '-'], { encoding: 'utf8', maxBuffer: 1 << 28 }); const mm = [...String(r.stderr).matchAll(/I:\s+(-?[\d.]+) LUFS/g)].pop(); if (mm) g = -14 - parseFloat(mm[1]); else console.log('  aviso: no se pudo medir el nivel de', id); }
+    { const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', ...inputs, '-filter_complex', [...fc, `${pre},ebur128[m]`].join(';'), '-map', '[m]', '-f', 'null', '-'], { encoding: 'utf8', maxBuffer: 1 << 28 }); const mm = [...String(r.stderr).matchAll(/I:\s+(-?[\d.]+) LUFS/g)].pop(); if (mm) g = -17 - parseFloat(mm[1]); else console.log('  aviso: no se pudo medir el nivel de', id); }
     fc.push(`${pre},volume=${g.toFixed(2)}dB,alimiter=limit=0.84:attack=3:release=60:level=disabled,aresample=48000,pan=stereo|c0=c0|c1=c0[a]`);
     const out = P('output', VERSION, `TMA-${id}-${tl.slug}.mp4`);
     try { sh('ffmpeg', ['-y', '-v', 'error', ...inputs, '-filter_complex', fc.join(';'), '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', String(tl.dur), '-movflags', '+faststart', out]); } catch (e) { console.log('FALLO mezcla', id, String(e.stderr || e.message).split('\n').filter((l) => /rror|No such|Invalid/.test(l)).slice(0, 3).join(' | ').slice(0, 300)); continue; }

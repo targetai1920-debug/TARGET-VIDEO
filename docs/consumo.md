@@ -22,3 +22,13 @@ Generaciones repetidas: una sola (c12b, por defecto visual). Una locución fall�
 **Total consumido entre v1 y v2: 1.045,24 créditos. Saldo restante: 1.624,33.**
 
 La versión 2 reutiliza los 45 planos de vídeo de la v1 sin regenerar ninguno. Quedaron sin usar 13 locuciones de dos guiones que se descartaron al convertir los anuncios 14 y 15 en juegos.
+
+## Versión 3
+
+| Momento | Saldo | Gasto del tramo | Concepto |
+|---|---|---|---|
+| Versión 3 terminada | 1.611,43 | 12,90 | 41 locuciones: 38 frases nuevas o reescritas, la llamada a la acción común y 2 regrabaciones de tomas dañadas |
+
+**Total consumido entre v1, v2 y v3: 1.058,14 créditos. Saldo restante: 1.611,43.**
+
+La versión 3 no regenera ninguna imagen ni ningún plano de vídeo. La transcripción (Whisper) se ejecuta en local y no consume créditos.

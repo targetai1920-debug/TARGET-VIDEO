@@ -3203,15 +3203,15 @@
    "id": "vo:c5d25ae22d",
    "ruta": "assets/audio/vo/c5d25ae22d.wav",
    "descripcion": "Slow month? Check whether the street was slow too.",
-   "tecnico": "44100,0/0 | 6.500000",
-   "procedencia": "Higgsfield seed_audio, voz Willow · job 1d193e26-8a71-4608-bf6f-cd5d4a28c2a3",
+   "tecnico": "44100,0/0 | 4.139456",
+   "procedencia": "Higgsfield seed_audio, voz Willow · job 57e1e605-ba04-4ab1-a855-82429eb5516e",
    "usos": [
     "13"
    ],
    "estado": "medido, no escuchado",
-   "sha256": "0f3bb2f7a4623160",
-   "bytes": 1146644,
-   "mtime": 1796082233381
+   "sha256": "94980096097df885",
+   "bytes": 730244,
+   "mtime": 1796092518803
   },
   {
    "id": "vo:d9c0cbb10f",
