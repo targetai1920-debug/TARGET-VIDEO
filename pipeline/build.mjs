@@ -51,6 +51,10 @@ function prepVo() {
 function verifyVo() {
   const files = [...voTexts().keys()].map((k) => `work/vo/${k}.wav`).filter((f) => fs.existsSync(P(f)));
   console.log(execFileSync(P('work/venv/bin/python'), [P('pipeline/stt.py'), 'work/stt_clean.json', 'small.en', ...files], { cwd: ROOT, maxBuffer: 1 << 28 }).toString().trim());
+  // quita sonidos que no son palabras, vuelve a transcribir lo cambiado y actualiza duraciones
+  console.log(execFileSync('python3', [P('pipeline/vo_dejunk.py'), 'work/stt_clean.json', 'work/vo'], { cwd: ROOT, maxBuffer: 1 << 28 }).toString().trim());
+  console.log(execFileSync(P('work/venv/bin/python'), [P('pipeline/stt.py'), 'work/stt_clean.json', 'small.en', ...files], { cwd: ROOT, maxBuffer: 1 << 28 }).toString().trim());
+  const d = {}; for (const k of voTexts().keys()) if (fs.existsSync(P('work/vo', k + '.wav'))) d[k] = probeDur(P('work/vo', k + '.wav')); fs.writeFileSync(P('work/vo/durations.json'), JSON.stringify(d, null, 1));
   console.log(execFileSync(P('work/venv/bin/python'), [P('pipeline/stt_check.py'), 'work/stt_clean.json', 'work/vo'], { cwd: ROOT, maxBuffer: 1 << 28 }).toString().trim());
 }
 // Detecta los cruces de la línea de conteo de cada plano con zona → assets/zones.json

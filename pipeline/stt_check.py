@@ -19,4 +19,14 @@ for l in used:
         bad+=1; sm=difflib.SequenceMatcher(None,a2,b2); d=[f"{tag}: «{' '.join(a2[i1:i2])}» → «{' '.join(b2[j1:j2])}»" for tag,i1,i2,j1,j2 in sm.get_opcodes() if tag!='equal']
         w=r['words']; end=w[-1]['e'] if w else 0
         print(k,'|',text,'\n    oído:',r['text'],'\n    ',' ; '.join(d))
-print('con diferencias:',bad)
+import os
+dur=json.load(open('work/vo/durations.json')) if os.path.exists('work/vo/durations.json') else {}
+extra=0
+for l in used:
+    mm=re.match(r'^\d+ ([0-9a-f]{10}) (".*")$',l)
+    if not mm: continue
+    k=mm.group(1); r=stt.get(f'{prefix}/{k}.wav')
+    if not r or not r['words'] or k not in dur: continue
+    head=r['words'][0]['s']; tail=dur[k]-r['words'][-1]['e']
+    if head>0.6 or tail>0.9: extra+=1; print(f'SOBRA AUDIO {k}: {head:.2f}s antes, {tail:.2f}s después |',json.loads(mm.group(2)))
+print('con diferencias:',bad,'| con audio sobrante:',extra)

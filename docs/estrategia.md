@@ -95,3 +95,28 @@ Tras la revisión del cliente y tomando como referencia su vídeo decisivo («Yo
 **Afirmaciones aportadas por el cliente y no contrastadas con la web:** que la cámara nunca graba, que funciona 24/7 y la semana de prueba gratis. La web actual no las menciona, y su único paso comercial es «Apply for Monitor». Conviene alinear la web antes de publicar.
 
 **Anuncios que usan la duración de la mirada** (función de lanzamiento): ahora son 01, 02, 03, 07, 08, 15, 16, 17 y 18, porque sustituye a la métrica de paradas. El 10 sigue usando edad y sexo estimados.
+
+## 9. Versión 3: qué cambió y por qué
+
+Revisión del cliente sobre la v2: algunos audios seguían dañados, frases que sonaban forzadas (sobre todo «24/7» y «no recording»), diálogos con menos gracia que en la v1 y una línea de conteo sin lógica (horizontal, paralela al recorrido de la gente).
+
+**Audio.** Hasta la v2 solo se medían duración y volumen. Desde la v3 cada locución se transcribe con Whisper y se compara con el guion, y también se transcribe el audio de cada vídeo exportado. Eso destapó defectos de la voz sintética que no se veían en las medidas:
+
+| Defecto | Dónde | Solución |
+|---|---|---|
+| La voz se comía «A», «B» y «C» | Anuncio 14 | Una sola frase: «Is it A, nine in the morning? B, lunchtime? Or C, half past six?» |
+| Frase tartamudeada («And most people passed. And most people passed…») | Anuncio 20 | Regrabada |
+| Habla ininteligible al final de la frase | Anuncio 13 («Slow month?…») | Regrabada |
+| Un «one» suelto al final | Anuncio 03 | Frase reescrita |
+| Ruidos sueltos tras terminar la frase | 5 locuciones | Se elimina todo sonido que no corresponda a una palabra del guion |
+| Pausas de 2 a 4 s antes de «Try it free for a week», cortadas en seco | Casi todos los cierres | La llamada a la acción se graba una sola vez y se reutiliza; las pausas se acortan con fundidos |
+| Volumen que variaba durante el anuncio | Todos | Ganancia fija medida en dos pasadas, en vez de normalizador dinámico |
+| Efectos de ruido (soplido, barrido) | Todos | Eliminados; quedan solo el tic del contador y un pop en el botón |
+
+Las tomas descartadas están en `assets/descartados/vo/`.
+
+**Diálogos.** Se quitaron las coletillas «24/7» y «no recording» de los nueve anuncios donde se habían añadido. Solo se mantiene el mensaje donde es el tema: en el 12 («it never records… it just keeps counting, day and night»), con un rótulo «Counting 24/7». En el resto la idea de continuidad se dice de forma natural cuando encaja («All day, every day. And it never needs a coffee break», «Our camera doesn't blink»). Se recuperó el remate del 18 («Somebody should.» → «Now somebody does.», con el plano de la cámara) y se dio remate propio al 14 («You guessed. Our camera doesn't have to.»). Las frases que no cambian conservan la misma toma de voz que en la v2.
+
+**Línea de conteo.** La línea va de un borde de la acera al otro, atravesada al recorrido de la gente (vertical en pantalla cuando caminan de lado a lado). El contador ya no sube a ritmo fijo: cada plano se analiza para detectar cuándo alguien cruza la línea (`pipeline/crossings.py`), y en ese instante aparece un anillo donde pisa y el contador suma uno. En calles muy llenas, donde las personas se solapan, un flujo continuo se reparte en cruces sucesivos; sigue siendo una ilustración, y lleva el rótulo «Illustrative data».
+
+**Subtítulos y cortes.** Los subtítulos usan los tiempos reales de cada palabra, y los cortes de plano dentro de una frase caen entre palabras.
