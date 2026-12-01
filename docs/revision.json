@@ -1,1 +1,82 @@
-{}
+{
+ "01": {
+  "estado": "ok",
+  "nota": "audio transcrito y coincide con el guion"
+ },
+ "02": {
+  "estado": "ok",
+  "nota": "audio transcrito y coincide con el guion"
+ },
+ "03": {
+  "estado": "ok",
+  "nota": "audio transcrito y coincide con el guion"
+ },
+ "04": {
+  "estado": "ok",
+  "nota": "audio transcrito y coincide con el guion"
+ },
+ "05": {
+  "estado": "ok",
+  "nota": "audio transcrito y coincide con el guion"
+ },
+ "06": {
+  "estado": "ok",
+  "nota": "audio transcrito y coincide con el guion"
+ },
+ "07": {
+  "estado": "ok",
+  "nota": "audio transcrito y coincide con el guion"
+ },
+ "08": {
+  "estado": "ok",
+  "nota": "audio transcrito y coincide con el guion"
+ },
+ "09": {
+  "estado": "ok",
+  "nota": "audio transcrito y coincide con el guion"
+ },
+ "10": {
+  "estado": "ok",
+  "nota": "audio transcrito y coincide con el guion; usa edad y sexo estimados: publicar cuando la oferta lo incluya"
+ },
+ "11": {
+  "estado": "ok",
+  "nota": "audio transcrito y coincide con el guion"
+ },
+ "12": {
+  "estado": "ok",
+  "nota": "audio transcrito y coincide con el guion"
+ },
+ "13": {
+  "estado": "ok",
+  "nota": "audio transcrito y coincide con el guion"
+ },
+ "14": {
+  "estado": "ok",
+  "nota": "audio transcrito y coincide con el guion"
+ },
+ "15": {
+  "estado": "ok",
+  "nota": "audio transcrito y coincide con el guion"
+ },
+ "16": {
+  "estado": "ok",
+  "nota": "audio transcrito y coincide con el guion"
+ },
+ "17": {
+  "estado": "ok",
+  "nota": "audio transcrito y coincide con el guion"
+ },
+ "18": {
+  "estado": "ok",
+  "nota": "audio transcrito y coincide con el guion"
+ },
+ "19": {
+  "estado": "ok",
+  "nota": "audio transcrito y coincide con el guion"
+ },
+ "20": {
+  "estado": "ok",
+  "nota": "audio transcrito y coincide con el guion (el cierre se comprobó aparte)"
+ }
+}
