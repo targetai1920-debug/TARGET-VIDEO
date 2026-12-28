@@ -1,5 +1,5 @@
 import json,sys,re,subprocess,difflib
-import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from stt import norm
+import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from stt import norm, LANG
 stt=json.load(open(sys.argv[1])); prefix=sys.argv[2]
 used=subprocess.run(['node','pipeline/vo-list.mjs'],capture_output=True,text=True).stdout.splitlines()
 bad=0
@@ -11,6 +11,7 @@ for l in used:
     a,b=norm(text),norm(r['text'])
     # equivalencias numéricas habituales
     eq={'6':'six','9':'nine','3':'three','5':'five','10':'ten','100':'hundred','2000':'two thousand','1':'one','7':'seven','okay':'ok'}
+    if LANG=='nl': eq={'1':'een','3':'drie','5':'vijf','6':'zes','10':'tien','14':'veertien','50':'vijftig','100':'honderd','700':'zevenhonderd','2000':'tweeduizend','9':'negen','oke':'ok','okay':'ok','zon':'zo n'}
     b2=[];
     for w in b: b2+= eq.get(w,w).split()
     a2=[]
@@ -20,7 +21,7 @@ for l in used:
         w=r['words']; end=w[-1]['e'] if w else 0
         print(k,'|',text,'\n    oído:',r['text'],'\n    ',' ; '.join(d))
 import os
-dur=json.load(open('work/vo/durations.json')) if os.path.exists('work/vo/durations.json') else {}
+dur=json.load(open(prefix+'/durations.json')) if os.path.exists(prefix+'/durations.json') else {}
 extra=0
 for l in used:
     mm=re.match(r'^\d+ ([0-9a-f]{10}) (".*")$',l)

@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 node pipeline/build.mjs prep-vo >/dev/null
 node pipeline/build.mjs frames
 IDS="${*:-$(node -e '
-import("./ads/ads.mjs").then(async({ADS})=>{const {CLIPS}=await import("./ads/clips.mjs");const fs=await import("node:fs");const real=i=>CLIPS[i]?.alias?real(CLIPS[i].alias):i;
+import("./ads/index.mjs").then(async({ADS})=>{const {CLIPS}=await import("./ads/clips.mjs");const fs=await import("node:fs");const real=i=>CLIPS[i]?.alias?real(CLIPS[i].alias):i;
 console.log(ADS.filter(a=>a.scenes.every(s=>[].concat(s.clip||[],(s.parts||[]).flatMap(p=>p.clip||[])).every(c=>fs.existsSync("assets/clips/"+real(c)+".mp4")))).map(a=>a.id).join(" "))})')}"
 echo "anuncios: $IDS"
 # dos procesos, cada uno renderiza su mitad en serie (tres navegadores en paralelo fallaban al cerrar)

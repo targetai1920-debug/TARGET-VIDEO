@@ -12,15 +12,16 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { ADS, BRAND } from '../ads/ads.mjs';
+import { ADS, BRAND, UI, LANG, WORK, VO_DIR } from '../ads/index.mjs';
 import { CLIPS } from '../ads/clips.mjs';
 import { voKey } from './vo-list.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const P = (...a) => path.join(ROOT, ...a);
 const FPS = 25, W = 1080, H = 1920;
-const VERSION = process.env.TMA_VERSION || 'v3';
-const TEMPO = 1.08; // la locución de v1 resultaba lenta
+const VERSION = process.env.TMA_VERSION || (LANG === 'en' ? 'v3' : `v3-${LANG}`);
+const STT_MODEL = LANG === 'en' ? 'small.en' : 'medium';
+const TEMPO = +(process.env.TMA_TEMPO || (LANG === 'en' ? 1.08 : 1.0)); // la locución de v1 resultaba lenta
 const sh = (cmd, args, opt = {}) => execFileSync(cmd, args, { stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1 << 28, ...opt }).toString();
 const probeDur = (f) => parseFloat(sh('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]));
 const fr = (s) => Math.round(s * FPS) / FPS;
@@ -30,9 +31,9 @@ const mkdir = (d) => fs.mkdirSync(d, { recursive: true });
 // ───────────── locución
 const voTexts = () => { const m = new Map(); for (const ad of ADS) for (const s of ad.scenes) for (const t of [].concat(s.vo || [])) m.set(voKey(t), t); return m; };
 function prepVo() {
-  mkdir(P('work/vo')); const src = P('assets/audio/vo'); const out = {};
+  mkdir(P(WORK, 'vo')); const src = P(VO_DIR); const out = {};
   for (const [k, text] of voTexts()) {
-    const i = path.join(src, k + '.wav'), o = P('work/vo', k + '.wav'), tmp = P('work/vo', k + '.limpia.wav'), mark = P('work/vo', k + '.v3');
+    const i = path.join(src, k + '.wav'), o = P(WORK, 'vo', k + '.wav'), tmp = P(WORK, 'vo', k + '.limpia.wav'), mark = P(WORK, 'vo', k + '.v3');
     if (!fs.existsSync(i)) { console.log('FALTA locución', k, text); continue; }
     if (!fs.existsSync(o) || !fs.existsSync(mark) || fs.statSync(o).mtimeMs < fs.statSync(i).mtimeMs) {
       // 1) limpieza sin cortes en seco (pipeline/vo_clean.py)  2) un 8 % más ágil  3) 48 kHz mono
@@ -42,20 +43,20 @@ function prepVo() {
     }
     out[k] = probeDur(o);
   }
-  fs.writeFileSync(P('work/vo/durations.json'), JSON.stringify(out, null, 1));
+  fs.writeFileSync(P(WORK, 'vo/durations.json'), JSON.stringify(out, null, 1));
   console.log('locuciones listas:', Object.keys(out).length);
   return out;
 }
 // Transcribe las locuciones YA PROCESADAS y las compara con el guion (detecta frases dañadas) y
 // guarda los tiempos de cada palabra para subtítulos y cortes.
 function verifyVo() {
-  const files = [...voTexts().keys()].map((k) => `work/vo/${k}.wav`).filter((f) => fs.existsSync(P(f)));
-  console.log(execFileSync(P('work/venv/bin/python'), [P('pipeline/stt.py'), 'work/stt_clean.json', 'small.en', ...files], { cwd: ROOT, maxBuffer: 1 << 28 }).toString().trim());
+  const files = [...voTexts().keys()].map((k) => `${WORK}/vo/${k}.wav`).filter((f) => fs.existsSync(P(f)));
+  console.log(execFileSync(P('work/venv/bin/python'), [P('pipeline/stt.py'), `${WORK}/stt_clean.json`, STT_MODEL, ...files], { cwd: ROOT, maxBuffer: 1 << 28 }).toString().trim());
   // quita sonidos que no son palabras, vuelve a transcribir lo cambiado y actualiza duraciones
-  console.log(execFileSync('python3', [P('pipeline/vo_dejunk.py'), 'work/stt_clean.json', 'work/vo'], { cwd: ROOT, maxBuffer: 1 << 28 }).toString().trim());
-  console.log(execFileSync(P('work/venv/bin/python'), [P('pipeline/stt.py'), 'work/stt_clean.json', 'small.en', ...files], { cwd: ROOT, maxBuffer: 1 << 28 }).toString().trim());
-  const d = {}; for (const k of voTexts().keys()) if (fs.existsSync(P('work/vo', k + '.wav'))) d[k] = probeDur(P('work/vo', k + '.wav')); fs.writeFileSync(P('work/vo/durations.json'), JSON.stringify(d, null, 1));
-  console.log(execFileSync(P('work/venv/bin/python'), [P('pipeline/stt_check.py'), 'work/stt_clean.json', 'work/vo'], { cwd: ROOT, maxBuffer: 1 << 28 }).toString().trim());
+  console.log(execFileSync('python3', [P('pipeline/vo_dejunk.py'), `${WORK}/stt_clean.json`, `${WORK}/vo`], { cwd: ROOT, maxBuffer: 1 << 28 }).toString().trim());
+  console.log(execFileSync(P('work/venv/bin/python'), [P('pipeline/stt.py'), `${WORK}/stt_clean.json`, STT_MODEL, ...files], { cwd: ROOT, maxBuffer: 1 << 28 }).toString().trim());
+  const d = {}; for (const k of voTexts().keys()) if (fs.existsSync(P(WORK, 'vo', k + '.wav'))) d[k] = probeDur(P(WORK, 'vo', k + '.wav')); fs.writeFileSync(P(WORK, 'vo/durations.json'), JSON.stringify(d, null, 1));
+  console.log(execFileSync(P('work/venv/bin/python'), [P('pipeline/stt_check.py'), `${WORK}/stt_clean.json`, `${WORK}/vo`], { cwd: ROOT, maxBuffer: 1 << 28 }).toString().trim());
 }
 // Detecta los cruces de la línea de conteo de cada plano con zona → assets/zones.json
 function zones() {
@@ -83,11 +84,11 @@ function makeSfx() {
 }
 
 // ───────────── tiempos
-const normTok = (w) => String(w).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]/g, '');
+const normTok = (w) => String(w).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '').replace(/[^a-z0-9]/g, '');
 // Tiempos de cada palabra del texto mostrado, relativos al inicio de la locución. Si hay transcripción
 // se alinean con ella (subsecuencia común más larga); las palabras sin pareja se interpolan.
 function timedWords(text, key, dur, STT) {
-  const disp = text.split(/\s+/).filter(Boolean); const ww = STT[`work/vo/${key}.wav`]?.words;
+  const disp = text.split(/\s+/).filter(Boolean); const ww = STT[`${WORK}/vo/${key}.wav`]?.words;
   const prop = () => { const tot = disp.reduce((a, w) => a + w.length + 1, 0); let t = 0; return disp.map((w) => { const d = (dur * (w.length + 1)) / tot; const o = { w, s: t, e: t + d }; t += d; return o; }); };
   if (!ww || !ww.length) return prop();
   const a = disp.map(normTok), b = ww.map((w) => normTok(w.w)); const n = a.length, m = b.length;
@@ -99,14 +100,18 @@ function timedWords(text, key, dur, STT) {
   for (let k = 0; k < n; k++) if (out[k].s == null) { let p = k - 1, q = k; while (q < n && out[q].s == null) q++; const t0 = p >= 0 ? out[p].e : 0, t1 = q < n ? out[q].s : dur; const cnt = q - k; for (let r = k; r < q; r++) { out[r].s = t0 + ((t1 - t0) * (r - k)) / cnt; out[r].e = t0 + ((t1 - t0) * (r - k + 1)) / cnt; } k = q - 1; }
   return out;
 }
+const CAP_MAX = 26;
 function chunkCaps(words) {
-  const chunks = []; let cur = []; const len = (a) => a.map((x) => x.w).join(' ').length;
-  for (const w of words) {
-    if (cur.length && len(cur) + 1 + w.w.length > 24) { chunks.push(cur); cur = []; }
-    cur.push(w);
-    if (/[.?!:]$/.test(w.w) || (/,$/.test(w.w) && cur.length >= 2)) { chunks.push(cur); cur = []; }
+  const chunks = []; const len = (a) => a.map((x) => x.w).join(' ').length;
+  // 1) por puntuación; 2) cada tramo largo se reparte en trozos parecidos, para no dejar una palabra suelta al final
+  const segs = []; let cur = [];
+  for (const w of words) { cur.push(w); if (/[.?!:]$/.test(w.w) || (/,$/.test(w.w) && cur.length >= 2)) { segs.push(cur); cur = []; } }
+  if (cur.length) segs.push(cur);
+  for (const seg of segs) {
+    const n = seg.length, ideal = len(seg) / Math.ceil(len(seg) / CAP_MAX); const best = new Array(n + 1).fill(Infinity), prev = new Array(n + 1).fill(0); best[0] = 0;
+    for (let b = 1; b <= n; b++) for (let a = 0; a < b; a++) { const l = len(seg.slice(a, b)); const cost = best[a] + (l - ideal) ** 2 + (l > CAP_MAX && b - a > 1 ? 1e4 : 0); if (cost < best[b]) { best[b] = cost; prev[b] = a; } }
+    const out = []; for (let b = n; b > 0; b = prev[b]) out.unshift(seg.slice(prev[b], b)); chunks.push(...out);
   }
-  if (cur.length) chunks.push(cur);
   const caps = chunks.map((c) => ({ t0: Math.max(0, c[0].s - 0.04), t1: c[c.length - 1].e + 0.18, text: c.map((x) => x.w).join(' ') }));
   for (let i = 0; i + 1 < caps.length; i++) if (caps[i + 1].t0 - caps[i].t1 < 0.45) caps[i].t1 = caps[i + 1].t0; else caps[i].t1 = Math.min(caps[i].t1 + 0.1, caps[i + 1].t0);
   return caps;
@@ -121,7 +126,7 @@ const DATA_GFX = ['hours', 'compare', 'report', 'tiles', 'demo', 'steps', 'split
 const DEVICES = ['dev1', 'dev2'];
 function plan(silent) {
   const J = (f, d) => (fs.existsSync(P(f)) ? JSON.parse(fs.readFileSync(P(f))) : d);
-  const vo = J('work/vo/durations.json', {}), STT = J('work/stt_clean.json', {}), ZONES = J('assets/zones.json', {});
+  const vo = J(`${WORK}/vo/durations.json`, {}), STT = J(`${WORK}/stt_clean.json`, {}), ZONES = J('assets/zones.json', {});
   const out = {}; const nfr = (r) => { const dir = P('work/frames', r); return fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.jpg')).length : 0; };
   for (const [ai, ad] of ADS.entries()) {
     let t = 0; const scenes = []; const off = {};
@@ -163,9 +168,9 @@ function plan(silent) {
       });
       t += dur;
     });
-    out[ad.id] = { id: ad.id, slug: ad.slug, fps: FPS, W, H, dur: fr(t), story: !!ad.story, music: ad.music === 'calm' && !['12', '16'].includes(ad.id) ? 'drive' : ad.music, scenes, brand: { ...BRAND, logoSvg: fs.readFileSync(P('brand/logo-mark.svg'), 'utf8') } };
+    out[ad.id] = { id: ad.id, slug: ad.slug, fps: FPS, W, H, dur: fr(t), story: !!ad.story, music: ad.music === 'calm' && !['12', '16'].includes(ad.id) ? 'drive' : ad.music, scenes, ui: UI, brand: { ...BRAND, logoSvg: fs.readFileSync(P('brand/logo-mark.svg'), 'utf8') } };
   }
-  mkdir(P('work/timelines')); for (const [id, tl] of Object.entries(out)) fs.writeFileSync(P('work/timelines', id + '.json'), JSON.stringify(tl));
+  mkdir(P(WORK, 'timelines')); for (const [id, tl] of Object.entries(out)) fs.writeFileSync(P(WORK, 'timelines', id + '.json'), JSON.stringify(tl));
   if (!silent) { for (const tl of Object.values(out)) { const cuts = tl.scenes.reduce((a, s) => a + (s.shots ? s.shots.length : 1), 0); console.log(tl.id, tl.slug.padEnd(22), tl.dur.toFixed(1) + 's', cuts + ' planos', (tl.dur / cuts).toFixed(1) + 's/plano', tl.dur < 15 || tl.dur > 60 ? '  ⚠ FUERA DE 15–60s' : ''); } }
   return out;
 }
@@ -185,20 +190,20 @@ function frames(ids) {
 // ───────────── render
 async function render(ids) {
   const tls = plan(true); const require = createRequire(import.meta.url); const { chromium } = require('playwright');
-  mkdir(P('work/render')); const browser = await chromium.launch();
+  mkdir(P(WORK, 'render')); const browser = await chromium.launch();
   for (const id of ids) {
     const tl = tls[id]; if (!tl) { console.log('no existe', id); continue; }
     const missing = tl.scenes.flatMap((s) => (s.shots || []).filter((x) => !x.n).map((x) => x.dir.split('/').pop())); if (missing.length) { console.log(id, 'faltan planos:', [...new Set(missing)].join(', ')); continue; }
     // Caché por entradas reales: guion+tiempos, plantilla gráfica y contenido (tamaño+fecha) de cada plano usado.
     const sig = createHash('sha256').update(JSON.stringify(tl)).update(['index.html', 'style.css', 'gfx.js'].map((f) => fs.readFileSync(P('pipeline/template', f), 'utf8')).join('')).update([...new Set(tl.scenes.flatMap((s) => s.clipIds || []))].map((c) => { const st = fs.statSync(P('assets/clips', c + '.mp4')); return c + st.size + Math.round(st.mtimeMs); }).join('|')).digest('hex');
-    const sigF = P('work/render', id + '.sig');
-    if (!process.env.TMA_FORCE && !process.env.TMA_DRAFT && fs.existsSync(sigF) && fs.readFileSync(sigF, 'utf8') === sig && fs.existsSync(P('work/render', id + '.mp4'))) { console.log('render', id, 'sin cambios → se reutiliza'); continue; }
+    const sigF = P(WORK, 'render', id + '.sig');
+    if (!process.env.TMA_FORCE && !process.env.TMA_DRAFT && fs.existsSync(sigF) && fs.readFileSync(sigF, 'utf8') === sig && fs.existsSync(P(WORK, 'render', id + '.mp4'))) { console.log('render', id, 'sin cambios → se reutiliza'); continue; }
     const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
     page.on('pageerror', (e) => console.log('pageerror', id, e.message));
     await page.goto('file://' + P('pipeline/template/index.html')); await page.evaluate(() => document.fonts.ready);
     const sfx = await page.evaluate((t) => window.build(t), tl);
-    fs.writeFileSync(P('work/timelines', id + '.sfx.json'), JSON.stringify(sfx));
-    const out = P('work/render', id + '.mp4'); const total = Math.round(tl.dur * FPS);
+    fs.writeFileSync(P(WORK, 'timelines', id + '.sfx.json'), JSON.stringify(sfx));
+    const out = P(WORK, 'render', id + '.mp4'); const total = Math.round(tl.dur * FPS);
     const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-vf', 'scale=in_color_matrix=bt601:in_range=full:out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
     const done = new Promise((r) => ff.on('close', r)); const t0 = Date.now();
     for (let i = 0; i < total; i++) {
@@ -216,15 +221,15 @@ async function render(ids) {
 // ───────────── hoja de contacto: un fotograma por escena (control de calidad rápido)
 async function stills(ids) {
   const tls = plan(true); const require = createRequire(import.meta.url); const { chromium } = require('playwright');
-  mkdir(P('work/stills')); const browser = await chromium.launch();
+  mkdir(P(WORK, 'stills')); const browser = await chromium.launch();
   for (const id of ids) {
     const tl = tls[id]; tl.scenes.forEach((s) => { if (s.shots && s.shots.some((x) => !x.n)) { delete s.shots; delete s.screenQuad; delete s.zoneQuad; } });
     const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 0.5 });
     page.on('pageerror', (e) => console.log('pageerror', id, e.message));
     await page.goto('file://' + P('pipeline/template/index.html')); await page.evaluate((t) => window.build(t), tl);
     const files = [];
-    for (const [i, s] of tl.scenes.entries()) { await page.evaluate((n) => window.setFrame(n), Math.round((s.start + s.dur - 0.12) * FPS)); const f = P('work/stills', `${id}_${i}.jpg`); await page.screenshot({ path: f, type: 'jpeg', quality: 85 }); files.push(f); }
-    sh('ffmpeg', ['-y', '-v', 'error', ...files.flatMap((f) => ['-i', f]), '-filter_complex', files.length > 1 ? `hstack=inputs=${files.length}` : 'null', P('work/stills', id + '.jpg')]);
+    for (const [i, s] of tl.scenes.entries()) { await page.evaluate((n) => window.setFrame(n), Math.round((s.start + s.dur - 0.12) * FPS)); const f = P(WORK, 'stills', `${id}_${i}.jpg`); await page.screenshot({ path: f, type: 'jpeg', quality: 85 }); files.push(f); }
+    sh('ffmpeg', ['-y', '-v', 'error', ...files.flatMap((f) => ['-i', f]), '-filter_complex', files.length > 1 ? `hstack=inputs=${files.length}` : 'null', P(WORK, 'stills', id + '.jpg')]);
     files.forEach((f) => fs.rmSync(f)); await page.close(); console.log('stills', id, tl.dur + 's');
   }
   await browser.close();
@@ -234,11 +239,11 @@ async function stills(ids) {
 function mix(ids) {
   const tls = plan(true); mkdir(P('output', VERSION));
   for (const id of ids) {
-    const tl = tls[id]; const vid = P('work/render', id + '.mp4'); if (!fs.existsSync(vid) || !fs.existsSync(P('work/render', id + '.sig'))) { console.log('sin render verificado', id, '→ no se exporta'); continue; }
+    const tl = tls[id]; const vid = P(WORK, 'render', id + '.mp4'); if (!fs.existsSync(vid) || !fs.existsSync(P(WORK, 'render', id + '.sig'))) { console.log('sin render verificado', id, '→ no se exporta'); continue; }
     // efectos: solo los discretos (tic de contador, pop). Los de ruido (whoosh, barrido) se quitaron: podían sonar a audio dañado.
-    const sfx = JSON.parse(fs.readFileSync(P('work/timelines', id + '.sfx.json'))).filter((e) => e.t < tl.dur - 0.05 && !['whoosh', 'rise'].includes(e.type));
+    const sfx = JSON.parse(fs.readFileSync(P(WORK, 'timelines', id + '.sfx.json'))).filter((e) => e.t < tl.dur - 0.05 && !['whoosh', 'rise'].includes(e.type));
     const inputs = ['-i', vid]; const fc = []; let n = 1; const voL = [], fxL = [];
-    for (const sc of tl.scenes) for (const v of sc.vos || []) { inputs.push('-i', P('work/vo', v.key + '.wav')); fc.push(`[${n}:a]adelay=${Math.round(v.at * 1000)}:all=1[v${n}]`); voL.push(`[v${n}]`); n++; }
+    for (const sc of tl.scenes) for (const v of sc.vos || []) { inputs.push('-i', P(WORK, 'vo', v.key + '.wav')); fc.push(`[${n}:a]adelay=${Math.round(v.at * 1000)}:all=1[v${n}]`); voL.push(`[v${n}]`); n++; }
     const gain = { tick: 0.1, pop: 0.13, thud: 0.15, beep: 0.15 };
     for (const e of sfx) { inputs.push('-i', P('assets/audio/sfx', e.type + '.wav')); fc.push(`[${n}:a]volume=${gain[e.type]},adelay=${Math.round(e.t * 1000)}:all=1[f${n}]`); fxL.push(`[f${n}]`); n++; }
     fc.push(`${voL.join('')}amix=inputs=${voL.length}:normalize=0,apad=whole_dur=${tl.dur},asplit=2[vo][key]`);

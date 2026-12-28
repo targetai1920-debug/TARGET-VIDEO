@@ -1,5 +1,5 @@
 // Lista las líneas de locución únicas (clave = hash corto del texto) para generarlas una sola vez.
-import { ADS } from '../ads/ads.mjs';
+import { ADS } from '../ads/index.mjs';
 import { createHash } from 'node:crypto';
 export const voKey = (t) => createHash('sha1').update(t).digest('hex').slice(0, 10);
 export function voLines() {
