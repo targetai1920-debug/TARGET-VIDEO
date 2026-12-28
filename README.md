@@ -37,6 +37,16 @@ node pipeline/build.mjs mix all
 
 `stills <ids>` crea una hoja de contacto con un fotograma por escena. Requiere Node, ffmpeg y Playwright con Chromium (ya instalados en el entorno; el repositorio no tiene dependencias propias).
 
+## Versión neerlandesa (v3-nl)
+
+Mismos planos, música y guion que la v3 inglesa, con voz, rótulos y subtítulos en neerlandés. Textos en `ads/ads-nl.mjs`; comparación inglés/neerlandés/español en `docs/guiones-nl.md`.
+
+```bash
+TMA_LANG=nl node pipeline/build.mjs render all
+```
+
+La voz se genera en local con Chatterbox Multilingual (`pipeline/tts_local.py`), sin servicios de pago. En `assets/audio/vo-nl/` están las tomas elegidas y en `listas/` las mismas frases limpias y recortadas, con sus tiempos (`tiempos.json`, `durations.json`), que son las que suenan en los vídeos: para volver a montar sin regenerar nada, copia los `.flac` como `.wav` a `work/nl/vo/`, `tiempos.json` a `work/nl/stt_clean.json` y `durations.json` a `work/nl/vo/`. En «gokken» la voz lee «chokken» para que la ge suene neerlandesa.
+
 ## Revisiones
 
 Cada revisión se exporta a una carpeta nueva y no sobrescribe la anterior:

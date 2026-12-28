@@ -29,7 +29,8 @@ def main():
         if idx and idx[-1] < len(v['words']) - 1 and idx[-1] >= 0.7 * len(norm(man[k]['text'])) - 1:
             odd.append((k, 'sobraba al final:', ' '.join(q['w'] for q in v['words'][idx[-1] + 1:]))); v['words'] = v['words'][:idx[-1] + 1]
         e = v['words'][-1]['e']
-        b, okb = quiet(r, min(len(r) - 1, int(e / HOP)), 1, thr, 6, 45); b = min(len(x), int((b * HOP + 0.04) * sr))
+        b, okb = quiet(r, min(len(r) - 1, int(e / HOP)), 1, thr - 4, 14, 60)  # 0,14 s de silencio real: el micro-silencio de una t, p o k es más corto y no debe cortar la palabra
+        b = min(len(x), int((b * HOP + 0.05) * sr))
         a = 0  # el principio no se toca: Whisper suele marcar tarde la primera palabra y se perdería una sílaba
         # ruido fuerte en pausas largas entre palabras
         for p, q in zip(v['words'], v['words'][1:]):
