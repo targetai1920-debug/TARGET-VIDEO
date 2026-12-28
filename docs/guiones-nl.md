@@ -25,7 +25,7 @@ Traducción de los 20 anuncios de la v3. Mismo contenido, mismo orden y mismas c
 | And for how long? | En hoe lang? | ¿Y durante cuánto tiempo? | Van 100 passanten · Keken · Kijktijd (schatting) |
 | Passing and looking are two very different numbers. Most shops know neither. | Langslopen en kijken zijn twee heel verschillende cijfers. De meeste winkels kennen geen van beide. | Pasar y mirar son dos cifras muy distintas. La mayoría de tiendas no conoce ninguna. | — |
 | Neither one is a sale. But together, they tell you if your storefront is doing its job. | Geen van beide is een verkoop. Maar samen vertellen ze je of je etalage zijn werk doet. | Ninguna es una venta. Pero juntas te dicen si tu fachada está haciendo su trabajo. | Langslopen ≠ Kijken ≠ Kopen · Wij meten de eerste twee. |
-| We measure both. Try it free for a week. | Wij meten het allebei. Probeer het een week gratis. | Medimos las dos. Pruébalo gratis una semana. | Langslopen. Kijken. Wij meten het allebei. |
+| We measure both. Try it free for a week. | Wij meten beide. Probeer het een week gratis. | Medimos las dos. Pruébalo gratis una semana. | Langslopen. Kijken. Wij meten beide. |
 
 ## 03 · what-you-get
 
@@ -46,7 +46,7 @@ Traducción de los 20 anuncios de la v3. Mismo contenido, mismo orden y mismas c
 | A quiet café. | Een rustige koffiezaak. | Una cafetería tranquila. | Een rustige koffiezaak. |
 | But is it a quiet street? | Maar is het ook een rustige straat? | Pero… ¿es una calle tranquila? | Maar is het ook een rustige straat? |
 | If nobody walks past, that's a location problem. | Loopt er niemand langs? Dan is je locatie het probleem. | Si no pasa nadie, es un problema de ubicación. | Weinig passanten → locatie |
-| If hundreds walk past and nobody looks, that's a storefront problem. | Lopen er honderden mensen langs en kijkt er niemand? Dan is je etalage het probleem. | Si pasan cientos y nadie mira, es un problema de fachada. | Veel langs, weinig kijkers → etalage |
+| If hundreds walk past and nobody looks, that's a storefront problem. | Lopen er honderden mensen langs en kijkt er niemand? Dan is je etalage het probleem. | Si pasan cientos y nadie mira, es un problema de fachada. | Veel passanten, weinig kijkers → etalage |
 | From behind the counter, they look exactly the same. | Vanachter de toonbank zie je het verschil niet. | Desde detrás de la barra, se ven exactamente igual. | — |
 | We measure what happens out front, so you can tell them apart. | Wij meten wat er voor je deur gebeurt, zodat jij het verschil wel ziet. | Medimos lo que pasa delante, para que puedas distinguirlos. | Passanten · Kijkpercentage |
 | Is it the street, or the storefront? Find out. Try it free for a week. | Ligt het aan de straat, of aan je etalage? Kom erachter. Probeer het een week gratis. | ¿Es la calle o la fachada? Descúbrelo. Pruébalo gratis una semana. | De straat of je etalage? Kom erachter. |
@@ -118,8 +118,8 @@ Traducción de los 20 anuncios de la v3. Mismo contenido, mismo orden y mismas c
 | Inglés (v3) | Neerlandés | Español | En pantalla |
 |---|---|---|---|
 | I can see my street myself. | Ik zie mijn straat zelf wel. | Mi calle ya la veo yo. | Ik zie mijn straat zelf wel. |
-| Sure. Between the coffees. | Tuurlijk. Tussen de koffies door. | Claro. Entre café y café. | Terwijl jij koffie maakte · Liepen langs |
-| While you made this one, fourteen people walked past. Three looked in. You saw none of them. | Terwijl je deze maakte, liepen er veertien mensen langs. Drie keken naar binnen. Je hebt ze geen van allen gezien. | Mientras hacías este, han pasado catorce personas. Tres han mirado dentro. No has visto a ninguna. | Terwijl jij koffie maakte · Liepen langs · Keken naar binnen |
+| Sure. Between the coffees. | Tuurlijk. Tussen de koffies door. | Claro. Entre café y café. | Terwijl jij deze koffie maakte · Liepen langs |
+| While you made this one, fourteen people walked past. Three looked in. You saw none of them. | Terwijl je deze maakte, liepen er veertien mensen langs. Drie keken naar binnen. Je hebt ze geen van allen gezien. | Mientras hacías este, han pasado catorce personas. Tres han mirado dentro. No has visto a ninguna. | Terwijl jij deze koffie maakte · Liepen langs · Keken naar binnen |
 | You notice the street when you're free. We measure it when you're busy. | Jij ziet de straat als je even tijd hebt. Wij meten hem als je het druk hebt. | Tú te fijas en la calle cuando estás libre. Nosotros la medimos cuando estás ocupada. | Jij ziet je straat als je tijd hebt. Wij meten hem als je het druk hebt. |
 | We count the street while you work. Try it free for a week. | Wij tellen terwijl jij werkt. Probeer het een week gratis. | Contamos la calle mientras trabajas. Pruébalo gratis una semana. | Wij tellen terwijl jij werkt. |
 
@@ -138,7 +138,7 @@ Traducción de los 20 anuncios de la v3. Mismo contenido, mismo orden y mismas c
 
 | Inglés (v3) | Neerlandés | Español | En pantalla |
 |---|---|---|---|
-| Okay. You have the numbers. Now what? | Oké. Je hebt de cijfers. En nu? | Vale. Ya tienes los números. ¿Y ahora qué? | Oké, ik heb de cijfers. En nu? |
+| Okay. You have the numbers. Now what? | Oké. Je hebt de cijfers. En nu? | Vale. Ya tienes los números. ¿Y ahora qué? | Oké, ik heb de cijfers. En nu? |
 | Busy at six, but you close at six? Stay open an hour longer. | Druk om zes uur, maar dan sluit je net? Blijf een uur langer open. | ¿Hay gente a las seis pero cierras a las seis? Abre una hora más. | 1 · Je openingstijden · Drukste uur |
 | Few people look at your window? Change it. Then watch the number. | Kijken er weinig mensen naar je etalage? Verander hem. En houd dan het cijfer in de gaten. | ¿Poca gente mira tu escaparate? Cámbialo. Y mira la cifra. | 2 · Je etalage · Kijkpercentage · voor · Kijkpercentage · na |
 | Slow month? Check whether the street was slow too. | Rustige maand? Kijk of het op straat ook rustig was. | ¿Mes flojo? Comprueba si la calle también lo estuvo. | 3 · Je maand · Passanten vs. vorige maand |
@@ -154,7 +154,7 @@ Traducción de los 20 anuncios de la v3. Mismo contenido, mismo orden y mismas c
 | Lock in your answer. | Kies je antwoord. | Elige tu respuesta. | A, B of C? · Kies je antwoord |
 | It's C. And most shops on this street close at six. | Het is C. En de meeste winkels in deze straat sluiten om zes uur. | Es la C. Y la mayoría de tiendas de esta calle cierra a las seis. | Passanten per uur |
 | You guessed. Our camera doesn't have to. | Jij moest gokken. Onze camera hoeft dat niet. | Tú has tenido que adivinar. Nuestra cámara no. | — |
-| Stop guessing your street. Try it free for a week. | Stop met gokken over je straat. Probeer het een week gratis. | Deja de adivinar tu calle. Pruébalo gratis una semana. | Niet meer gokken. Gewoon weten. |
+| Stop guessing your street. Try it free for a week. | Niet meer gokken hoe druk je straat is. Probeer het een week gratis. | Deja de adivinar tu calle. Pruébalo gratis una semana. | Niet meer gokken. Gewoon weten. |
 
 ## 15 · who-looked
 
@@ -204,7 +204,7 @@ Traducción de los 20 anuncios de la v3. Mismo contenido, mismo orden y mismas c
 
 | Inglés (v3) | Neerlandés | Español | En pantalla |
 |---|---|---|---|
-| Quick test. Count everyone who walks past this shop. | Snelle test. Tel iedereen die langs deze winkel loopt. | Prueba rápida. Cuenta a todos los que pasan por delante de esta tienda. | Tel de mensen. 5 seconden. |
+| Quick test. Count everyone who walks past this shop. | Snelle test. Tel iedereen die langs deze winkel loopt. | Prueba rápida. Cuenta a todos los que pasan por delante de esta tienda. | Tel de mensen. 5 seconden. |
 | — | — | — | — |
 | Got a number? Good. Now, how many of them looked at the window? | Heb je een getal? Mooi. En hoeveel van hen keken naar de etalage? | ¿Tienes un número? Bien. Ahora: ¿cuántos han mirado el escaparate? | Oké. Hoeveel keken er? |
 | That was five seconds. Your shop does this ten hours a day. | Dat waren vijf seconden. Bij jouw winkel gaat dit tien uur per dag door. | Eso han sido cinco segundos. Tu tienda vive esto diez horas al día. | 5 seconden. Bij jouw winkel gaat dit 10 uur per dag door. |
@@ -219,8 +219,8 @@ Traducción de los 20 anuncios de la v3. Mismo contenido, mismo orden y mismas c
 | He tried things. A new sign. Longer Saturdays. A sale rack out front. | Hij probeerde van alles. Een nieuw bord. Langer open op zaterdag. Een rek met aanbiedingen voor de deur. | Probó cosas. Un cartel nuevo. Sábados más largos. Un expositor de ofertas en la puerta. | — |
 | Some weeks felt better. He never knew why. | Sommige weken voelden beter. Hij wist nooit waarom. | Algunas semanas parecían mejores. Nunca supo por qué. | — |
 | Then he had his storefront measured. | Toen liet hij meten wat er voor zijn deur gebeurde. | Entonces hizo medir su fachada. | — |
-| It turned out his street was busiest on weekday evenings, after he'd closed. | Wat bleek: zijn straat was het drukst op doordeweekse avonden, als hij al dicht was. | Resultó que su calle estaba más llena las tardes entre semana, cuando ya había cerrado. | Passanten per uur · doordeweeks |
+| It turned out his street was busiest on weekday evenings, after he'd closed. | Wat bleek: zijn straat was het drukst op doordeweekse avonden, als hij al dicht was. | Resultó que su calle estaba más llena las tardes entre semana, cuando ya había cerrado. | Passanten per uur (ma–vr) |
 | And most people passed without looking at the window. | En de meeste mensen liepen voorbij zonder naar de etalage te kijken. | Y que la mayoría pasaba sin mirar el escaparate. | Kijkpercentage |
 | So he shifted his hours and rebuilt the window. Now he can check, week by week, whether more people look. | Dus paste hij zijn openingstijden aan en richtte hij de etalage opnieuw in. Nu kan hij week na week zien of er meer mensen kijken. | Así que cambió su horario y rehízo el escaparate. Ahora puede comprobar, semana a semana, si mira más gente. | — |
-| He stopped guessing. | Hij stopte met gokken. | Dejó de adivinar. | Hij stopte met gokken. |
+| He stopped guessing. | Hij stopte met gissen. | Dejó de adivinar. | Hij stopte met gissen. |
 | Your turn. Try it free for a week. | Nu jij. Probeer het een week gratis. | Te toca. Pruébalo gratis una semana. | Nu jij. |

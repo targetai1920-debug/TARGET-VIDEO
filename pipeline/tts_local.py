@@ -25,6 +25,25 @@ def load_model():
     try: return ChatterboxMultilingualTTS.from_local(d, 'cpu')
     finally: mtl_tts.load_safetensors = orig
 
+def accelerate(m):
+    """bfloat16 en las dos redes pesadas (AMX/AVX512): varias veces más rápido en CPU. El resto queda en float32."""
+    def wrap(mod):
+        f = mod.forward
+        def g(*a, **k):
+            with torch.autocast('cpu', dtype=torch.bfloat16): r = f(*a, **k)
+            return r.float() if torch.is_tensor(r) else r
+        mod.forward = g
+    wrap(m.s3gen.flow.decoder.estimator)
+    # El transformer se convierte una sola vez (autocast volvería a convertir los pesos en cada token). Las frecuencias rotatorias siguen en float32.
+    t = m.t3.tfmr
+    for mod in t.modules():
+        if isinstance(mod, torch.nn.Linear) or 'Norm' in type(mod).__name__: mod.to(torch.bfloat16)
+    f = t.forward
+    def g(*a, **k):
+        k['inputs_embeds'] = k['inputs_embeds'].to(torch.bfloat16); r = f(*a, **k)
+        r.hidden_states = tuple(h.float() for h in r.hidden_states[-1:]); return r
+    t.forward = g
+
 def write(path, x, sr):
     w = wave.open(path, 'w'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
     w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
@@ -34,7 +53,9 @@ def main():
     torch.set_num_threads(max(1, (os.cpu_count() or 4) // tot))
     jobs = [j for i, j in enumerate(spec['jobs']) if i % tot == part and not os.path.exists(j['out'])]
     if not jobs: print('nada que generar'); return
-    m = load_model(); ref = f'{ROOT}/work/ref_{os.getpid()}.wav'
+    m = load_model()
+    if os.environ.get('TMA_BF16', '1') == '1': accelerate(m)
+    ref = f'{ROOT}/work/ref_{os.getpid()}.wav'
     ins = sum([['-i', r] for r in spec['ref']], []); n = len(spec['ref'])
     subprocess.run(['ffmpeg', '-y', '-v', 'error', *ins, '-filter_complex', ''.join(f'[{i}:a]' for i in range(n)) + f'concat=n={n}:v=0:a=1', '-ac', '1', '-ar', '24000', ref], check=True)
     conds = {}

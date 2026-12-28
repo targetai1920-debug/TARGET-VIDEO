@@ -20,8 +20,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const P = (...a) => path.join(ROOT, ...a);
 const FPS = 25, W = 1080, H = 1920;
 const VERSION = process.env.TMA_VERSION || (LANG === 'en' ? 'v3' : `v3-${LANG}`);
+const STT_PY = LANG === 'en' ? P('work/venv/bin/python') : P('work/venv-fw/bin/python');
 const STT_MODEL = LANG === 'en' ? 'small.en' : 'medium';
-const TEMPO = +(process.env.TMA_TEMPO || (LANG === 'en' ? 1.08 : 1.0)); // la locución de v1 resultaba lenta
+const TEMPO = +(process.env.TMA_TEMPO || 1.08); // la locución de v1 resultaba lenta
 const sh = (cmd, args, opt = {}) => execFileSync(cmd, args, { stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1 << 28, ...opt }).toString();
 const probeDur = (f) => parseFloat(sh('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]));
 const fr = (s) => Math.round(s * FPS) / FPS;
@@ -51,12 +52,13 @@ function prepVo() {
 // guarda los tiempos de cada palabra para subtítulos y cortes.
 function verifyVo() {
   const files = [...voTexts().keys()].map((k) => `${WORK}/vo/${k}.wav`).filter((f) => fs.existsSync(P(f)));
-  console.log(execFileSync(P('work/venv/bin/python'), [P('pipeline/stt.py'), `${WORK}/stt_clean.json`, STT_MODEL, ...files], { cwd: ROOT, maxBuffer: 1 << 28 }).toString().trim());
+  console.log(execFileSync(STT_PY, [P('pipeline/stt.py'), `${WORK}/stt_clean.json`, STT_MODEL, ...files], { cwd: ROOT, maxBuffer: 1 << 28 }).toString().trim());
   // quita sonidos que no son palabras, vuelve a transcribir lo cambiado y actualiza duraciones
-  console.log(execFileSync('python3', [P('pipeline/vo_dejunk.py'), `${WORK}/stt_clean.json`, `${WORK}/vo`], { cwd: ROOT, maxBuffer: 1 << 28 }).toString().trim());
-  console.log(execFileSync(P('work/venv/bin/python'), [P('pipeline/stt.py'), `${WORK}/stt_clean.json`, STT_MODEL, ...files], { cwd: ROOT, maxBuffer: 1 << 28 }).toString().trim());
+  const junk = LANG === 'en' ? [P('pipeline/vo_dejunk.py'), `${WORK}/stt_clean.json`, `${WORK}/vo`] : [P('pipeline/vo_tail.py'), `${WORK}/stt_clean.json`, `${WORK}/vo`, `${VO_DIR}/manifest.json`];
+  console.log(execFileSync(LANG === 'en' ? 'python3' : STT_PY, junk, { cwd: ROOT, maxBuffer: 1 << 28 }).toString().trim());
+  console.log(execFileSync(STT_PY, [P('pipeline/stt.py'), `${WORK}/stt_clean.json`, STT_MODEL, ...files], { cwd: ROOT, maxBuffer: 1 << 28 }).toString().trim());
   const d = {}; for (const k of voTexts().keys()) if (fs.existsSync(P(WORK, 'vo', k + '.wav'))) d[k] = probeDur(P(WORK, 'vo', k + '.wav')); fs.writeFileSync(P(WORK, 'vo/durations.json'), JSON.stringify(d, null, 1));
-  console.log(execFileSync(P('work/venv/bin/python'), [P('pipeline/stt_check.py'), `${WORK}/stt_clean.json`, `${WORK}/vo`], { cwd: ROOT, maxBuffer: 1 << 28 }).toString().trim());
+  console.log(execFileSync(STT_PY, [P('pipeline/stt_check.py'), `${WORK}/stt_clean.json`, `${WORK}/vo`], { cwd: ROOT, maxBuffer: 1 << 28 }).toString().trim());
 }
 // Detecta los cruces de la línea de conteo de cada plano con zona → assets/zones.json
 function zones() {
@@ -101,6 +103,9 @@ function timedWords(text, key, dur, STT) {
   return out;
 }
 const CAP_MAX = 26;
+// palabras que no deben quedar colgando al final de un subtítulo (artículos, preposiciones, enlaces)
+const LOOSE = [[/^(een|één|de|a|an|the)$/i, 60], [/^(het|jouw|mijn|zijn|ons|onze|van|voor|naar|op|in|aan|om|met|en|of|er|your|my|our|of|to|for|on|and|or)$/i, 30], [/^(je|niet|te|how|hoe)$/i, 12]];
+const loose = (w) => (LOOSE.find(([re]) => re.test(w)) || [0, 0])[1];
 function chunkCaps(words) {
   const chunks = []; const len = (a) => a.map((x) => x.w).join(' ').length;
   // 1) por puntuación; 2) cada tramo largo se reparte en trozos parecidos, para no dejar una palabra suelta al final
@@ -109,7 +114,7 @@ function chunkCaps(words) {
   if (cur.length) segs.push(cur);
   for (const seg of segs) {
     const n = seg.length, ideal = len(seg) / Math.ceil(len(seg) / CAP_MAX); const best = new Array(n + 1).fill(Infinity), prev = new Array(n + 1).fill(0); best[0] = 0;
-    for (let b = 1; b <= n; b++) for (let a = 0; a < b; a++) { const l = len(seg.slice(a, b)); const cost = best[a] + (l - ideal) ** 2 + (l > CAP_MAX && b - a > 1 ? 1e4 : 0); if (cost < best[b]) { best[b] = cost; prev[b] = a; } }
+    for (let b = 1; b <= n; b++) for (let a = 0; a < b; a++) { const l = len(seg.slice(a, b)); const cost = best[a] + (l - ideal) ** 2 + (l > CAP_MAX && b - a > 1 ? 1e4 : 0) + (b < n ? loose(seg[b - 1].w) : 0); if (cost < best[b]) { best[b] = cost; prev[b] = a; } }
     const out = []; for (let b = n; b > 0; b = prev[b]) out.unshift(seg.slice(prev[b], b)); chunks.push(...out);
   }
   const caps = chunks.map((c) => ({ t0: Math.max(0, c[0].s - 0.04), t1: c[c.length - 1].e + 0.18, text: c.map((x) => x.w).join(' ') }));
@@ -206,9 +211,10 @@ async function render(ids) {
     const out = P(WORK, 'render', id + '.mp4'); const total = Math.round(tl.dur * FPS);
     const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-vf', 'scale=in_color_matrix=bt601:in_range=full:out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
     const done = new Promise((r) => ff.on('close', r)); const t0 = Date.now();
+    const cdp = await page.context().newCDPSession(page); // captura directa: mismos bytes que page.screenshot y más del doble de rápida
     for (let i = 0; i < total; i++) {
       await page.evaluate((n) => window.setFrame(n), i);
-      const buf = await page.screenshot({ type: 'jpeg', quality: 96 });
+      const buf = Buffer.from((await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 96, optimizeForSpeed: true })).data, 'base64');
       if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
     }
     ff.stdin.end(); await done; await page.close();

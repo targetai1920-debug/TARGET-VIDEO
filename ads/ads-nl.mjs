@@ -14,11 +14,11 @@ export const UI = {
   sample: 'Voorbeelddata', sampleShort: 'Voorbeelddata', device: 'Voorbeelddata', sampleEst: 'Voorbeelddata · schattingen',
   close: 'Je sluit', strongest: 'Drukste uren', story: 'Fictief verhaal',
   timer: 'Tel iedereen die langsloopt',
-  demoTitle: 'Geschatte mix voor je deur · totalen', women: 'Vrouwen', men: 'Mannen',
+  demoTitle: 'Geschatte mix buiten · totalen', women: 'Vrouwen', men: 'Mannen',
   agg: 'passanten vandaag · één getal, geen personen', chips: ['Aantallen', 'Percentages', 'Trends'],
   fine: 'Getoonde cijfers zijn voorbeelden, geen klantresultaten.', fineStory: 'Fictief verhaal en voorbeeldcijfers, geen klantresultaten.',
-  report: { hd: 'Kwartaaloverzicht', q: 'Q3', h: 'Wat er voor je etalage gebeurde', kp: [['Passanten', '198.744'], ['Kijkers', '31,8%'], ['Kijktijd', '3,4 s']],
-    ln: ['Doordeweekse avonden waren je drukste uren.', 'In week 7–13 keken er meer passanten dan in week 1–6.', 'Op zaterdag was het drukker dan vorig kwartaal.'], ft: 'Voorbeeld ter illustratie · schattingen, geen garanties' },
+  report: { hd: 'Kwartaaloverzicht', q: 'Q3', h: 'Wat er voor je etalage gebeurde', kp: [['Passanten', '198.744'], ['Kijkpercentage', '31,8%'], ['Kijktijd', '3,4 s']],
+    ln: ['Doordeweekse avonden waren je drukste uren.', 'In week 7–13 was je kijkpercentage hoger dan in week 1–6.', 'Op zaterdag was het drukker dan vorig kwartaal.'], ft: 'Voorbeeld ter illustratie · schattingen, geen garanties' },
 };
 
 // ───── locución
@@ -39,7 +39,7 @@ const VO = {
   'How many actually looked?': 'Hoeveel van hen keken er echt?',
   'Passing and looking are two very different numbers. Most shops know neither.': 'Langslopen en kijken zijn twee heel verschillende cijfers. De meeste winkels kennen geen van beide.',
   'Neither one is a sale. But together, they tell you if your storefront is doing its job.': 'Geen van beide is een verkoop. Maar samen vertellen ze je of je etalage zijn werk doet.',
-  'We measure both.': 'Wij meten het allebei.',
+  'We measure both.': 'Wij meten beide.',
   // 03
   "Here's what you actually get from us.": 'Dit is wat je echt van ons krijgt.',
   'A small camera in your window, quietly counting.': 'Een kleine camera in je etalage, die stilletjes telt.',
@@ -120,7 +120,7 @@ const VO = {
   'Lock in your answer.': 'Kies je antwoord.',
   "It's C. And most shops on this street close at six.": 'Het is C. En de meeste winkels in deze straat sluiten om zes uur.',
   "You guessed. Our camera doesn't have to.": 'Jij moest gokken. Onze camera hoeft dat niet.',
-  'Stop guessing your street.': 'Stop met gokken over je straat.',
+  'Stop guessing your street.': 'Niet meer gokken hoe druk je straat is.',
   // 15
   'Quick test. Watch this shop window. Somebody is about to look at it.': 'Snelle test. Let op deze etalage. Er gaat zo iemand naar kijken.',
   'Did you catch it? One man slowed down and looked. About three seconds.': 'Zag je het? Eén man ging langzamer lopen en keek. Ongeveer drie seconden.',
@@ -162,22 +162,22 @@ const VO = {
   "It turned out his street was busiest on weekday evenings, after he'd closed.": 'Wat bleek: zijn straat was het drukst op doordeweekse avonden, als hij al dicht was.',
   'And most people passed without looking at the window.': 'En de meeste mensen liepen voorbij zonder naar de etalage te kijken.',
   'So he shifted his hours and rebuilt the window. Now he can check, week by week, whether more people look.': 'Dus paste hij zijn openingstijden aan en richtte hij de etalage opnieuw in. Nu kan hij week na week zien of er meer mensen kijken.',
-  'He stopped guessing.': 'Hij stopte met gokken.',
+  'He stopped guessing.': 'Hij stopte met gissen.',
   'Your turn.': 'Nu jij.',
 };
 
 // ───── textos en pantalla
 const TXT = {
   // etiquetas
-  'Passers-by': 'Passanten', 'Passers-by / week': 'Passanten / week', 'Passers-by per hour': 'Passanten per uur', 'Passers-by per hour · weekdays': 'Passanten per uur · doordeweeks', 'Passers-by vs last month': 'Passanten vs. vorige maand',
+  'Passers-by': 'Passanten', 'Passers-by / week': 'Passanten / week', 'Passers-by per hour': 'Passanten per uur', 'Passers-by per hour · weekdays': 'Passanten per uur (ma–vr)', 'Passers-by vs last month': 'Passanten vs. vorige maand',
   'Display zone': 'Etalagezone', 'Est. viewers': 'Kijkers (schatting)', 'Est. viewing time': 'Kijktijd (schatting)', 'Est. look time': 'Kijktijd (schatting)', 'Look rate': 'Kijkpercentage', 'Look rate · before': 'Kijkpercentage · voor', 'Look rate · after': 'Kijkpercentage · na',
   'Walked past': 'Liepen langs', 'Looked': 'Keken', 'Looked in': 'Keken naar binnen', 'Of 100 passers-by': 'Van 100 passanten', 'Strongest window': 'Drukste uren', 'Busiest hour': 'Drukste uur', 'Strong & weak hours': 'Sterke & zwakke uren',
-  'Old window': 'Oude etalage', 'New window': 'Nieuwe etalage', 'Est. look time  2.1 s  →  3.4 s': 'Kijktijd (schatting)  2,1 s  →  3,4 s', 'While you made this coffee': 'Terwijl jij koffie maakte',
+  'Old window': 'Oude etalage', 'New window': 'Nieuwe etalage', 'Est. look time  2.1 s  →  3.4 s': 'Kijktijd (schatting)  2,1 s  →  3,4 s', 'While you made this coffee': 'Terwijl jij deze koffie maakte',
   // 01–05
   'How many people walked past your shop **today?**': 'Hoeveel mensen liepen er **vandaag** langs je winkel?', '01 · Install': '01 · Installatie', 'See your street **in numbers.**': 'Bekijk je straat **in cijfers.**',
-  '**100 people** just walked past your window.': 'Er liepen net **100 mensen** langs je etalage.', 'Pass ≠ Look ≠ **Buy**': 'Langslopen ≠ Kijken ≠ **Kopen**', 'We measure the first two.': 'Wij meten de eerste twee.', 'Pass. Look. **We measure both.**': 'Langslopen. Kijken. **Wij meten het allebei.**',
+  '**100 people** just walked past your window.': 'Er liepen net **100 mensen** langs je etalage.', 'Pass ≠ Look ≠ **Buy**': 'Langslopen ≠ Kijken ≠ **Kopen**', 'We measure the first two.': 'Wij meten de eerste twee.', 'Pass. Look. **We measure both.**': 'Langslopen. Kijken. **Wij meten beide.**',
   'What you **actually get.**': 'Wat je **echt krijgt.**', 'Know what happens **out front.**': 'Weet wat er **voor je deur** gebeurt.',
-  'A quiet café.': 'Een rustige koffiezaak.', 'But is it a **quiet street?**': 'Maar is het ook een **rustige straat?**', 'Few pass → location': 'Weinig passanten → locatie', 'Many pass, few look → storefront': 'Veel langs, weinig kijkers → etalage', 'The street or the storefront? **Find out.**': 'De straat of je etalage? **Kom erachter.**',
+  'A quiet café.': 'Een rustige koffiezaak.', 'But is it a **quiet street?**': 'Maar is het ook een **rustige straat?**', 'Few pass → location': 'Weinig passanten → locatie', 'Many pass, few look → storefront': 'Veel passanten, weinig kijkers → etalage', 'The street or the storefront? **Find out.**': 'De straat of je etalage? **Kom erachter.**',
   'Me, trying to count how many people pass my shop': 'Ik terwijl ik probeer te tellen hoeveel mensen er langs mijn winkel lopen', 'Put the clicker **down.**': 'Leg die teller **maar weg.**',
   // 06–10
   'You close at **6.**': 'Je sluit om **zes uur.**', 'What if your street peaks at **6:30?**': 'Wat als je straat piekt om **half zeven?**', "Know your street's **real hours.**": 'Leer de **echte uren** van je straat kennen.',
@@ -188,15 +188,15 @@ const TXT = {
   // 11–15
   'I can see my street myself.': 'Ik zie mijn straat zelf wel.', "You notice it when you're free. We measure it **when you're busy.**": 'Jij ziet je straat als je tijd hebt. Wij meten hem **als je het druk hebt.**', 'We count the street **while you work.**': 'Wij tellen **terwijl jij werkt.**',
   'A camera on my storefront? What about privacy?': 'Een camera bij mijn etalage? En de privacy dan?', 'It **never records.**': 'Hij maakt **nooit opnames.**', 'Video recordings': 'Video-opnames', 'Facial recognition': 'Gezichtsherkenning', 'Names or identities': 'Namen of identiteiten', 'Counting 24/7': 'Telt 24/7', 'Counts, **not faces.**': 'Aantallen, **geen gezichten.**',
-  'OK, I have the numbers. Now what?': 'Oké, ik heb de cijfers. En nu?', '1 · Your hours': '1 · Je openingstijden', '2 · Your window': '2 · Je etalage', '3 · Your month': '3 · Je maand', 'Numbers you can **act on.**': 'Cijfers waar je **iets mee kunt.**',
+  'OK, I have the numbers. Now what?': 'Oké, ik heb de cijfers. En nu?', '1 · Your hours': '1 · Je openingstijden', '2 · Your window': '2 · Je etalage', '3 · Your month': '3 · Je maand', 'Numbers you can **act on.**': 'Cijfers waar je **iets mee kunt.**',
   'Guess the **busiest hour.**': 'Raad het **drukste uur.**', 'A · 09:00': 'A · 09:00', 'B · 13:00': 'B · 13:00', 'C · 18:30': 'C · 18:30', 'A, B or **C?**': 'A, B of **C?**', 'Lock in your answer': 'Kies je antwoord', 'Stop guessing. **Start knowing.**': 'Niet meer gokken. **Gewoon weten.**',
   'Watch the window. **Who looks?**': 'Let op de etalage. **Wie kijkt er?**', 'Spot who looks': 'Zie jij wie er kijkt?', "Your eyes miss it. **Our camera doesn't.**": 'Je ogen missen het. **Onze camera niet.**',
   // 16–20
   "An ad about what our product **can't do.**": 'Een advertentie over wat ons product **niet kan.**', "Can't: explain sales": 'Kan niet: omzet verklaren', 'What it **can** do:': 'Wat het **wel** kan:', 'When the data is weak, **we say so.**': 'Is de data zwak? **Dan zeggen we dat.**', 'Useful numbers. **Honest limits.**': 'Nuttige cijfers. **Eerlijk over de grenzen.**',
   'They decide in **seconds.**': 'Ze beslissen in **een paar seconden.**', 'See what your storefront **is missing.**': 'Zie wat je etalage **misloopt.**',
   "POV: you're a shop window": 'POV: je bent een etalage', 'Give your window **a voice.**': 'Geef je etalage **een stem.**',
-  'Count the people. **5 seconds.**': 'Tel de mensen. **5 seconden.**', 'OK. How many **looked?**': 'Oké. Hoeveel **keken** er?', '5 seconds. Your shop does this **10 hours a day.**': '5 seconden. Bij jouw winkel gaat dit **10 uur per dag** door.', "You can't count it. **We can.**": 'Jij kunt het niet tellen. **Wij wel.**',
-  'A busy street. **A quiet shop.**': 'Een drukke straat. **Een rustige winkel.**', 'He stopped **guessing.**': 'Hij stopte **met gokken.**', 'Your **turn.**': 'Nu **jij.**',
+  'Count the people. **5 seconds.**': 'Tel de mensen. **5 seconden.**', 'OK. How many **looked?**': 'Oké. Hoeveel **keken** er?', '5 seconds. Your shop does this **10 hours a day.**': '5 seconden. Bij jouw winkel gaat dit **10 uur per dag** door.', "You can't count it. **We can.**": 'Jij kunt het niet tellen. **Wij wel.**',
+  'A busy street. **A quiet shop.**': 'Een drukke straat. **Een rustige winkel.**', 'He stopped **guessing.**': 'Hij stopte **met gissen.**', 'Your **turn.**': 'Nu **jij.**',
 };
 const UNTIL = { morning: 'ochtend', lunchtime: 'lunchtijd' };
 
